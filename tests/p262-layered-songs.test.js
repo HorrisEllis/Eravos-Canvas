@@ -5,8 +5,8 @@ window.__phase = 'P262';
 describe('P262 layered songs: the breakdown’s layers as songs, the screech coming in', () => {
   const LS = () => window.LayeredSongbook, songs = () => Songbook.all({ same: true }).filter(s => LS().songs.includes(s.id));
   const notesOf = (st, alias) => [].concat(...st.filter(x => x.op === 'event' && x.topic === 'clip_add' && (!alias || x.payload.lane === alias || (x.payload.target || '') === '@' + alias)).map(x => x.payload.notes || []));
-  it('six songs on the Dubstep shelf (no new category), each with every layer as its own tool', () => {
-    const all = songs(); assert.equal(all.length, 6, all.length + ' songs');
+  it('nine songs on the Dubstep shelf (no new category), each with every layer as its own tool', () => {
+    const all = songs(); assert.equal(all.length, 9, all.length + ' songs');   // 3.269: + Chewed Glass I–III
     all.forEach(s => { const G = SongEngine.genres().find(g => g.id === s.genre); assert.ok(/step/.test(G.id), G.id + ' on the shelf');
       ['pulse', 'mid', 'growl', 'screech', 'drums'].forEach(p => assert.ok(G.parts[p], s.title + ' has its ' + p));
       assert.equal(G.parts.screech.organism, 'eravos.ripple'); assert.ok(G.parts.screech.configure.modAmt > 0 && G.parts.screech.configure.modRatio === 4, s.title + ': the screech is the square two octaves up (MOD)');
@@ -53,7 +53,7 @@ describe('P262 layered songs: the breakdown’s layers as songs, the screech com
     assert.ok(all.every(q => q.p && q.p.aA <= 0.01 && q.b && q.b.osc), 'every one tight and wobbling'); assert.ok(all.some(q => q.rt >= 2) && all.some(q => q.pr < 1), 'ratchets and chance');
     assert.equal(SongEngine.genres().find(g => g.id === s.genre).fx[10].on, 'fx7', 'a Glitch on the screech');
   });
-  ['ls-collide', 'ls-fight', 'ls-teeth', 'ls-light', 'ls-teeth-deep', 'ls-pressure'].forEach(id => it(id + ' plays 4 bars of drop 2: sound, no fault, nothing clipping', async () => {
+  ['ls-collide', 'ls-fight', 'ls-teeth', 'ls-light', 'ls-teeth-deep', 'ls-pressure', 'ls-chew', 'ls-chew-2', 'ls-chew-3'].forEach(id => it(id + ' plays 4 bars of drop 2: sound, no fault, nothing clipping', async () => {
     const s = Songbook.all({ same: true }).find(x => x.id === id), rec = Recipes.get('eravos.recipe.engine.' + s.genre); rec._pinned = s.seed;
     const st = SongEngine.generate(s.genre, s.seed), bpm = st.find(x => x.op === 'bpm').bpm, barSec = 240 / bpm, U = TH.universe(0.2 + barSec * 4, { bpm }), n0 = U.K.faults.list().length;
     await Recipes.run(rec.id, { K: U.K, headless: true, clear: true });
@@ -63,4 +63,15 @@ describe('P262 layered songs: the breakdown’s layers as songs, the screech com
     assert.equal(U.K.faults.list().slice(n0).map(f => f.fault_class + ' ' + f.message).join(' | '), '', 'no fault');
     assert.gt(Math.sqrt(e / L.length), 0.01, 'it sounds'); assert.lt(clip / L.length, 0.001, 'clipping ' + (100 * clip / L.length).toFixed(3) + ' %');
   }));
+  // 3.269 his words (2026-11-29): "more like this … more glitchy weirdness." · "I love the sound from the ripple tool … More of that."
+  it('Chewed Glass: the growl chopped an octave up (Ripple 1.4 Chop + Waver), its Glitch rising through each drop, a Glitch on it; the screech as measured in Rumble; three different songs', () => {
+    const G = SongEngine.genres().find(g => g.id === 'layerstep-chew'), c = G.parts.chew.configure, sc = G.parts.screech.configure;
+    assert.equal(c.chop, '1/16'); assert.gt(c.waver, 0); assert.equal(sc.chop, '1/16'); assert.equal(sc.waver, 80);
+    assert.ok(G.fx.some(f => f.organism === 'eravos.fx-glitch' && f.on === 'chew'), 'a Glitch on the chopped growl');
+    const gen = (id) => { const x = Songbook.all({ same: true }).find(y => y.id === id); return SongEngine.generate(x.genre, x.seed); };
+    const lanes = gen('ls-chew').filter(x => x.op === 'event' && x.topic === 'lane_add' && x.payload.kind === 'auto').map(x => x.payload);
+    const gl = lanes.find(l => /more stutters/.test(l.name)); assert.ok(gl, 'the Glitch lane'); assert.gt(Math.max(...gl.points.map(q => q[1])), 0.8, 'its Glitch rises');
+    const notes = (st) => JSON.stringify(st.filter(x => x.op === 'event' && x.topic === 'clip_add').map(x => x.payload.notes));
+    const all = ['ls-chew', 'ls-chew-2', 'ls-chew-3'].map(id => notes(gen(id))); assert.equal(new Set(all).size, 3, 'three different songs');
+  });
 });

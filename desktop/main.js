@@ -203,8 +203,8 @@ app.whenReady().then(async () => {
   });
   ses.setPermissionCheckHandler((wc, perm, origin) => ALLOWED.has(perm) && ours(origin));
   ses.on('will-download', (e, item) => {
-    // every save lands in the library: preset packs → packs, projects (.json) → projects, everything else (audio, video, images) → exports
-    const name = item.getFilename(), dir = /\.(pack|pack\.schema)\.json$/i.test(name) ? DIRS.packs : /\.json$/i.test(name) ? DIRS.projects : DIRS.exports, dst = uniquePath(dir, name);
+    // every save lands in the library: preset packs → packs, projects (.erv, older .json) → projects, everything else (audio, video, images) → exports
+    const name = item.getFilename(), dir = /\.(pack|pack\.schema)\.json$/i.test(name) ? DIRS.packs : /\.(erv|json)$/i.test(name) ? DIRS.projects : DIRS.exports, dst = uniquePath(dir, name);
     item.setSavePath(dst);
     item.once('done', (ev, state) => { if (win && !win.isDestroyed()) win.webContents.send('eravos:saved', { path: dst, folder: path.basename(dir), name: path.basename(dst), ok: state === 'completed' }); });
   });

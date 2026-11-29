@@ -351,3 +351,4 @@ kept), or **open** (not done yet, and what is missing). Newest at the bottom. Ad
 | N-X202 | "i keep adding things to the timeline, and having to open the dev console, something is overlaying over the canvas, thats invisible." (2026-11-29) | **open** | T-128 |
 | N-X203 | "octive in a lot of tools sounds blown out, like can it dynamically adjust for that automatically?" (2026-11-29) | **open** | T-129 |
 | N-X204 | "can you use null renderer for eravos and ableton.?" (2026-11-29) | **open** | T-130 |
+| N-X205 | "Okay but it saves in eravos as a json file. That needs to be fixed. I love the sound from the ripple tool sound from the file I'm saying. More of that. And yes. Build what it needed." (2026-11-29) | **done** (3.268 Session Save writes .erv; the desktop app files .erv into projects/ · 3.269 Ripple 1.4 Chop + Waver from the Rumble screech measured; Chewed Glass I–III) · **his ear** | T-121, T-119, T-130 |

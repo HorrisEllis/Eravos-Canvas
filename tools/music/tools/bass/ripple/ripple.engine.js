@@ -1,4 +1,4 @@
-/* eravos.ripple 1.3.0 — Ripple: the rumble (spec: ripple.spec · the direction: specs/eravos.contrast-space.spec ADDENDUM 2026-11-27 (2))
+/* eravos.ripple 1.4.0 — Ripple: the rumble (spec: ripple.spec · the direction: specs/eravos.contrast-space.spec ADDENDUM 2026-11-27 (2))
  * His words (2026-11-27): "the frequencies how the collide … the way it creates ripples and tension" · "yes build them use the null renderer to
  * make sure its novel in relation to the rest of eravos".
  *
@@ -8,14 +8,15 @@
  * Dive: every note can fall into its pitch (Dive semitones over Dive time), sub and grind together, so the frequencies sweep through each other.
  * Out: stereo audio · ripple (mod): the swell itself, |cos(π·Beat·t)| 0…1, so any other tool can move with the ripple.
  * Components (tools/music/components — never re-implemented here): unison-stack (layout: Hz offsets, cents, equal-power pans, levels) ·
- * saturator-tube (its worklet, its kernel) · the rest is Web Audio's own oscillators and filters, as Supersaw.
+ * saturator-tube (its worklet, its kernel) · random-source (Waver: its worklet) · the rest is Web Audio's own oscillators and filters, as Supersaw.
+ * 1.4.0 (2026-11-29) Chop and Waver — the Rumble screech measured (ripple.spec ADDENDUM 2026-11-29): gated on 1/16 and 1/32, its pitch wavering.
  * Every control reaches sounding notes (axiom 4: "Tools, keys and values can be adjusted while playing them"). */
 (function () {
   'use strict';
   const S = OrganismSDK.STD, MP = window.MusicParts;
   const WAVES = { saw: 'sawtooth', square: 'square', triangle: 'triangle', sine: 'sine' }, MAXV = 6;
   OrganismFactory.define({
-    id: 'eravos.ripple', preview: 'bass', domain: 'music', version: '1.3.0', label: 'Ripple', icon: '≈', accent: '#ff5a3c',
+    id: 'eravos.ripple', preview: 'bass', domain: 'music', version: '1.4.0', label: 'Ripple', icon: '≈', accent: '#ff5a3c',
     category: 'Bass', blurb: 'The rumble: a clean sub under a driven grind whose voices are a few hertz apart, so the floor swells. Dive into each note.',
     size: { w: 620, h: 620 }, minSize: { w: 460, h: 380 },
     permissions: ['audio_out', 'midi_in', 'bus_publish', 'bus_subscribe'],
@@ -51,6 +52,13 @@
       { key: 'modAmt', type: 'number', default: 0, min: 0, max: 4, step: 0.01, label: 'Mod amount', group: 'MOD', hint: 'How far the modulator bends each voice (the FM index): 0 = off, 1 = a bend as wide as the modulator\u2019s own pitch, higher = more screech' },
       { key: 'modRatio', type: 'number', default: 4, min: 0.25, max: 8, step: 0.01, label: 'Mod ratio', group: 'MOD', hint: 'The modulator\u2019s pitch against the note: 2 = an octave up, 4 = two octaves up, 0.5 = an octave down' },
       { key: 'modWave', type: 'enum', options: ['square', 'sine', 'saw', 'triangle'], default: 'square', label: 'Mod wave', group: 'MOD' },
+      // 1.4.0 his words (2026-11-29): "I love the sound from the ripple tool … More of that. And yes. Build what it needed." — the Rumble screech
+      // measured: chopped on 1/16 and 1/32 (bursts ~35 ms), its pitch wavering ±80 cents at ~4–8 Hz. Both off by default: every note as before.
+      { key: 'chop', type: 'enum', options: ['off', '1/8', '1/16', '1/32'], default: 'off', label: 'Chop', group: 'CHOP', hint: 'Gate every note on the song\u2019s grid (off = as before)' },
+      { key: 'chopLen', type: 'number', default: 0.5, min: 0.1, max: 1, step: 0.01, label: 'Length', group: 'CHOP', hint: 'How much of each step sounds' },
+      { key: 'chopGlitch', type: 'number', default: 0, min: 0, max: 1, step: 0.01, label: 'Glitch', group: 'CHOP', hint: 'The chance a step stutters twice as fast, drops out or holds on' },
+      { key: 'waver', type: 'number', default: 0, min: 0, max: 200, step: 1, unit: 'ct', label: 'Waver', group: 'WAVER', element: 'random-source', hint: 'The grind\u2019s pitch drifts at random by this much; the sub stays on the note (0 = off)' },
+      { key: 'waverRate', type: 'number', default: 5, min: 0.5, max: 16, step: 0.1, unit: 'Hz', label: 'Waver rate', group: 'WAVER', element: 'random-source', hint: 'How often it drifts to a new pitch' },
       { key: 'aA', type: 'number', default: 0.004, min: 0.001, max: 2, step: 0.001, unit: 's', label: 'Attack', group: 'AMP' },
       { key: 'aD', type: 'number', default: 0.3, min: 0.01, max: 4, step: 0.01, unit: 's', label: 'Decay', group: 'AMP' },
       { key: 'aS', type: 'number', default: 0.85, min: 0, max: 1, step: 0.01, label: 'Sustain', group: 'AMP' },
@@ -78,6 +86,34 @@
         driveMod.connect(tube.parameters.get('drive'));
         grindLvl.disconnect(grindBus); grindLvl.connect(tube); tube.connect(grindBus);
       }).catch(er => ctx.fault('RUNTIME_003', 'ripple tube: ' + er.message));
+      // Waver (1.4.0): one random-source for the tool, made on first use (Waver above 0) — before that nothing is made
+      let wav = null, wavDepth = null, randLoaded = false;
+      const randReady = ctx.loadWorklet('eravos-random', MP.RANDOM_WORKLET).then(() => { randLoaded = true; if (!ctx.disposed && P.get('waver') > 0) ensureWaver(); })
+        .catch(er => ctx.fault('RUNTIME_003', 'ripple waver: ' + er.message));
+      ctx.ready = Promise.all([ctx.ready, randReady]);
+      function ensureWaver() {
+        if (wav || !randLoaded || P.get('waver') <= 0) return;
+        wav = new AudioWorkletNode(ac, 'eravos-random', { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2], parameterData: { rate: P.get('waverRate'), smooth: 1 }, processorOptions: { seed: 7 } });
+        const sp = ac.createChannelSplitter(2); wavDepth = ac.createGain(); wavDepth.gain.value = P.get('waver'); wav.connect(sp); sp.connect(wavDepth, 0); [wav, sp, wavDepth].forEach(n => ctx.track(n));
+        voices.forEach(v => v.oscs.forEach(x => { wavDepth.connect(x.o.detune); if (x.mo) wavDepth.connect(x.mo.detune); }));
+      }
+      // Chop (1.4.0): the song's grid starts where the transport started
+      let grid0 = 0; ctx.onPlay((p) => { if (p && typeof p.time === 'number') grid0 = p.time; });
+      const CHOPDIV = { '1/8': 2, '1/16': 1, '1/32': 0.5 };
+      function chopFrom(v, from) {
+        const gs = [v.cg.gain, v.cgs.gain], ch = P.get('chop');
+        gs.forEach(g => { g.cancelScheduledValues(from); g.setValueAtTime(ch === 'off' ? 1 : 0, from); }); if (ch === 'off') return;
+        const st = 60 / ctx.bpm / 4 * CHOPDIV[ch], len = P.get('chopLen'), gl = P.get('chopGlitch'), e = 0.002, until = Math.min(v.end === Infinity ? from + 16 : v.end, from + 32);
+        const R = MP.rng(((v.note * 7919) ^ Math.round(v.start * 1000)) >>> 0 || 1);
+        const burst = (a, l) => { const L = Math.max(2 * e, l); gs.forEach(g => { g.setValueAtTime(0, a); g.linearRampToValueAtTime(1, a + e); g.setValueAtTime(1, a + L - e); g.linearRampToValueAtTime(0, a + L); }); };
+        for (let ts = grid0 + Math.ceil((from - grid0) / st - 1e-6) * st; ts < until; ts += st) {
+          const r = R();
+          if (r < gl * 0.3) { burst(ts, st / 2 * len); burst(ts + st / 2, st / 2 * len); }   // a stutter: twice as fast
+          else if (r < gl * 0.45) continue;                                               // a drop-out
+          else if (r < gl * 0.55) burst(ts, st * 0.98);                                   // held on through the step
+          else burst(ts, st * len);
+        }
+      }
       const beatMod = ctx.modBus('beat', { min: -6, max: 6 }), cutMod = ctx.modBus('cutoff', { min: -4800, max: 4800 }), driveMod = ctx.modBus('drive', { min: -12, max: 12 });
       // out: the ripple itself — |cos(π·Beat·t)| = |sin| of an oscillator at Beat/2, through an absolute-value curve
       const rOsc = ac.createOscillator(); rOsc.frequency.value = P.get('beat') / 2; const abs = ac.createWaveShaper(); const cv = new Float32Array(1025); for (let i = 0; i < 1025; i++) cv[i] = Math.abs(i / 512 - 1); abs.curve = cv;
@@ -103,18 +139,21 @@
           let mo = null, mg = null; const ma = P.get('modAmt'); if (ma > 0) { mo = ac.createOscillator(); mo.type = WAVES[P.get('modWave')]; mo.frequency.value = (fm + L.offsetHz[i]) * P.get('modRatio');
             divePath(mo.detune, L.cents[i] + dive, L.cents[i]);   // it rises / dives with its voice, so the ratio holds
             mg = ac.createGain(); mg.gain.value = ma * fm * P.get('modRatio'); mo.connect(mg); mg.connect(o.frequency); mo.start(t); }
+          if (wavDepth) { wavDepth.connect(o.detune); if (mo) wavDepth.connect(mo.detune); }   // Waver: the grind and its modulator drift together
           o.connect(gL); o.connect(gR); gL.connect(sumL); gR.connect(sumR); o.start(t, L.phase[i] / Math.max(1, fm)); oscs.push({ o, bm, gL, gR, i, mo, mg });
         }
         const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = P.get('res'); if (ctx.modWired('cutoff')) cutMod.connect(lp.detune);
         const amp = ac.createGain(), sAmp = ac.createGain(), so = ac.createOscillator(); amp.gain.value = 0; sAmp.gain.value = 0;
-        so.type = 'sine'; so.frequency.value = f; divePath(so.detune, dive, 0); so.connect(sAmp); sAmp.connect(subBus); so.start(t);
-        sum.connect(lp); lp.connect(amp); amp.connect(grindLvl);
+        // Chop (1.4.0): a gain after each envelope — at 1 (off) it passes every sample unchanged
+        const cg = ac.createGain(), cgs = ac.createGain();
+        so.type = 'sine'; so.frequency.value = f; divePath(so.detune, dive, 0); so.connect(sAmp); sAmp.connect(cgs); cgs.connect(subBus); so.start(t);
+        sum.connect(lp); lp.connect(amp); amp.connect(cg); cg.connect(grindLvl);
         const A = P.get('aA'), D = P.get('aD'), Sus = P.get('aS'), peak = 0.35 + 0.65 * vel;
         [amp, sAmp].forEach(g => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + A); g.gain.linearRampToValueAtTime(peak * Sus, t + A + D); });
         const c = P.get('cutoff'), fk = Math.min(18000, c * Math.pow(2, P.get('fEnv')));
         lp.frequency.setValueAtTime(fk, t); lp.frequency.setTargetAtTime(c, t + 0.002, P.get('fDec') / 3);
-        const v = { note, f, fm, oscs, so, amp, sAmp, lp, sum, start: t, released: false, end: Infinity, c0: Math.max(1, c) };
-        voices.push(v); if (dur !== undefined) release(v, t + Math.max(0.01, dur)); return v;
+        const v = { note, f, fm, oscs, so, amp, sAmp, cg, cgs, lp, sum, start: t, released: false, end: Infinity, c0: Math.max(1, c) };
+        voices.push(v); if (dur !== undefined) release(v, t + Math.max(0.01, dur)); if (P.get('chop') !== 'off') chopFrom(v, t); return v;
       }
       function release(v, t) {
         if (v.released) return; v.released = true; v.relT = t; const R = P.get('aR');
@@ -124,8 +163,9 @@
       }
       function cleanup(v) {
         const i = voices.indexOf(v); if (i >= 0) voices.splice(i, 1);
-        v.oscs.forEach(x => { try { if (x.bm) beatMod.disconnect(x.bm); x.o.disconnect(); if (x.mo) { x.mo.disconnect(); x.mg.disconnect(); } } catch (e) {} });
-        try { v.so.disconnect(); v.amp.disconnect(); v.sAmp.disconnect(); } catch (e) {} try { cutMod.disconnect(v.lp.detune); } catch (e) {}
+        v.oscs.forEach(x => { try { if (x.bm) beatMod.disconnect(x.bm); x.o.disconnect(); if (x.mo) { x.mo.disconnect(); x.mg.disconnect(); } } catch (e) {}
+          if (wavDepth) { try { wavDepth.disconnect(x.o.detune); } catch (e) {} if (x.mo) try { wavDepth.disconnect(x.mo.detune); } catch (e) {} } });
+        try { v.so.disconnect(); v.amp.disconnect(); v.sAmp.disconnect(); v.cg.disconnect(); v.cgs.disconnect(); } catch (e) {} try { cutMod.disconnect(v.lp.detune); } catch (e) {}
         ctx.emitUI('voices', { active: voices.filter(x => !x.released).map(x => x.note) });
       }
       function kill(v, t) { [v.amp, v.sAmp].forEach(g => { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, 0.004); }); v.released = true; v.end = t + 0.03;
@@ -163,6 +203,9 @@
       P.onChange('modAmt', (a) => voices.forEach(v => v.oscs.forEach(x => { if (x.mg) glide(x.mg.gain, a * v.fm * P.get('modRatio')); })));
       P.onChange('modRatio', (r) => { const L = layout(); voices.forEach(v => v.oscs.forEach(x => { if (x.mo) { glide(x.mo.frequency, (v.fm + L.offsetHz[x.i]) * r); glide(x.mg.gain, P.get('modAmt') * v.fm * r); } })); });
       P.onChange('modWave', (w) => voices.forEach(v => v.oscs.forEach(x => { if (x.mo) x.mo.type = WAVES[w]; })));
+      ['chop', 'chopLen', 'chopGlitch'].forEach(k => P.onChange(k, () => { const t0 = now() + 0.005; voices.forEach(v => { if (!v.released || v.end > t0) chopFrom(v, t0); }); }));
+      P.onChange('waver', (w) => { ensureWaver(); if (wavDepth) glide(wavDepth.gain, w); });
+      P.onChange('waverRate', (r) => { if (wav) glide(wav.parameters.get('rate'), r); });
       ctx.onKey(() => ctx.syncUI());
       ctx.audition = (p) => noteOn(p.note || 45, 0.85, ac.currentTime, 0.9);
       return { unmount() { voices.slice().forEach(v => kill(v, ac.currentTime)); } };
