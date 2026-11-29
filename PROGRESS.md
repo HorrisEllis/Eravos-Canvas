@@ -2,6 +2,10 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## Release 0.2.45 (2026-11-29)
+His words: "can you merge and release?" — 3.260 SI2, 3.261 SI3, 3.262–3.265 the layered dubstep songs (Glass Teeth · Full Depth,
+Pressure Drop), 3.266 vocal-tract, 3.267 the screech auditioned. tools/music/compat/contracts.js regenerated (CI said out of date).
+
 ## 3.267 His ear on the scream; the screech an octave or two higher, to pick (2026-11-29)
 His words: "the first three sound horrible, last one sounds great. i love the sound that starts at 32 seconds. all those layers sound great.
 the scream isn't the entire sound. you got close with what you made, but its higher pitch."

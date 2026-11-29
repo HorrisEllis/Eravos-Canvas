@@ -1,3 +1,16 @@
+ERAVOS v0.2.45 (2026-11-29)
+
+Install: ERAVOS-Setup-0.2.45.exe from the release, or ERAVOS offers it by itself.
+
+- Four layered dubstep songs on the Dubstep shelf, from the Rumble breakdown's layers: Collide In, Fight Itself, Glass Teeth and
+  Last Light. Every layer is its own tool, and the screech comes in during the song.
+- Glass Teeth · Full Depth: thirteen layers fighting each other; the screech comes back glitchy and wobbly, never long.
+- Pressure Drop: the curves build the tension, the floor falls out, the drop hits hard (the 808 stays out of the builds).
+- In a song, effects can now take settings and side inputs.
+- Underneath, for importing songs (no screen yet): the drums come out as a Pads pattern, the bass line by pitch, snares told apart by
+  their noise.
+- The Voice Lab begins underneath: a vocal tract that makes a voice from nothing (nothing to see yet).
+
 ERAVOS v0.2.44 (2026-11-29)
 
 Install: ERAVOS-Setup-0.2.44.exe from the release, or ERAVOS offers it by itself.
