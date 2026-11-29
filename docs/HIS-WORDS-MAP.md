@@ -334,3 +334,4 @@ kept), or **open** (not done yet, and what is missing). Newest at the bottom. Ad
 | N-X185 | "can you make some songs from that? like dubstep like skrillex style. full of layers" (2026-11-29) | **built** (four songs, Songbook › Dubstep) · his ear decides | 3.262 `tools/music/data/layered-songbook.js` |
 | N-X186 | "love glass teeth. make sure you use the full depth of eravos. extremely layered" (2026-11-29) | **built** (Glass Teeth · Full Depth; Glass Teeth kept) | 3.263 |
 | N-X187 | "i like how its like fighting itself. like glitchy almost" (2026-11-29) | **rule** for these songs: layers that fight (clashes, overlaps, ducking, stutters on the grid), never random | 3.263 |
+| N-X188 | "can you utilize the curves? and create a deep bass drop? like build tension, the hit it hard" (2026-11-29) | **built** (Pressure Drop) · his ear decides | 3.264 |

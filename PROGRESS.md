@@ -2,6 +2,24 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.264 Pressure Drop: the curves build it, the floor falls, the drop hits (2026-11-29)
+His words: "can you utilize the curves? and create a deep bass drop? like build tension, the hit it hard"
+- A sixth layered song (tools/music/data/layered-songbook.js): a 16-bar build made of curves, each a ramp of nine points, slow then steep
+  (ramp()): the pad's filter 300 Hz → 9 kHz, the pulse's ripple from a 0.5 Hz swell into a 12 Hz growl, its filter, grind and level, its clash
+  widening note by note, a riser climbing two octaves in one note with its vibrato tightening inside it (a bend whose LFO goes 1/4 → 1/32),
+  its FM brightening, the growl opening, the screech rising in at the half with its wobble tightening, the room around it opening, the snares
+  doubling bar by bar into a speeding ratchet, stutters in the last two bars, the XY Pad's growl FM. Then one bar — "the floor falls" — of
+  nothing but a sub (Earthquake Drop) diving two octaves, and the drop hits: a crash, the kick, an 808 boom on every kick, the sub, the
+  pulse fighting itself, the growl opening in every note, the screech's room snapped dry. Twice.
+- Measured, fixed: the fall was the loudest bar of the song (−7.6 dB against the drop's −9.8: the dive turned down); the build already held a
+  full sub (−19 dB under 60 Hz, as much as the drop) — not the pulse (its own Sub now a curve: 0 in builds) but the 808 boom, which Hits plays on
+  every kick in every section: its level is now a curve, 0 until the drops (Full Depth had the same, fixed the same). Now under 60 Hz: build
+  −33, the fall −22 (only the dive), the drop −17 — 16 dB of sub arrives on the hit; the whole mix jumps 5 dB. Wub Osc has no filter: the
+  riser brightens by its FM index (a lane on a knob it lacked was a fault). The talker's "root + 3 semitones" left the key on some chords
+  (P16 caught it): a third in the scale now, in both songs.
+- tests/p262 11/11 (+ the build's curves: ≥ 9 points, 0.5 → 12 Hz, slow then steep; no boom and no pulse sub in the builds, the boom on every
+  drop; two one-bar falls); P16 69/69, P188 19/19; song parts regenerated; validate.
+
 ## 3.263 Glass Teeth · Full Depth: thirteen layers fighting; an effect's own settings and side inputs in a song (2026-11-29)
 His words: "love glass teeth. make sure you use the full depth of eravos. extremely layered" · "i like how its like fighting itself. like
 glitchy almost"

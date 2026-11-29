@@ -5,8 +5,8 @@ window.__phase = 'P262';
 describe('P262 layered songs: the breakdown’s layers as songs, the screech coming in', () => {
   const LS = () => window.LayeredSongbook, songs = () => Songbook.all({ same: true }).filter(s => LS().songs.includes(s.id));
   const notesOf = (st, alias) => [].concat(...st.filter(x => x.op === 'event' && x.topic === 'clip_add' && (!alias || x.payload.lane === alias || (x.payload.target || '') === '@' + alias)).map(x => x.payload.notes || []));
-  it('five songs on the Dubstep shelf (no new category), each with every layer as its own tool', () => {
-    const all = songs(); assert.equal(all.length, 5, all.length + ' songs');
+  it('six songs on the Dubstep shelf (no new category), each with every layer as its own tool', () => {
+    const all = songs(); assert.equal(all.length, 6, all.length + ' songs');
     all.forEach(s => { const G = SongEngine.genres().find(g => g.id === s.genre); assert.ok(/step/.test(G.id), G.id + ' on the shelf');
       ['pulse', 'mid', 'growl', 'screech', 'drums'].forEach(p => assert.ok(G.parts[p], s.title + ' has its ' + p));
       assert.equal(G.parts.screech.organism, 'eravos.ripple'); assert.ok(G.parts.screech.configure.modAmt > 0 && G.parts.screech.configure.modRatio === 4, s.title + ': the screech is the square two octaves up (MOD)');
@@ -31,7 +31,21 @@ describe('P262 layered songs: the breakdown’s layers as songs, the screech com
      'eravos.pads:pads.hook.audio_out → eravos.tension-field:tf.hook.audio_in', 'eravos.tension-field:tf.hook.tension → eravos.ripple:ripple.hook.mod_cutoff', 'eravos.band-collision:col.hook.duck_out → eravos.bass-forge:bf.hook.mod_level']
       .forEach(w => assert.ok(W.includes(w), 'wired: ' + w));
   });
-  ['ls-collide', 'ls-fight', 'ls-teeth', 'ls-light', 'ls-teeth-deep'].forEach(id => it(id + ' plays 4 bars of drop 2: sound, no fault, nothing clipping', async () => {
+  // 3.264 his words (2026-11-29): "can you utilize the curves? and create a deep bass drop? like build tension, the hit it hard"
+  it('Pressure Drop: the build is curves (each a ramp of points, slow then steep), the low end held back until the hit, one bar for the floor to fall', () => {
+    const s = Songbook.all({ same: true }).find(x => x.id === 'ls-pressure'), st = SongEngine.generate(s.genre, s.seed), G = SongEngine.genres().find(g => g.id === s.genre);
+    const lanes = st.filter(x => x.op === 'event' && x.topic === 'lane_add' && x.payload.kind === 'auto').map(x => x.payload), named = (n) => lanes.find(l => l.name === n);
+    const beat = named('Pulse ripple: a slow swell speeding into a growl'), build = G.form.findIndex(f => f.name === 'build') , bar0 = 1 + G.form.slice(0, build).reduce((a, f) => a + f.bars, 0);
+    const inBuild = beat.points.filter(([b]) => b >= bar0 && b < bar0 + 16); assert.ok(inBuild.length >= 9, inBuild.length + ' points over the build');
+    assert.ok(inBuild[0][1] <= 0.6 && inBuild[inBuild.length - 1][1] >= 11, 'the ripple from a swell (' + inBuild[0][1] + ' Hz) into a growl (' + inBuild[inBuild.length - 1][1].toFixed(1) + ' Hz)');
+    const mid = inBuild[Math.floor(inBuild.length / 2)][1]; assert.lt(mid, (inBuild[0][1] + inBuild[inBuild.length - 1][1]) / 2, 'slow, then steep (halfway ' + mid.toFixed(1) + ' Hz)');
+    const boom = named('808 boom: only on the drops'), sub = named('Pulse sub: none in the builds, all of it on the hit');
+    G.form.reduce((bar, f) => { const at = (L) => L.points.filter(([b]) => b <= bar + 0.01).slice(-1)[0][1];
+      if (f.kind === 'build') { assert.equal(at(boom), 0, f.name + ': no boom'); assert.equal(at(sub), 0, f.name + ': no pulse sub'); }
+      if (f.kind === 'drop') assert.gt(at(boom), 0, f.name + ': the boom'); return bar + f.bars; }, 1);
+    assert.equal(G.form.filter(f => f.bars === 1 && f.play.join() === 'dive').length, 2, 'two one-bar falls, only the diving sub in them');
+  });
+  ['ls-collide', 'ls-fight', 'ls-teeth', 'ls-light', 'ls-teeth-deep', 'ls-pressure'].forEach(id => it(id + ' plays 4 bars of drop 2: sound, no fault, nothing clipping', async () => {
     const s = Songbook.all({ same: true }).find(x => x.id === id), rec = Recipes.get('eravos.recipe.engine.' + s.genre); rec._pinned = s.seed;
     const st = SongEngine.generate(s.genre, s.seed), bpm = st.find(x => x.op === 'bpm').bpm, barSec = 240 / bpm, U = TH.universe(0.2 + barSec * 4, { bpm }), n0 = U.K.faults.list().length;
     await Recipes.run(rec.id, { K: U.K, headless: true, clear: true });

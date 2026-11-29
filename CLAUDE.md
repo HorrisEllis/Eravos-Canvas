@@ -112,6 +112,7 @@ Newest first. One line per piece; the detail is in `PROGRESS.md` and the commit.
 
 | Date | Work | Where | Proof |
 |---|---|---|---|
+| 2026-11-29 | **Glass Teeth · Full Depth; Pressure Drop** (3.263, 3.264): thirteen layers fighting (the connectors wired in a song: effects take settings and side inputs); a build made of curves, a one-bar fall, a drop with 16 dB more sub | `tools/music/data/layered-songbook.js`, `data/song-engine.js` | `tests/p262` 11/11; 290 songs byte-identical |
 | 2026-11-29 | **Four layered dubstep songs** (3.262): the Rumble breakdown's layers as songs on the Dubstep shelf, every layer its own tool, the screech coming in; Song Import SI2 drums (3.260) + SI3 bass line (3.261); release 0.2.44 | `tools/music/data/layered-songbook.js`, `tools/music/data/song-import.js` | `tests/p262` 7/7, `tests/song-import.test.mjs` 16/16 |
 | 2026-11-28 | **Song Import SI1** (3.259): tempo, beat and key from a recording — spectral-features, onset-detector, beat-tracker, key-detector (new); every layer of the breakdown rendered with the screech coming in (3.258) | `tools/music/components/{spectral-features,onset-detector,beat-tracker,key-detector}/`, `docs/previews/rumble-layers.render.mjs` | 8 + 14 + 19 + 11 checks; the layers song → 140.02 BPM, A minor |
 | 2026-11-28 | **Ripple 1.3: Dive curve** (3.257): the rise bent (his "an upward curve"; 0 = as before); his pick U3; layer 1 (the pulsing bass) rendered | `tools/music/tools/bass/ripple/` | P239 13/13; presets vs 1.1.0 worst −68.4 dB |
