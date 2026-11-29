@@ -2,6 +2,75 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## Release 0.2.44 (2026-11-29)
+His words: "merge and release, then keep building the import" — 3.255 Ripple MOD, 3.257 Dive curve, 3.259 Song Import SI1 (no screen yet).
+
+## 3.259 Song Import SI1: the song's tempo, beat and key, heard from the recording (2026-11-28)
+His words: "Can we make the canvas import a song and open the relevant tools to make it?"
+- Four components, NEW code, each proving its own numbers (node tests/components.mjs): spectral-features (FFT frames, band energy, flux,
+  centroid — 8 checks) · onset-detector (spectral flux by band, low · mid · high · all; the envelopes — 14) · beat-tracker (tempo, the octave
+  from the kicks and snares never the hats, the beat on the kicks, the downbeat, the other octave — 19: 87 · 120 · 128 · 140 · 174 BPM each
+  within 0.5 and on the kick) · key-detector (chroma → Krumhansl–Kessler, 24 keys — 11: C · A minor · F# minor · E♭ · G). Contracts 48 of 48.
+- On the layers song of 3.258 (truth 140 BPM, A, first beat 0.1 s): **140.02 BPM, A minor**, in 0.7 s. Drums alone: first beat 0.101 s, bar
+  0.101 s (exact). The full mix: the beat half a beat late (0.315 s) — its bass is syncopated and its 375 Hz copy fills the mid band, so
+  neither the kicks nor the snares stand out on the beat. Kept open, not hidden: the import screen will let him move the bar line by half a
+  beat (one click), and the gate (SI5) measures it.
+- Found on the way, fixed, each with a test: a kick's tail counted twice (floor 0.4 → 1, Gap 50 → 60 ms); hats on the off-beats pulled the
+  beat half a beat late (the beat now goes where the kicks and snares are strongest); 87 read as 174 and 128 as 64 (the envelope square-rooted;
+  the octave from the drums).
+- Next: SI2 the drums by band → a pattern; SI3 the lines; SI5 the tools opened, wired; the import screen shown to him first.
+
+## 3.258 Every layer, the screech coming in during the song; Song Import begins with audio (2026-11-28)
+His words: "Okay this is backwards. The screech is a sound that comes in during the song. Do every layer. Can we make the canvas import a song
+and open the relevant tools to make it?"
+- Every layer of the breakdown he pasted, from existing tools (docs/previews/rumble-layers.render.mjs; WAVs git-ignored), 12 bars at 140 in A:
+  hats fade in through Filter (1–2) → 1 the pulsing bass (Ripple: sine, FM ×1.5, short, Beat 7, Collide — fighting itself) (3–) → the drop
+  (5–8): 2 mid-bass (a copy of the pulse → EQ at 375 Hz) · 3 growl (Ripple triangle, triangle Mod ×3, FM amount rising each bar) · drums
+  two-step → 4 the screech comes in on bar 9, tightening (U3), the growl out, kick only → 11–12 the screech chopped, a breakbeat. 6 the voice:
+  his own (nothing recorded is shipped); a gap left on bar 8.
+- Measured: pulse 81 % under 150 Hz; mid-bass 0 % under 150, its most in 250–500 Hz; the screech from bar 9 at the pulse's level
+  (−19 / −16 dB vs −17; at first it came in 10 dB under — raised, as a Mixer fader would). Hats still soft in the intro (−47 dB) — his ear.
+- Song Import: SI1 (audio) first, spec ADDENDUM; these layers are the import test's known truth.
+
+## 3.257 Ripple 1.3: Dive curve; his pick U3; layer 1, the pulsing bass (2026-11-28)
+His words: "It's like the wavelength goes in an upward curve and then wobbles once it reaches the peak." · then, of U1–U3: "The third one
+is the best. Honestly, I think that might be it. I think it's just the sound in the background. I think it's the wobble. … I like glitchy,
+and oscillatory. Like it's fighting itself."
+- Dive curve (DIVE card): the rise bent (0 = as before). P239 13/13; presets unchanged (worst −68.4 dB).
+- His pick, U3: the screech (Ripple saw · square Mod ×4 · drive · rising an octave) on Wub Rate's steps 1/4 → 1/32 on the beat, louder as
+  it tightens, then chopped by 1/8 steps, square shape, Restart every step.
+- From the breakdown he pasted (another assistant's; "a reconstructed arrangement, not verified original stems"), layer 1 — the main
+  pulsing bass: sine · short envelope · FM · pitch and low-pass moving · saturation — made with Ripple (Wave sine, Mod ×2 sine, Dive 5 in
+  0.04 s, Env amt 2.5, Drive 12, Attack 2 ms / Decay 0.16 s / Sustain 0). "Fighting itself": the same with Beat 7 Hz, Collide from 25 Hz and
+  Mod ×1.5 — 14 notes heard as 25 pulses (17 when plain). Renders L1–L4 for his ear (scratchpad; no-toys).
+
+## 3.256 The wobble becomes a rhythm: an inventory and a study from existing tools, nothing new (2026-11-28)
+From the direction he pasted (another assistant's words): inspect what exists before adding parameters; "The wobble becomes a rhythm."
+- What does it, already: **Wub Rate** (steps of rates on the beat — 1/4 → 1/8 → 1/8t → 1/16 → 1/32 is the tightening; off = a gap; hold;
+  Restart every step = retriggering; shape saw-down = an attack every cycle, so a fast wobble turns to stabs; Depth stays where it is set;
+  Rate bend / Rate glide / a Rate input for a smooth speed-up) · **Glitch** (repeats on the grid, Chaos 0 = only where fired — controlled,
+  not random) · **Ripple** (the sub alone; a ~370 Hz square layer with a short envelope as stabs; the squeak with MOD; Collide slow → fast)
+  · **Pads** (two-step, then a breakbeat) · Wub Osc's Level / an Automation lane for the build in loudness.
+- The study (docs/previews/rumble-study.render.mjs; WAVs git-ignored): measured on the growl alone — bars 1–4 2.3 · 4.7 · 9.7 · 18.7
+  wobbles a second, brightness depth ±474 · 478 · 460 Hz (held), level −27 → −19 dB (the build); the gap −34.5 dB; Glitch fired on bars 6, 8.
+- Found in my render script (not a tool): it took a tool's first audio out, which on Wub Osc is its slot's send (before Level) — the level
+  build vanished. Ports marked internal are skipped now; Ripple and Spatial Organism have no slots, so 3.255's renders and preset check stand.
+- Missing (asked, not built): Ripple has no Level / gate input for Wub Rate to chop it; the study is not yet a Setup he can open (T-109).
+
+## 3.255 Ripple 1.2: Mod, a square two octaves up bending each voice (FM) — the squeak recipe (2026-11-28)
+From the text he pasted (another assistant's, not his words): "A sawtooth oscillator. Modulation from a square wave two octaves higher.
+Low-pass filter modulation. Soft distortion. Two-voice unison and reverb. An automated pitch envelope." Before it, his: "Two frequencies
+percussing into each other and then rippling." · "It's a slow wobble in. High pitched." · "it wobbles a bit hard and it's rapid. Like a
+screech. I think it is a a voice."
+- Ripple had every part of the recipe but the modulator. Added MOD: Mod amount (the FM index; 0 = off, the default, and a note is built
+  exactly as before), Mod ratio (4 = two octaves up), Mod wave (square · sine · saw · triangle); one modulator per voice, following its
+  voice's Dive; live while a note sounds. First defined as a bend in the note's frequency: at 0.6 that was an index of 0.15, hardly heard
+  (the 3rd–8th harmonics moved < 3 dB) — redefined as the index, now the 3rd harmonic leads and the upper ones lift 10–20 dB (measured).
+- Five renders for his ear (scratchpad, not committed — no-toys): S0 the recipe without the square (to compare) · S1 the recipe · S2 a harder
+  screech · S3 one held note rising in slowly · S4 a sine modulator, softer. Ripple → Spatial Organism (Room), an LFO on Cutoff.
+- tests P239 12/12 (+2: sidebands at 3f and 5f with Mod 1, none with 0; Mod 0 by default and in every preset), the tool contract 4/4; every
+  preset against 1.1.0 worst −69.7 dB (gate −60; the rest is T-105); boundary 10/10, design check no worse, 210 manifests, tool needs 27.
+
 ## Release 0.2.43 (2026-11-27)
 His words: "yes merge i meant and release." — 3.253 Hits, 3.254 Pitch → Notes (and the silent sink that keeps them running).
 

@@ -1,3 +1,13 @@
+ERAVOS v0.2.44 (2026-11-29)
+
+Install: ERAVOS-Setup-0.2.44.exe from the release, or ERAVOS offers it by itself.
+
+- Ripple, MOD: a second oscillator bends each voice (Mod amount, Mod ratio, Mod wave). Ratio 4 with a square is the screech: a saw
+  bent by a square two octaves up. Mod amount 0 is off — every preset sounds as it did.
+- Ripple, Dive curve: the climb into a note bent — slow at first, then sweeping up into it (below 0: fast, then easing in). 0 is the
+  straight glide as before.
+- Underneath, for importing songs (no screen yet): ERAVOS can hear a recording's tempo, its beats and its key.
+
 ERAVOS v0.2.43 (2026-11-27)
 
 Install: ERAVOS-Setup-0.2.43.exe from the release, or ERAVOS offers it by itself.
