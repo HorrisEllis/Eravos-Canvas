@@ -2,6 +2,21 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.266 The Voice Lab begins: vocal-tract, a voice made from nothing — it sings and it screams (2026-11-29)
+His words: "I think it's a scream. The screech. In rumble. Like a high pitched screech with a glitchy wobble like sound." · "Voice lab next?
+Like need that I feel like?"
+- tools/music/components/vocal-tract (VL3, CREATE first — his order of 2026-11-26): a throat (Rosenberg glottal pulse; Tension shortens the
+  open phase and sharpens the closure), the air (Breath), the tearing (Rasp: jitter, shimmer, every other cycle weakened — a ghost an octave
+  under, a scream's growl), the mouth (five resonances from filter-formant's one vowel table — the same mouths Wobble Bass speaks with; Vowel
+  A → B by Morph; Length; gliding), the lips (+6 dB an octave), Grit, Level. Contract 49 of 49; loads in the app.
+- vocal-tract.test.mjs 30 checks: every vowel's F1–F3 within 3 % of the table (AH 725 · 1095 · 2455 for 730 · 1090 · 2440), it sings 110–880 Hz
+  within 3 cents, rasp's ghost only with rasp, a normal voice −18…−35 dB at 2 kHz, the loudness even across tension, breath, morph, length.
+- Measured on the way: the first throat was ~40 dB down at 2 kHz — dull; the lips and a sharper closure brought a normal voice to −27 dB and a
+  pressed one to −9 (the scream's edge); loudness swung 14× with tension (evened); breath was barely airy (raised). The first four screams I
+  sent were the dull throat — sent again (docs/previews/scream.render.cjs): a scream, the scream chopped with a square, tightening wobble
+  (the Rumble kind), a higher torn one (its ghost 13 dB over the note: it may read an octave low), and the same voice singing.
+- Next in the Voice Lab: the Voice tool's face shown to him first (VT2), then VL4 letter-to-sound (consonants; his lyrics sung).
+
 ## 3.265 Glass Teeth · Full Depth: the screech comes back glitchy and wobbly, never long (2026-11-29)
 His words: "the squeek coming back. its too long and loose, make it glitchy wobbly. its fantastic other than that."
 - Only the screech changed. It came back as one held note of four bars in the break and 16-step holds in drop 2; now short stabs only: a

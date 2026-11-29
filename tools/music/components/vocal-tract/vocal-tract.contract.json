@@ -1,0 +1,227 @@
+{
+ "schema": "eravos.component-contract/1",
+ "id": "vocal-tract",
+ "version": "1.0.0",
+ "domain": "music",
+ "kind": "source",
+ "kernel": "MusicParts.VocalTract",
+ "ports": [
+  {
+   "id": "pitch",
+   "dir": "in",
+   "type": "pitch",
+   "unit": "Hz",
+   "rate": "block"
+  },
+  {
+   "id": "out",
+   "dir": "out",
+   "type": "audio",
+   "rate": "audio"
+  }
+ ],
+ "variables": [
+  {
+   "key": "pitch",
+   "type": "number",
+   "min": 40,
+   "max": 2000,
+   "default": 220,
+   "role": "pitch",
+   "unit": "Hz"
+  },
+  {
+   "key": "vowelA",
+   "type": "enum",
+   "options": [
+    "OO",
+    "OH",
+    "AH",
+    "EH",
+    "EE",
+    "UH",
+    "AE",
+    "IH",
+    "ER",
+    "YOI"
+   ],
+   "default": "AH",
+   "role": "shape"
+  },
+  {
+   "key": "vowelB",
+   "type": "enum",
+   "options": [
+    "OO",
+    "OH",
+    "AH",
+    "EH",
+    "EE",
+    "UH",
+    "AE",
+    "IH",
+    "ER",
+    "YOI"
+   ],
+   "default": "AH",
+   "role": "shape"
+  },
+  {
+   "key": "morph",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "role": "shape"
+  },
+  {
+   "key": "tension",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "default": 0.5,
+   "role": "tone"
+  },
+  {
+   "key": "breath",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "default": 0.1,
+   "role": "colour"
+  },
+  {
+   "key": "rasp",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "role": "drive"
+  },
+  {
+   "key": "vibRate",
+   "type": "number",
+   "min": 0,
+   "max": 20,
+   "default": 5,
+   "role": "rate",
+   "unit": "Hz"
+  },
+  {
+   "key": "vibDepth",
+   "type": "number",
+   "min": 0,
+   "max": 200,
+   "default": 0,
+   "role": "depth",
+   "unit": "cents"
+  },
+  {
+   "key": "length",
+   "type": "number",
+   "min": 0.5,
+   "max": 1.6,
+   "default": 1,
+   "role": "voice"
+  },
+  {
+   "key": "grit",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "role": "drive"
+  },
+  {
+   "key": "glide",
+   "type": "number",
+   "min": 0,
+   "max": 500,
+   "default": 40,
+   "role": "time",
+   "unit": "ms"
+  },
+  {
+   "key": "level",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "default": 0.8,
+   "role": "level"
+  }
+ ],
+ "element": {
+  "version": 1,
+  "controls": [
+   {
+    "key": "pitch",
+    "role": "pitch",
+    "face": true
+   },
+   {
+    "key": "vowelA",
+    "role": "shape",
+    "face": true
+   },
+   {
+    "key": "vowelB",
+    "role": "shape",
+    "face": true
+   },
+   {
+    "key": "morph",
+    "role": "shape",
+    "face": true
+   },
+   {
+    "key": "tension",
+    "role": "tone",
+    "face": true
+   },
+   {
+    "key": "breath",
+    "role": "colour",
+    "face": true
+   },
+   {
+    "key": "rasp",
+    "role": "drive",
+    "face": true
+   },
+   {
+    "key": "vibRate",
+    "role": "rate",
+    "face": false
+   },
+   {
+    "key": "vibDepth",
+    "role": "depth",
+    "face": false
+   },
+   {
+    "key": "length",
+    "role": "voice",
+    "face": false
+   },
+   {
+    "key": "grit",
+    "role": "drive",
+    "face": true
+   },
+   {
+    "key": "glide",
+    "role": "time",
+    "face": false
+   },
+   {
+    "key": "level",
+    "role": "level",
+    "face": false
+   }
+  ],
+  "needs_ui": [
+   "kit.knob",
+   "kit.segmented"
+  ]
+ }
+}

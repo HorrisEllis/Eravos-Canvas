@@ -336,3 +336,5 @@ kept), or **open** (not done yet, and what is missing). Newest at the bottom. Ad
 | N-X187 | "i like how its like fighting itself. like glitchy almost" (2026-11-29) | **rule** for these songs: layers that fight (clashes, overlaps, ducking, stutters on the grid), never random | 3.263 |
 | N-X188 | "can you utilize the curves? and create a deep bass drop? like build tension, the hit it hard" (2026-11-29) | **built** (Pressure Drop) · his ear decides | 3.264 |
 | N-X189 | "the squeek coming back. its too long and loose, make it glitchy wobbly. its fantastic other than that." (2026-11-29) | **built** (3.265) · **rule**: the screech's return is stabs, never a held note | 3.265 |
+| N-X190 | "I think it's a scream. The screech. In rumble. Like a high pitched screech with a glitchy wobble like sound." (2026-11-29) | **built** (a made voice that screams: vocal-tract) · his ear decides | 3.266 |
+| N-X191 | "Voice lab next? Like need that I feel like?" (2026-11-29) | **begun** — VL3 vocal-tract built; next the Voice tool's face (shown first), then VL4 | `specs/eravos.voice-lab.spec` |
