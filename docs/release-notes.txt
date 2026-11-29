@@ -1,3 +1,15 @@
+ERAVOS v0.2.45 (2026-11-29)
+
+Install: ERAVOS-Setup-0.2.45.exe from the release, or ERAVOS offers it by itself.
+
+- Six new layered dubstep songs in Songs › Dubstep, every layer its own tool you can open and change: Collide In, Fight Itself, Glass Teeth,
+  Last Light, Glass Teeth · Full Depth (thirteen layers fighting each other — clashing bass, a growl and a talker over each other, the low
+  end ducking under every kick, an 808 boom on every kick, glitchy stutters on the grid) and Pressure Drop (a build made of curves, one bar
+  where the floor falls, then the drop hits).
+- Songs can now wire an effect's side inputs and settings (a kick into Collision's key) — every existing song plays as before.
+- Underneath, for importing songs (no screen yet): ERAVOS can read a recording's drums as a Pads pattern and its bass line by pitch.
+- Underneath, for the Voice Lab (no tool yet): a made voice — a throat, breath, rasp and a mouth of vowels — that sings.
+
 ERAVOS v0.2.44 (2026-11-29)
 
 Install: ERAVOS-Setup-0.2.44.exe from the release, or ERAVOS offers it by itself.

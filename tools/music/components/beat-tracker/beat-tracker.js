@@ -37,7 +37,9 @@
       let mu = 0; for (let i = 0; i < N; i++) mu += d[i]; mu /= N; for (let i = 0; i < N; i++) d[i] = Math.max(0, d[i] - mu);
       const acd = (x) => { const L = Math.round(x); let a = 0; for (let i = L; i < N; i++) a += d[i] * d[i - L]; return a / Math.max(1, N - L); };
       const slow = bestL * 2, fast = bestL / 2, r = acd(bestL);
-      if (fr * 60 / slow >= min && r < 0.25 * acd(slow)) { alt = fr * 60 / bestL; bestL = slow; }                 // the drums do not repeat at this beat: it is twice as long
+      const near = (L) => Math.abs(Math.log2(fr * 60 / L / prefer));   // how far a beat is from the tempo a listener leans to
+      if (fr * 60 / slow >= min && r < 0.25 * acd(slow) && near(slow) < near(bestL)) {   // only to a slower tempo that is the likelier one (87, not 70 for a 140 two-step)
+        alt = fr * 60 / bestL; bestL = slow; }                 // the drums do not repeat at this beat: it is twice as long
       else if (fr * 60 / fast <= max && acd(fast) > 0.3 * r) { alt = fr * 60 / bestL; bestL = fast; } } }          // they repeat at half of it too: it is twice as fast
     // 3 the comb: period and phase that gather the most envelope (fractional frames, linear between them)
     const ev = (x) => { const i = Math.floor(x), f = x - i; return i + 1 < N ? e[i] * (1 - f) + e[i + 1] * f : 0; };

@@ -668,5 +668,6 @@
 
   // ===================================================================================================== the songs
   if (window.Songbook && window.Songbook.add) SONGS.forEach(s => window.Songbook.add(Object.assign({ tools: 'per-note knobs and knob curves · bends with their own LFO · chords from one note · plays on pass k · chance · ratchets · swing · curve lanes on tools, effects and modulators · LFO · XY Pad · a tool driving a tool' }, s)));
-  window.DeepSongbook = { genres: GENRES.slice(), songs: SONGS.map(s => s.id), shelves: { '80s': GENRES.filter(g => /^deepwave/.test(g)), dubstep: GENRES.filter(g => /^deepstep/.test(g)) } };
+  // 3.262: its pen, kit, chords and lanes are shared (the layered songbook writes with them; never copied)
+  window.DeepSongbook = { helpers: { pen, chord, kit, lanes, swells, D }, genres: GENRES.slice(), songs: SONGS.map(s => s.id), shelves: { '80s': GENRES.filter(g => /^deepwave/.test(g)), dubstep: GENRES.filter(g => /^deepstep/.test(g)) } };
 })();

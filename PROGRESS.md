@@ -2,6 +2,128 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## Release 0.2.45 (2026-11-29)
+His words: "merge and release." — 3.260–3.267: Song Import SI2 / SI3, the six layered songs, effects with side inputs in songs, vocal-tract.
+
+## 3.267 His ear on the scream; the screech an octave or two higher, to pick (2026-11-29)
+His words: "the first three sound horrible, last one sounds great. i love the sound that starts at 32 seconds. all those layers sound great.
+the scream isn't the entire sound. you got close with what you made, but its higher pitch."
+- The made screams (vocal-tract takes 1–3) rejected; the same voice singing (take 4) kept — VL3 stays for the Voice Lab's singing.
+- The screech is one layer among the rest, and higher: Glass Teeth · Full Depth rendered with the screech as it is, an octave up and two
+  octaves up (the render script now lays settings on a tool after the song is written — nothing in the song changed until he picks);
+  measured on the screech alone: its strongest frequency 1,360 → 2,730 Hz. Three 41 s clips of bars 33–56 sent.
+
+## 3.266 The Voice Lab begins: vocal-tract, a voice made from nothing — it sings and it screams (2026-11-29)
+His words: "I think it's a scream. The screech. In rumble. Like a high pitched screech with a glitchy wobble like sound." · "Voice lab next?
+Like need that I feel like?"
+- tools/music/components/vocal-tract (VL3, CREATE first — his order of 2026-11-26): a throat (Rosenberg glottal pulse; Tension shortens the
+  open phase and sharpens the closure), the air (Breath), the tearing (Rasp: jitter, shimmer, every other cycle weakened — a ghost an octave
+  under, a scream's growl), the mouth (five resonances from filter-formant's one vowel table — the same mouths Wobble Bass speaks with; Vowel
+  A → B by Morph; Length; gliding), the lips (+6 dB an octave), Grit, Level. Contract 49 of 49; loads in the app.
+- vocal-tract.test.mjs 30 checks: every vowel's F1–F3 within 3 % of the table (AH 725 · 1095 · 2455 for 730 · 1090 · 2440), it sings 110–880 Hz
+  within 3 cents, rasp's ghost only with rasp, a normal voice −18…−35 dB at 2 kHz, the loudness even across tension, breath, morph, length.
+- Measured on the way: the first throat was ~40 dB down at 2 kHz — dull; the lips and a sharper closure brought a normal voice to −27 dB and a
+  pressed one to −9 (the scream's edge); loudness swung 14× with tension (evened); breath was barely airy (raised). The first four screams I
+  sent were the dull throat — sent again (docs/previews/scream.render.cjs): a scream, the scream chopped with a square, tightening wobble
+  (the Rumble kind), a higher torn one (its ghost 13 dB over the note: it may read an octave low), and the same voice singing.
+- Next in the Voice Lab: the Voice tool's face shown to him first (VT2), then VL4 letter-to-sound (consonants; his lyrics sung).
+
+## 3.265 Glass Teeth · Full Depth: the screech comes back glitchy and wobbly, never long (2026-11-29)
+His words: "the squeek coming back. its too long and loose, make it glitchy wobbly. its fantastic other than that."
+- Only the screech changed. It came back as one held note of four bars in the break and 16-step holds in drop 2; now short stabs only: a
+  tight envelope per note (its own 0.35 s attack made it loose), each wobbling inside itself (a bend whose LFO speeds up 1/16 → 1/64, square
+  so it jumps), ratchets that speed up, notes by chance, stabs doubling and climbing through build 2, and a Glitch on the screech itself
+  (fx10, after its room and echo; its chaos by section). The break and drop 2 chop it too (the second Wub Rate).
+- Measured on the screech alone: its longest unbroken sound 0.34–0.55 s (was 6.9 s), 27 · 22 · 52 · 52 separate stabs in break · build 2 ·
+  drop 2 · switch-up. P16 caught stabs off the key (root + 3 / + 5 semitones): scale steps now (Pressure Drop's one too).
+- tests/p262 12/12 (+: every screech note ≤ 4 steps, tight, wobbling; ratchets and chance; its own Glitch); P16 69/69 three times; song parts.
+
+## 3.264 Pressure Drop: the curves build it, the floor falls, the drop hits (2026-11-29)
+His words: "can you utilize the curves? and create a deep bass drop? like build tension, the hit it hard"
+- A sixth layered song (tools/music/data/layered-songbook.js): a 16-bar build made of curves, each a ramp of nine points, slow then steep
+  (ramp()): the pad's filter 300 Hz → 9 kHz, the pulse's ripple from a 0.5 Hz swell into a 12 Hz growl, its filter, grind and level, its clash
+  widening note by note, a riser climbing two octaves in one note with its vibrato tightening inside it (a bend whose LFO goes 1/4 → 1/32),
+  its FM brightening, the growl opening, the screech rising in at the half with its wobble tightening, the room around it opening, the snares
+  doubling bar by bar into a speeding ratchet, stutters in the last two bars, the XY Pad's growl FM. Then one bar — "the floor falls" — of
+  nothing but a sub (Earthquake Drop) diving two octaves, and the drop hits: a crash, the kick, an 808 boom on every kick, the sub, the
+  pulse fighting itself, the growl opening in every note, the screech's room snapped dry. Twice.
+- Measured, fixed: the fall was the loudest bar of the song (−7.6 dB against the drop's −9.8: the dive turned down); the build already held a
+  full sub (−19 dB under 60 Hz, as much as the drop) — not the pulse (its own Sub now a curve: 0 in builds) but the 808 boom, which Hits plays on
+  every kick in every section: its level is now a curve, 0 until the drops (Full Depth had the same, fixed the same). Now under 60 Hz: build
+  −33, the fall −22 (only the dive), the drop −17 — 16 dB of sub arrives on the hit; the whole mix jumps 5 dB. Wub Osc has no filter: the
+  riser brightens by its FM index (a lane on a knob it lacked was a fault). The talker's "root + 3 semitones" left the key on some chords
+  (P16 caught it): a third in the scale now, in both songs.
+- tests/p262 11/11 (+ the build's curves: ≥ 9 points, 0.5 → 12 Hz, slow then steep; no boom and no pulse sub in the builds, the boom on every
+  drop; two one-bar falls); P16 69/69, P188 19/19; song parts regenerated; validate.
+
+## 3.263 Glass Teeth · Full Depth: thirteen layers fighting; an effect's own settings and side inputs in a song (2026-11-29)
+His words: "love glass teeth. make sure you use the full depth of eravos. extremely layered" · "i like how its like fighting itself. like
+glitchy almost"
+- Glass Teeth kept as it is (its steps byte-identical); beside it Glass Teeth · Full Depth: 13 layers (drums, glitch percussion, clean sub,
+  an 808 boom, the pulse, mid-bass, growl, talker, hiccups, the wub rig, the screech, pad, piano), 10 effects (Glitch ×2, Spatial Organism,
+  Collision, OTT, Destroyer, Wub Filter, Tape Memory, Echo, Sidechain), 8 modulators (Wub Rate ×3, Tension Field, Hits, Follow, an S&H LFO,
+  the XY Pad), 6 routes. The layers fight: every pulse hit a clash (Collide from by note, harder at phrase ends; the clash's length swelling),
+  the growl and the talker over each other, Collision ducking the pulse under every kick and its duck turning the talker down, Hits making
+  every kick an 808 boom, the drums' tension (Tension Field) opening the growl and grinding the screech, Follow grinding the growl on every hit,
+  the drums stuttering / reversing / stopping on the grid, triplets and ratchets against the four, notes by chance and on some passes only.
+- Song Engine: an effect may carry configure and wires (f.wires: a kick into Collision's key) — every one of the 290 songs writes byte-identical
+  steps before and after (compared).
+- Measured, fixed: OTT lifted the growl ~10 dB (solo renders: −24 → −14 dB; gentler now); Follow "Kick Ducks" rests at full and raised the pad
+  wherever no kick played (now "Every Hit", resting at 0, to the growl's drive; the pad pumps by a Sidechain); the intro sat 3 dB under the drop
+  (now −19 against −10). Clipping 0.009 %. I had said fourteen layers: the test counted thirteen.
+- tests/p262 9/9 (the connectors wired as written, drop 2 plays clean); P188 19/19; song parts regenerated (+1 song); validate, boundary.
+
+## 3.262 Four layered dubstep songs from the Rumble breakdown's layers (2026-11-29)
+His words: "can you make some songs from that? like dubstep like skrillex style. full of layers"
+- tools/music/data/layered-songbook.js (data only, on the Dubstep shelf — no new category): Collide In (140, the breakdown in order) · Fight
+  Itself (150, the clash is the hook: per-note Collide from, harder at phrase ends, triplets against the two-step) · Glass Teeth (140, the
+  growl leads, its FM opening inside every note, stabs, stutters) · Last Light (140, piano and pad first, then every layer; the screech sings
+  the chord's tones). Every layer its own tool: the pulsing bass (fights itself), the mid-bass, the triangle-FM growl, the screech (Ripple's
+  MOD and Dive curve) with two Wub Rates on its filter — one tightening it over a build (Rate bend climbing), one chopping it (stabs, holds,
+  gaps) — drums on Pads with Glitch, Spatial Organism on the screech. The screech comes in during each song (his 2026-11-28), never first.
+  Technique, not anyone's notes. A place for his voice in each break (his recording; nothing recorded shipped).
+- Written with the deep songbook's pen, kit and lanes, now shared (DeepSongbook.helpers) — never copied; P188 19/19 unchanged.
+- Measured, fixed on the way: the screech was written an octave too high (its grind ~3.5 kHz, over its own 2.4 kHz filter — silent in every
+  band; found by rendering it alone); then ~8 dB under the pulse's grind and the hats (its levels raised); Collide In's intro was hats alone at
+  −49 dB (a low pulse swell under them now, −34 dB); builds as loud as drops (thinner, rising builds; the master evens loudness, the drops
+  carry 2–3 dB more under 150 Hz).
+- Rendered whole (docs/previews/layered-songs.render.mjs; WAVs git-ignored): no faults, clipping ≤ 0.002 %, 99–133 s each. tests/p262 7/7
+  (four songs on the shelf, each with every layer, the screech never first, each writes with no fault, each plays drop 2 with sound and no
+  clipping); P16 69/69, P44 29/29; the song parts regenerated (4 songs added, none changed; Ripple's parts new); validate, boundary 10/10.
+
+## 3.261 Song Import SI3: the bass line, by pitch; snares told by their noise (2026-11-29)
+His words: "merge and release, then keep building the import"
+- The bass line: the recording through filter-svf (low-pass 220 Hz, 36 dB) into pitch-tracker (both existing components); at every low hit
+  whose body rose (4 dB) with a steady pitch after it, a note — snapped into the key's scale, as long as the pitch holds up to the next hit;
+  per bar and as a Pattern Library bass pattern (semitones from the key's root: it plays in any key; bassPattern).
+- On the layers song: 36 bass notes, every one the pitch played (A1, C2, G1) on a step played; some hits missed, none wrong. Tried first: the
+  pitch tracker on every 8th / every 2nd sample (its fixed 2048-sample window became 0.46 s / 93 ms — longer than a bass hit: 0 / 21 notes of
+  57), so it runs at the full rate (~¼ of the song's length). A "fighting" bass runs sharp: read as A# until notes were snapped into the key.
+- The drums, measured not tuned: a snare is noise — flat across 1.5–5 kHz after the hit (0.77 and 0.87 measured on snares; every other hit
+  ≤ 0.34 / ≤ 0.63; the line at 0.7) — with its band's share of the sound (a rise from near silence counts for nothing). Two hand-set rules were
+  tried before it and each broke one of the two songs. A snare on a bass note's step is found now.
+- Honest limit kept: a kick and a bass note on the same step are both kept (the drums and the line); in the layers song the pulsing bass's
+  hits still read as kicks too on 3, 6, 14 — only stems (SI6) part them.
+- tests/song-import.test.mjs 16/16 (+5: a made bass under the drums — the key, ≥ 75 % of the notes read, ≥ 95 % on the pitch of their bar,
+  ≥ 80 % on a played step, the bass pattern).
+
+## 3.260 Song Import SI2: the drums, as a pattern; the bar line where the music sits (2026-11-29)
+His words: "merge and release, then keep building the import"
+- tools/music/data/song-import.js (window.SongImport, also node): SI1 (tempo, key, the beat grid) + SI2 — every onset on the 16th grid,
+  sorted by how much each band ROSE at the hit (just after against just before): the body under 120 Hz → kick, the noise at 1.5–5 kHz
+  above the body → snare, the air over 7 kHz → hat. Per bar, and the bar that repeats most as the pattern, in the Pattern Library's own
+  shape for the Pads (drumPattern). shift(r, beats) moves the bar line.
+- Tried first and measured wrong: a hit's band strengths alone (a kick's click read as a snare, the hat beside it lost); a band's share of
+  the whole (fine on drums alone, but in the layers song the bass and the screech hid every snare). The rise survives both.
+- The bar line: of eight half-beat places, the one with the kick on 1 and the strong snares on the beat — the layers song's full mix now
+  reads its bar at 0.101 s (truth 0.100; it was half a beat late, T-113), the drums alone still exact.
+- The layers song, drums alone: kick 0 · snare 8 · kick 10, hats on every eighth (even those under a kick), the breakbeat kick 0 · 6 · 10,
+  snare 4 · 12 with its ghosts on 7 and 15 — exactly what was played. The full mix: the same kick, snare and hats, plus the pulsing bass's
+  hits on 3, 6, 14 read as kicks — a bass hit is low too; SI3 (the lines, by pitch) is what tells them apart.
+- beat-tracker 1.0: the drums' octave rule only slows to a likelier tempo (a 140 two-step stays 140, not 70; 87 stays 87).
+- tests/song-import.test.mjs 11/11 (in CI): drums made with known truth — two-step and breakbeat patterns exact, 140 BPM, the bar on the
+  first kick, shift there and back. In the app: SongImport loads; validate, boundary 10/10.
+
 ## Release 0.2.44 (2026-11-29)
 His words: "merge and release, then keep building the import" — 3.255 Ripple MOD, 3.257 Dive curve, 3.259 Song Import SI1 (no screen yet).
 
