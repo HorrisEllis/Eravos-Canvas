@@ -1,0 +1,34 @@
+/* P262 — the layered songs (tools/music/data/layered-songbook.js). His words (2026-11-29): "can you make some songs from that? like dubstep like
+ * skrillex style. full of layers". Four songs built from the Rumble breakdown's layers, each its own tool; the screech comes in during each
+ * (his 2026-11-28: "The screech is a sound that comes in during the song"). Measured from what each song writes, and each played at drop 2. */
+window.__phase = 'P262';
+describe('P262 layered songs: the breakdown’s layers as songs, the screech coming in', () => {
+  const LS = () => window.LayeredSongbook, songs = () => Songbook.all({ same: true }).filter(s => LS().songs.includes(s.id));
+  const notesOf = (st, alias) => [].concat(...st.filter(x => x.op === 'event' && x.topic === 'clip_add' && (!alias || x.payload.lane === alias || (x.payload.target || '') === '@' + alias)).map(x => x.payload.notes || []));
+  it('four songs on the Dubstep shelf (no new category), each with every layer as its own tool', () => {
+    const all = songs(); assert.equal(all.length, 4, all.length + ' songs');
+    all.forEach(s => { const G = SongEngine.genres().find(g => g.id === s.genre); assert.ok(/step/.test(G.id), G.id + ' on the shelf');
+      ['pulse', 'mid', 'growl', 'screech', 'drums'].forEach(p => assert.ok(G.parts[p], s.title + ' has its ' + p));
+      assert.equal(G.parts.screech.organism, 'eravos.ripple'); assert.ok(G.parts.screech.configure.modAmt > 0 && G.parts.screech.configure.modRatio === 4, s.title + ': the screech is the square two octaves up (MOD)');
+      assert.ok(G.mods.filter(m => m.organism === 'eravos.wub-rate' && m.to === 'screech').length === 2, s.title + ': two Wub Rates on the screech (tighten, chop)'); });
+  });
+  it('the screech comes in during each song — never in its first section', () => {
+    songs().forEach(s => { const G = SongEngine.genres().find(g => g.id === s.genre); assert.ok(!G.form[0].play.includes('screech'), s.title + ': not in ' + G.form[0].name);
+      assert.ok(G.form.some(f => f.play.includes('screech')), s.title + ': it comes in'); });
+  });
+  it('every song writes on the canvas with no fault', async () => {
+    for (const s of songs()) { const rec = Recipes.get('eravos.recipe.engine.' + s.genre); rec._pinned = s.seed;
+      const U = TH.universe(0.5, { bpm: 140 }), n0 = U.K.faults.list().length; await Recipes.run(rec.id, { K: U.K, headless: true, clear: true });
+      assert.equal(U.K.faults.list().slice(n0).map(f => f.fault_class + ' ' + f.message).join(' | '), '', s.title + ': no fault'); }
+  });
+  ['ls-collide', 'ls-fight', 'ls-teeth', 'ls-light'].forEach(id => it(id + ' plays 4 bars of drop 2: sound, no fault, nothing clipping', async () => {
+    const s = Songbook.all({ same: true }).find(x => x.id === id), rec = Recipes.get('eravos.recipe.engine.' + s.genre); rec._pinned = s.seed;
+    const st = SongEngine.generate(s.genre, s.seed), bpm = st.find(x => x.op === 'bpm').bpm, barSec = 240 / bpm, U = TH.universe(0.2 + barSec * 4, { bpm }), n0 = U.K.faults.list().length;
+    await Recipes.run(rec.id, { K: U.K, headless: true, clear: true });
+    const tl = OrganismFactory.handle(U.K.registry.byOrganism('eravos.timeline')[0].instance_id).ctx, m = tl.internals.markers.find(x => x.name === 'drop 2'), s0 = (m.bar - 1) * 16, sd = barSec / 16;
+    for (let k = 0; k < 64; k++) { const t = 0.1 + k * sd; U.ctx.suspend(Math.max(0, Math.floor((t - 0.03) * U.ctx.sampleRate / 128) * 128 / U.ctx.sampleRate)).then(() => { U.T.renderTicks(s0 + k, s0 + k + 1, t); U.ctx.resume(); }); }
+    const buf = await TH.render(U), L = buf.getChannelData(0); let e = 0, clip = 0; for (const x of L) { e += x * x; if (Math.abs(x) > 0.98) clip++; }
+    assert.equal(U.K.faults.list().slice(n0).map(f => f.fault_class + ' ' + f.message).join(' | '), '', 'no fault');
+    assert.gt(Math.sqrt(e / L.length), 0.01, 'it sounds'); assert.lt(clip / L.length, 0.001, 'clipping ' + (100 * clip / L.length).toFixed(3) + ' %');
+  }));
+});

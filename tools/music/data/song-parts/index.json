@@ -1,7 +1,7 @@
 {
  "schema": "eravos.song-parts/1",
  "about": "songs decomposed (build/song-decompose.mjs — do not edit): per tool, the rhythms and lines it plays across the songs",
- "songs": 259,
+ "songs": 263,
  "failed": [],
  "tools": {
   "eravos.acid-synth": {
@@ -48,15 +48,15 @@
   },
   "eravos.pads": {
    "file": "pads.json",
-   "rhythms": 2765,
+   "rhythms": 2792,
    "lines": 0,
-   "bars": 18108
+   "bars": 18332
   },
   "eravos.piano": {
    "file": "piano.json",
-   "rhythms": 5,
-   "lines": 12,
-   "bars": 250
+   "rhythms": 6,
+   "lines": 18,
+   "bars": 282
   },
   "eravos.reese-bass": {
    "file": "reese-bass.json",
@@ -76,6 +76,12 @@
    "lines": 561,
    "bars": 5378
   },
+  "eravos.ripple": {
+   "file": "ripple.json",
+   "rhythms": 11,
+   "lines": 59,
+   "bars": 519
+  },
   "eravos.sub-engine": {
    "file": "sub-engine.json",
    "rhythms": 17,
@@ -85,8 +91,8 @@
   "eravos.supersaw": {
    "file": "supersaw.json",
    "rhythms": 67,
-   "lines": 889,
-   "bars": 6482
+   "lines": 890,
+   "bars": 6530
   },
   "eravos.swarm-oscillator": {
    "file": "swarm-oscillator.json",

@@ -2,6 +2,24 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.262 Four layered dubstep songs from the Rumble breakdown's layers (2026-11-29)
+His words: "can you make some songs from that? like dubstep like skrillex style. full of layers"
+- tools/music/data/layered-songbook.js (data only, on the Dubstep shelf — no new category): Collide In (140, the breakdown in order) · Fight
+  Itself (150, the clash is the hook: per-note Collide from, harder at phrase ends, triplets against the two-step) · Glass Teeth (140, the
+  growl leads, its FM opening inside every note, stabs, stutters) · Last Light (140, piano and pad first, then every layer; the screech sings
+  the chord's tones). Every layer its own tool: the pulsing bass (fights itself), the mid-bass, the triangle-FM growl, the screech (Ripple's
+  MOD and Dive curve) with two Wub Rates on its filter — one tightening it over a build (Rate bend climbing), one chopping it (stabs, holds,
+  gaps) — drums on Pads with Glitch, Spatial Organism on the screech. The screech comes in during each song (his 2026-11-28), never first.
+  Technique, not anyone's notes. A place for his voice in each break (his recording; nothing recorded shipped).
+- Written with the deep songbook's pen, kit and lanes, now shared (DeepSongbook.helpers) — never copied; P188 19/19 unchanged.
+- Measured, fixed on the way: the screech was written an octave too high (its grind ~3.5 kHz, over its own 2.4 kHz filter — silent in every
+  band; found by rendering it alone); then ~8 dB under the pulse's grind and the hats (its levels raised); Collide In's intro was hats alone at
+  −49 dB (a low pulse swell under them now, −34 dB); builds as loud as drops (thinner, rising builds; the master evens loudness, the drops
+  carry 2–3 dB more under 150 Hz).
+- Rendered whole (docs/previews/layered-songs.render.mjs; WAVs git-ignored): no faults, clipping ≤ 0.002 %, 99–133 s each. tests/p262 7/7
+  (four songs on the shelf, each with every layer, the screech never first, each writes with no fault, each plays drop 2 with sound and no
+  clipping); P16 69/69, P44 29/29; the song parts regenerated (4 songs added, none changed; Ripple's parts new); validate, boundary 10/10.
+
 ## 3.261 Song Import SI3: the bass line, by pitch; snares told by their noise (2026-11-29)
 His words: "merge and release, then keep building the import"
 - The bass line: the recording through filter-svf (low-pass 220 Hz, 36 dB) into pitch-tracker (both existing components); at every low hit
