@@ -36,3 +36,9 @@
 # The layers (3.258) are the test's truth: a song made in ERAVOS whose every layer, tempo (140) and key (A) are known — SI1–SI5 must find them.
 # Order (bottom up, each proven before the next): onset-detector → beat-tracker → key-detector (SI1) → SI2 drums by band → SI3 the lines →
 #   SI5 the nearest tools (the novelty fingerprint) and the canvas opened wired → the gate card. The import UI is shown to him before it is built.
+
+## ADDENDUM 2026-11-29 — SI2 built (3.260)
+# his words (2026-11-29): "merge and release, then keep building the import"
+# tools/music/data/song-import.js: the drums by how much each band rose at each hit (body → kick, noise above the body → snare, air → hat),
+#   per bar and the repeating bar as a Pads pattern (the Pattern Library's shape); the bar line chosen from eight half-beat places by the
+#   kick on 1 and the strong snares on the beat. tests/song-import.test.mjs (CI). Known: a bass hit reads as a kick until SI3 reads the lines.

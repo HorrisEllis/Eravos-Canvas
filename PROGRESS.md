@@ -2,6 +2,23 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.260 Song Import SI2: the drums, as a pattern; the bar line where the music sits (2026-11-29)
+His words: "merge and release, then keep building the import"
+- tools/music/data/song-import.js (window.SongImport, also node): SI1 (tempo, key, the beat grid) + SI2 — every onset on the 16th grid,
+  sorted by how much each band ROSE at the hit (just after against just before): the body under 120 Hz → kick, the noise at 1.5–5 kHz
+  above the body → snare, the air over 7 kHz → hat. Per bar, and the bar that repeats most as the pattern, in the Pattern Library's own
+  shape for the Pads (drumPattern). shift(r, beats) moves the bar line.
+- Tried first and measured wrong: a hit's band strengths alone (a kick's click read as a snare, the hat beside it lost); a band's share of
+  the whole (fine on drums alone, but in the layers song the bass and the screech hid every snare). The rise survives both.
+- The bar line: of eight half-beat places, the one with the kick on 1 and the strong snares on the beat — the layers song's full mix now
+  reads its bar at 0.101 s (truth 0.100; it was half a beat late, T-113), the drums alone still exact.
+- The layers song, drums alone: kick 0 · snare 8 · kick 10, hats on every eighth (even those under a kick), the breakbeat kick 0 · 6 · 10,
+  snare 4 · 12 with its ghosts on 7 and 15 — exactly what was played. The full mix: the same kick, snare and hats, plus the pulsing bass's
+  hits on 3, 6, 14 read as kicks — a bass hit is low too; SI3 (the lines, by pitch) is what tells them apart.
+- beat-tracker 1.0: the drums' octave rule only slows to a likelier tempo (a 140 two-step stays 140, not 70; 87 stays 87).
+- tests/song-import.test.mjs 11/11 (in CI): drums made with known truth — two-step and breakbeat patterns exact, 140 BPM, the bar on the
+  first kick, shift there and back. In the app: SongImport loads; validate, boundary 10/10.
+
 ## Release 0.2.44 (2026-11-29)
 His words: "merge and release, then keep building the import" — 3.255 Ripple MOD, 3.257 Dive curve, 3.259 Song Import SI1 (no screen yet).
 
