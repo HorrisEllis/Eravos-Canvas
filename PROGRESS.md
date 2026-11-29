@@ -2,6 +2,9 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## Release 0.2.44 (2026-11-29)
+His words: "merge and release, then keep building the import" — 3.255 Ripple MOD, 3.257 Dive curve, 3.259 Song Import SI1 (no screen yet).
+
 ## 3.259 Song Import SI1: the song's tempo, beat and key, heard from the recording (2026-11-28)
 His words: "Can we make the canvas import a song and open the relevant tools to make it?"
 - Four components, NEW code, each proving its own numbers (node tests/components.mjs): spectral-features (FFT frames, band energy, flux,
