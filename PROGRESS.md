@@ -2,6 +2,22 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.261 Song Import SI3: the bass line, by pitch; snares told by their noise (2026-11-29)
+His words: "merge and release, then keep building the import"
+- The bass line: the recording through filter-svf (low-pass 220 Hz, 36 dB) into pitch-tracker (both existing components); at every low hit
+  whose body rose (4 dB) with a steady pitch after it, a note — snapped into the key's scale, as long as the pitch holds up to the next hit;
+  per bar and as a Pattern Library bass pattern (semitones from the key's root: it plays in any key; bassPattern).
+- On the layers song: 36 bass notes, every one the pitch played (A1, C2, G1) on a step played; some hits missed, none wrong. Tried first: the
+  pitch tracker on every 8th / every 2nd sample (its fixed 2048-sample window became 0.46 s / 93 ms — longer than a bass hit: 0 / 21 notes of
+  57), so it runs at the full rate (~¼ of the song's length). A "fighting" bass runs sharp: read as A# until notes were snapped into the key.
+- The drums, measured not tuned: a snare is noise — flat across 1.5–5 kHz after the hit (0.77 and 0.87 measured on snares; every other hit
+  ≤ 0.34 / ≤ 0.63; the line at 0.7) — with its band's share of the sound (a rise from near silence counts for nothing). Two hand-set rules were
+  tried before it and each broke one of the two songs. A snare on a bass note's step is found now.
+- Honest limit kept: a kick and a bass note on the same step are both kept (the drums and the line); in the layers song the pulsing bass's
+  hits still read as kicks too on 3, 6, 14 — only stems (SI6) part them.
+- tests/song-import.test.mjs 16/16 (+5: a made bass under the drums — the key, ≥ 75 % of the notes read, ≥ 95 % on the pitch of their bar,
+  ≥ 80 % on a played step, the bass pattern).
+
 ## 3.260 Song Import SI2: the drums, as a pattern; the bar line where the music sits (2026-11-29)
 His words: "merge and release, then keep building the import"
 - tools/music/data/song-import.js (window.SongImport, also node): SI1 (tempo, key, the beat grid) + SI2 — every onset on the 16th grid,

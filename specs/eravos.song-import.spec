@@ -42,3 +42,7 @@
 # tools/music/data/song-import.js: the drums by how much each band rose at each hit (body → kick, noise above the body → snare, air → hat),
 #   per bar and the repeating bar as a Pads pattern (the Pattern Library's shape); the bar line chosen from eight half-beat places by the
 #   kick on 1 and the strong snares on the beat. tests/song-import.test.mjs (CI). Known: a bass hit reads as a kick until SI3 reads the lines.
+
+## ADDENDUM 2026-11-29 (2) — SI3, the bass line (3.261)
+# filter-svf (LP 220 Hz) → pitch-tracker; a note at each low hit whose body rose with a steady pitch, snapped into the key; bassPattern in the
+#   Pattern Library's shape. Snares by flatness (noise), not by hand-set band rules. The lead line (the main voice) is SI3's next part.

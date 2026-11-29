@@ -28,4 +28,15 @@ const set = (notes, n) => notes.filter(x => x.n === n).map(x => x.s).join(' ');
 { const x = track(140, 0.25, 6, () => TWO), r = SI.analyse(x, SR), s = SI.shift(r, 0.5), back = SI.shift(s, -0.5);
   ok(Math.abs(back.downbeat - r.downbeat) < 1e-9 && set(back.drums.pattern, SI.KICK) === set(r.drums.pattern, SI.KICK), 'shift: ½ a beat on and back is the same reading');
   ok(set(s.drums.pattern, SI.KICK) !== set(r.drums.pattern, SI.KICK), 'shift moves the drums on the grid'); }
+// SI3 the bass line: A1 · C2 · G1 · A1 a bar each on steps 0, 3, 6, 8, 11, 14, under the two-step drums — each note its pitch, in the key's root terms
+{ const bpm = 140, sx = 60 / bpm / 4, t0 = 0.25, bars = 8, ROOTS = [33, 36, 31, 33], STEPS = [0, 3, 6, 8, 11, 14], x = track(bpm, t0, bars, () => TWO);
+  for (let b = 0; b < bars; b++) STEPS.forEach(st => { const f = 440 * Math.pow(2, (ROOTS[b % 4] - 69) / 12), t = t0 + (b * 16 + st) * sx;
+    add(x, t, Math.round(sx * 1.3 * SR), i => 0.35 * Math.min(1, i / 80) * Math.exp(-i / (SR * 0.25)) * (Math.sin(2 * Math.PI * f * i / SR) + 0.5 * Math.sin(4 * Math.PI * f * i / SR) + 0.25 * Math.sin(6 * Math.PI * f * i / SR))); });
+  const r = SI.analyse(x, SR), all = r.bass.perBar.flat();
+  ok(r.key === 'A' || r.key === 'C', `the key from the bass and drums: ${r.key} ${r.mode}`);
+  ok(all.length >= bars * STEPS.length * 0.75, `${all.length} bass notes read of ${bars * STEPS.length}`);
+  const right = r.bass.perBar.reduce((a, b, i) => a + b.filter(q => q.n === ROOTS[i % 4]).length, 0); ok(right >= all.length * 0.95, `${right} of ${all.length} on the pitch played in their bar`);
+  // (3.261: a second note read 0.65–0.95 of a step into some notes — low onsets inside a decaying note; a note now needs its body to rise)
+  const onPlayed = all.filter(q => STEPS.includes(q.s)).length; ok(onPlayed >= all.length * 0.8, `${onPlayed} of ${all.length} bass notes on a step that was played`);
+  const bp = SI.bassPattern(r, 'Test'); ok(bp.type === 'bass' && bp.notes.length && bp.notes.every(q => Number.isInteger(q.r) && q.l >= 1), 'a Pattern Library bass pattern (semitones from the root)'); }
 console.log(`song-import: ${n} checks pass`);
