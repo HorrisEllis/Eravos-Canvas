@@ -351,7 +351,7 @@
     ];
     const brand = {
       tagline: 'A canvas of living instruments. Everything is in key, everything is on the beat — you can\'t play a wrong note.',
-      tip: 'Tip: drag audio files (her voice clips), a voice-pack .zip, a .mid or a saved .eravos.json anywhere onto the canvas.',
+      tip: 'Tip: drag audio files (her voice clips), a voice-pack .zip, a .mid or a saved .erv anywhere onto the canvas.',
     };
     const all = Object.values(UNITS).map(u => u.id);
     if (typeof S.unit !== 'function') { // pre-expansion shell: paint everything now

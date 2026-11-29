@@ -2,6 +2,16 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.268 Glitch lands on time; Save writes .erv; the two checks red on main fixed (2026-11-29)
+His words: "also gitch doesn't seem to do anything." · "i love this the uploaded json. but should be a .erv file."
+- Glitch (fx-glitch 1.0.1): the worklet counted its own frames from when it was made, while the engine booked events in the audio context's
+  time — a Glitch added a minute into a session played every event a minute late. It reads the context's clock (currentFrame) now.
+  tests/p268-glitch-late.test.js (fails on the old code: repeat 1 0.337 for 0.458); P17's Glitch tests green. Chaos still starts at 0.
+- Session › Save writes .erv (Erv.toErv); Open takes .erv and .eravos.json. Save → New → Open with an embedded clip round-trips (P4).
+- tests/mutants.test.mjs seed 11 draws 10 (3.204 widened the pool; its 8th draw is an inaudible insert, rightly not offered);
+  docs/previews/**/*.wav ignored (voice-rest.wav, 3.217, tripped no-toys — red on main since then; release.yml's pwsh step hid it).
+- His whole message mapped: docs/HIS-WORDS-MAP.md N-X195–N-X204, docs/TODO-LEDGER.md T-119–T-131.
+
 ## Release 0.2.45 (2026-11-29)
 His words: "can you merge and release?" — 3.260 SI2, 3.261 SI3, 3.262–3.265 the layered dubstep songs (Glass Teeth · Full Depth,
 Pressure Drop), 3.266 vocal-tract, 3.267 the screech auditioned. tools/music/compat/contracts.js regenerated (CI said out of date).

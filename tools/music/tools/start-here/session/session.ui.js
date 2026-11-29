@@ -33,7 +33,7 @@ OrganismFactory.reg('eravos.session', function (view) {
   view.bind('scale', (v) => { hint.textContent = '“' + (MT.HINTS[v] || '') + '”'; });
   const metro = UI.paramControl(view, cfg('metronome')), cin = UI.paramControl(view, cfg('countIn'), { size: 28 });
   // files
-  const fileIn = h('input', { type: 'file', accept: '.json', style: { display: 'none' } });
+  const fileIn = h('input', { type: 'file', accept: '.erv,.json', style: { display: 'none' } });
   fileIn.addEventListener('change', async () => { const f = fileIn.files[0]; if (f) view.emit('open', { text: await f.text() }); });
   const status = h('div', { class: 'uk-hint', text: '' });
   const auto = h('div', { class: 'uk-hint', text: 'autosave: —' });
@@ -53,7 +53,7 @@ OrganismFactory.reg('eravos.session', function (view) {
     h('div', { class: 'org-row' }, [name.el]),
     h('div', { class: 'org-row' }, [bpm.el, tap.el, metro.el, cin.el]),
     h('div', { style: { display: 'flex', gap: '10px', alignItems: 'center' } }, [wheel, h('div', { class: 'org-col' }, [h('span', { class: 'org-label', text: 'Scale' }), scale.el, hint])]),
-    h('div', { class: 'uk-group', style: { marginTop: '6px' } }, [h('div', { class: 'uk-group-title', text: 'PROJECT' }), h('div', { class: 'org-row' }, [UI.Button({ label: 'New', onClick: () => { if (confirm('Start a new song? (the current one stays in autosave)')) view.emit('new', {}); } }).el, UI.Button({ label: 'Open…', onClick: () => fileIn.click() }).el, UI.Button({ label: 'Save', hint: 'download a .eravos.json file (your clips are inside it)', onClick: () => view.emit('save', {}) }).el, projBtn.el, fileIn]), auto]),
+    h('div', { class: 'uk-group', style: { marginTop: '6px' } }, [h('div', { class: 'uk-group-title', text: 'PROJECT' }), h('div', { class: 'org-row' }, [UI.Button({ label: 'New', onClick: () => { if (confirm('Start a new song? (the current one stays in autosave)')) view.emit('new', {}); } }).el, UI.Button({ label: 'Open…', onClick: () => fileIn.click() }).el, UI.Button({ label: 'Save', hint: 'download a .erv file (your clips are inside it)', onClick: () => view.emit('save', {}) }).el, projBtn.el, fileIn]), auto]),
     h('div', { class: 'uk-group', style: { marginTop: '6px' } }, [h('div', { class: 'uk-group-title', text: 'EXPORT' }), h('div', { class: 'org-row' }, [bars.el, bits.el, autoL.el]), h('div', { class: 'org-row' }, [UI.Button({ label: '⤓ BOUNCE WAV', kind: 'primary big', onClick: () => view.emit('bounce', {}) }).el, UI.Button({ label: '⏺ Record', onClick: () => view.emit('record', {}) }).el]), prog, status]),
   );
 });

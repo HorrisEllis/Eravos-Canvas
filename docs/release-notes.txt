@@ -2,6 +2,9 @@ ERAVOS v0.2.45 (2026-11-29)
 
 Install: ERAVOS-Setup-0.2.45.exe from the release, or ERAVOS offers it by itself.
 
+- Fixed: Glitch did nothing when it was added after ERAVOS had been running — every stutter, reverse and stop came late. It lands on
+  the beat now.
+- Session › Save makes a .erv file (the layered one). Open takes .erv and the older .eravos.json.
 - Four layered dubstep songs on the Dubstep shelf, from the Rumble breakdown's layers: Collide In, Fight Itself, Glass Teeth and
   Last Light. Every layer is its own tool, and the screech comes in during the song.
 - Glass Teeth · Full Depth: thirteen layers fighting each other; the screech comes back glitchy and wobbly, never long.

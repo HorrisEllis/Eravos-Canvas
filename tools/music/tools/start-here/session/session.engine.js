@@ -65,12 +65,18 @@
       const fname = (ext) => (P.get('songName') || 'untitled').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_') + ext;
       ctx.onUI('save', null, () => {
         const snap = window.Workspace.snapshot();
-        const data = JSON.stringify(snap);
-        ctx.emitUI('file_ready', { name: fname('.eravos.json'), mime: 'application/json', data });
+        // 2026-11-29, his words: "i love this the uploaded json. but should be a .erv file." — Save writes .erv (the layered YAML,
+        // specs/eravos.erv-format.spec); a page without Erv still saves the JSON. Open takes both.
+        const E = window.Erv, name = (P.get('songName') || 'untitled').trim() || 'untitled';
+        if (E && E.toErv) ctx.emitUI('file_ready', { name: fname('.erv'), mime: 'application/yaml', data: E.toErv(snap, { name, app: 'ERAVOS ' + ((window.ERAVOS_DESKTOP && window.ERAVOS_DESKTOP.version) || '') }) });
+        else ctx.emitUI('file_ready', { name: fname('.eravos.json'), mime: 'application/json', data: JSON.stringify(snap) });
         ctx.emitUI('status', { text: `Saved ${snap.organisms.length} tools` + (Object.keys(snap.assets).length ? ` + ${Object.keys(snap.assets).length} audio clip(s) embedded` : '') });
       });
       ctx.onUI('open', { type: 'object', required: ['text'] }, async (p) => {
-        let snap; try { snap = JSON.parse(p.text); } catch (e) { return ctx.fault('ASSET_001', 'project file is not JSON'); }
+        let snap; try { snap = JSON.parse(p.text); } catch (e) {
+          if (!window.Erv) return ctx.fault('ASSET_001', 'project file is not JSON');
+          try { snap = window.Erv.fromErv(p.text).snap; } catch (e2) { return ctx.fault('ASSET_001', 'not an ERAVOS project: ' + e2.message); }   // a .erv
+        }
         if (!snap || !snap.workspace_version) return ctx.fault('ASSET_001', 'not an ERAVOS project (no workspace_version)');
         if (K.semver.parse(snap.workspace_version)[0] !== 1) return ctx.fault('MOUNT_005', 'workspace version ' + snap.workspace_version + ' unsupported');
         await window.Workspace.restore(snap); // this Session is replaced by the one in the file

@@ -8,7 +8,7 @@
     if (f.fault_class === 'RUNTIME_001' && /^MIDI/i.test(m)) return { text: 'Your MIDI controller couldn’t be used.', hint: 'Close other music apps (Windows lets only one app use a MIDI device), plug it in before opening ERAVOS, then press Connect MIDI.' };
     if (/MIDI out/i.test(m)) return { text: 'Couldn’t send to your MIDI device.', hint: 'Check it is still plugged in, then press Connect MIDI again.' };
     if (/bad MIDI/i.test(m)) return { text: 'That .mid file couldn’t be read — it may be damaged.', hint: 'Export it again from the program that made it.' };
-    if (/not an ERAVOS project|project file is not JSON|workspace version/i.test(m)) return { text: 'That file isn’t an ERAVOS project.', hint: 'Projects end in .eravos.json — use Session → Save to make one.' };
+    if (/not an ERAVOS project|project file is not JSON|workspace version/i.test(m)) return { text: 'That file isn’t an ERAVOS project.', hint: 'Projects end in .erv (older ones in .eravos.json) — use Session → Save to make one.' };
     if (/(not mounted|target .* gone|unmounted|cue target)/i.test(m)) return { text: `${who ? who + ': a' : 'A'} track points at a tool that isn’t on the canvas any more.`, hint: 'Pick another instrument in that track’s header.' };
     if (/AudioWorklet unavailable/i.test(m)) return { text: `${who || 'An effect'} is running in a simpler mode in this browser.`, hint: 'It still works; one or two options are off. Chrome and Edge run everything.' };
     if (/no audio loaded/i.test(m)) return { text: `${who || 'This tool'} has no sound loaded yet.`, hint: 'Drop an audio file on it, or send a clip to it.' };
