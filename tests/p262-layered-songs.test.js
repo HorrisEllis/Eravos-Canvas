@@ -22,8 +22,8 @@ describe('P262 layered songs: the breakdown’s layers as songs, the screech com
       assert.equal(U.K.faults.list().slice(n0).map(f => f.fault_class + ' ' + f.message).join(' | '), '', s.title + ': no fault'); }
   });
   // 3.263 his words (2026-11-29): "love glass teeth. make sure you use the full depth of eravos. extremely layered" · "i like how its like fighting itself"
-  it('Glass Teeth · Full Depth: thirteen layers, ten effects, eight modulators, the connectors wired (Collision keyed by the kick, Hits, Tension Field, Follow)', async () => {
-    const G = SongEngine.genres().find(g => g.id === 'layerstep-teeth-deep'); assert.equal(Object.keys(G.parts).length, 13); assert.equal(G.fx.length, 10); assert.equal(G.mods.length, 8);
+  it('Glass Teeth · Full Depth: thirteen layers, eleven effects, eight modulators, the connectors wired (Collision keyed by the kick, Hits, Tension Field, Follow)', async () => {
+    const G = SongEngine.genres().find(g => g.id === 'layerstep-teeth-deep'); assert.equal(Object.keys(G.parts).length, 13); assert.equal(G.fx.length, 11); assert.equal(G.mods.length, 8);
     const s = Songbook.all({ same: true }).find(x => x.id === 'ls-teeth-deep'), rec = Recipes.get('eravos.recipe.engine.' + s.genre); rec._pinned = s.seed;
     const U = TH.universe(0.5, { bpm: 140 }); await Recipes.run(rec.id, { K: U.K, headless: true, clear: true });
     const org = (id) => U.K.registry.get(id).organism_id, W = U.K.wires.list().map(w => org(w.src.instanceId) + ':' + w.src.hookId + ' → ' + org(w.dst.instanceId) + ':' + w.dst.hookId);
@@ -44,6 +44,14 @@ describe('P262 layered songs: the breakdown’s layers as songs, the screech com
       if (f.kind === 'build') { assert.equal(at(boom), 0, f.name + ': no boom'); assert.equal(at(sub), 0, f.name + ': no pulse sub'); }
       if (f.kind === 'drop') assert.gt(at(boom), 0, f.name + ': the boom'); return bar + f.bars; }, 1);
     assert.equal(G.form.filter(f => f.bars === 1 && f.play.join() === 'dive').length, 2, 'two one-bar falls, only the diving sub in them');
+  });
+  // 3.265 his words (2026-11-29): "the squeek coming back. its too long and loose, make it glitchy wobbly."
+  it('Full Depth: the screech never holds — every note short (≤ 4 steps), tight, wobbling inside itself; glitched by its own stutter', () => {
+    const s = Songbook.all({ same: true }).find(x => x.id === 'ls-teeth-deep'), st = SongEngine.generate(s.genre, s.seed);
+    const all = [].concat(...st.filter(x => x.op === 'event' && x.topic === 'clip_add' && x.payload.target === '@screech').map(x => x.payload.notes || []));
+    assert.gt(all.length, 40, all.length + ' screech notes'); assert.ok(all.every(q => q.l <= 4), 'longest ' + Math.max(...all.map(q => q.l)) + ' steps');
+    assert.ok(all.every(q => q.p && q.p.aA <= 0.01 && q.b && q.b.osc), 'every one tight and wobbling'); assert.ok(all.some(q => q.rt >= 2) && all.some(q => q.pr < 1), 'ratchets and chance');
+    assert.equal(SongEngine.genres().find(g => g.id === s.genre).fx[10].on, 'fx7', 'a Glitch on the screech');
   });
   ['ls-collide', 'ls-fight', 'ls-teeth', 'ls-light', 'ls-teeth-deep', 'ls-pressure'].forEach(id => it(id + ' plays 4 bars of drop 2: sound, no fault, nothing clipping', async () => {
     const s = Songbook.all({ same: true }).find(x => x.id === id), rec = Recipes.get('eravos.recipe.engine.' + s.genre); rec._pinned = s.seed;

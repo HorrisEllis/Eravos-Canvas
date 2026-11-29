@@ -335,3 +335,4 @@ kept), or **open** (not done yet, and what is missing). Newest at the bottom. Ad
 | N-X186 | "love glass teeth. make sure you use the full depth of eravos. extremely layered" (2026-11-29) | **built** (Glass Teeth · Full Depth; Glass Teeth kept) | 3.263 |
 | N-X187 | "i like how its like fighting itself. like glitchy almost" (2026-11-29) | **rule** for these songs: layers that fight (clashes, overlaps, ducking, stutters on the grid), never random | 3.263 |
 | N-X188 | "can you utilize the curves? and create a deep bass drop? like build tension, the hit it hard" (2026-11-29) | **built** (Pressure Drop) · his ear decides | 3.264 |
+| N-X189 | "the squeek coming back. its too long and loose, make it glitchy wobbly. its fantastic other than that." (2026-11-29) | **built** (3.265) · **rule**: the screech's return is stabs, never a held note | 3.265 |

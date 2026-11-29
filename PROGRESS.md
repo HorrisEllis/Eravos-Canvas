@@ -2,6 +2,16 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.265 Glass Teeth · Full Depth: the screech comes back glitchy and wobbly, never long (2026-11-29)
+His words: "the squeek coming back. its too long and loose, make it glitchy wobbly. its fantastic other than that."
+- Only the screech changed. It came back as one held note of four bars in the break and 16-step holds in drop 2; now short stabs only: a
+  tight envelope per note (its own 0.35 s attack made it loose), each wobbling inside itself (a bend whose LFO speeds up 1/16 → 1/64, square
+  so it jumps), ratchets that speed up, notes by chance, stabs doubling and climbing through build 2, and a Glitch on the screech itself
+  (fx10, after its room and echo; its chaos by section). The break and drop 2 chop it too (the second Wub Rate).
+- Measured on the screech alone: its longest unbroken sound 0.34–0.55 s (was 6.9 s), 27 · 22 · 52 · 52 separate stabs in break · build 2 ·
+  drop 2 · switch-up. P16 caught stabs off the key (root + 3 / + 5 semitones): scale steps now (Pressure Drop's one too).
+- tests/p262 12/12 (+: every screech note ≤ 4 steps, tight, wobbling; ratchets and chance; its own Glitch); P16 69/69 three times; song parts.
+
 ## 3.264 Pressure Drop: the curves build it, the floor falls, the drop hits (2026-11-29)
 His words: "can you utilize the curves? and create a deep bass drop? like build tension, the hit it hard"
 - A sixth layered song (tools/music/data/layered-songbook.js): a 16-bar build made of curves, each a ramp of nine points, slow then steep

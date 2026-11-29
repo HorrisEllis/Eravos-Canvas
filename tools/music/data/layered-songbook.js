@@ -255,11 +255,21 @@
       if (p === 'wob') { if (phraseEnd) { N(12, 4, at(deg, 2) + 12, 1, { p: { div: '1/32' }, b: { from: 0, to: -12, shape: 'linear' } }); return n; }
         N(2, 2, at(deg, 2), 0.9, { p: { div: '1/16t' }, pr: 0.8 }); N(10, 2, at(deg + 4, 2), 0.85, { p: { div: '1/32' }, x: { cond: { every: 2, at: 2 } } }); return n; }
       if (p === 'wub') { N(0, 8, at(deg, 2), 1); N(8, 8, at(deg, 2) + (phraseEnd ? 12 : 0), 0.95, { b: { from: 0, to: phraseEnd ? -12 : 0, shape: 'late', at: 0.6 } }); return n; }
-      if (p === 'screech') { const h = at(deg + 2, 4);
-        if (kind === 'break') { if (b === 4) N(0, 64, h, 0.8); return n; }
-        if (kind === 'build') { if (b === 0) N(0, sec.bars * 16 - 2, h, 0.85); return n; }
-        if (name === 'switch-up') { N(0, 16, h + (b % 2 ? 3 : 0), 0.9); return n; }
-        if (b >= 8 && b % 4 === 0) N(0, 16, h, 0.9); if (drop2b && b % 4 === 2) N(8, 8, h + 5, 0.85); return n; }
+      if (p === 'screech') { const h = at(deg + 2, 4), o = at(deg + 4, 4);
+        // 3.265 his words (2026-11-29): "the squeek coming back. its too long and loose, make it glitchy wobbly." — never a held note now:
+        // short stabs with a tight envelope (its own 0.35 s attack made it loose), each wobbling inside itself (a bend whose LFO speeds up,
+        // square: it jumps, not glides), ratchets that speed up, notes by chance, and a Glitch on the screech itself (fx10)
+        const tight = { aA: 0.004, aR: 0.05, diveTime: 0.06 }, wob = (r0, r1, d) => ({ rate: r0, rateTo: r1, depth: d, shape: 'square' });
+        const stab = (s, l, m, v, x) => N(s, l, m, v, Object.assign({ p: tight, b: { from: 0, to: 0, shape: 'linear', osc: wob('1/16', '1/64', 0.4) } }, x || {}));
+        if (kind === 'break') { if (b < 4) return n;                                                   // it comes back in the break's second half
+          stab(0, 2, h, 0.85); stab(3, 1, h, 0.7, { pr: 0.7 }); stab(4, 2, o, 0.8, { rt: 3, x: { rs: 'accel', rv: 'grow' } }); stab(8, 1, h + 12, 0.75, { pr: 0.6 });
+          stab(10, 3, h, 0.9, { b: { from: 0, to: phraseEnd ? -12 : -5, shape: 'late', at: 0.4, osc: wob('1/32', '1/64', 0.5) } }); stab(14, 2, o, 0.7, { rt: 2 }); return n; }
+        if (kind === 'build') { const every = b < sec.bars / 2 ? 4 : b < sec.bars - 1 ? 2 : 1;            // stabs doubling, climbing a scale step every two bars (in key: P16)
+          for (let s = 0; s < 16; s += every) stab(s, 1, at(deg + 2 + Math.floor(b / 2), 4), 0.6 + 0.35 * s / 16, { pr: 0.85 }); if (last) stab(12, 4, h + 12, 1, { rt: 8, x: { rs: 'accel', rv: 'grow' } }); return n; }
+        if (name === 'switch-up') { stab(0, 2, h, 0.9, { rt: 2 }); stab(4, 1, o, 0.8); stab(6, 2, at(deg + 3, 4), 0.85, { pr: 0.8 }); stab(10, 2, h, 0.9, { rt: 3, x: { rs: 'accel' } });
+          stab(13, 3, h + 12, 0.85, { b: { from: 0, to: -12, shape: 'late', at: 0.3, osc: wob('1/32', '1/64', 0.5) } }); return n; }
+        if (b < 8) return n; stab(0, 2, h, 0.9); stab(3, 1, h, 0.7, { pr: 0.7 }); stab(6, 2, o, 0.85, { rt: 2 });
+        if (drop2b) { stab(10, 1, h + 12, 0.8, { pr: 0.75 }); stab(12, 3, at(deg + 5, 4), 0.85, { rt: 3, x: { rs: 'accel', rv: 'grow' } }); } return n; }
       if (p === 'pad') { const c = chord(at, deg, 3, [2, 4, 6]); N(0, 16, c.root, 0.55, { x: { iv: c.iv, strum: kind === 'intro' ? 90 : 0 } }); return n; }
       if (p === 'piano') { const c = chord(at, deg, 4, [2, 4, 7]); [[0, 6, 0.7], [6, 2, 0.45], [10, 6, 0.55]].forEach(([s, l, v]) => N(s, l, c.root, v, { x: { iv: c.iv, strum: 45, ht: 10, hv: 0.08 } }));
         if (kind === 'break' && phraseEnd) N(14, 2, at(deg + 4, 5), 0.5, { rt: 3, x: { rs: 'decel', rv: 'fade' } }); return n; }
@@ -277,7 +287,8 @@
         L.add('pad', 'cutoff', 'Pad filter', s.kind === 'intro' ? [[a, 500], [e - 0.05, 2500]] : [[a, 1800]]);
         // the quiet parts quiet (measured: the intro's piano and pad sat 3 dB under the drop, 150–500 Hz as full as it)
         L.add('pad', 'level', 'Pad', [[a, s.kind === 'intro' || s.kind === 'break' ? 0.1 : 0.16]]); L.add('piano', 'level', 'Piano', [[a, s.kind === 'intro' ? 0.22 : 0.3]]);
-        screechLanes(L, s, s.kind === 'break' || s.name === 'build 2' ? 'in' : s.name === 'drop 2' || s.name === 'switch-up' ? 'chop' : 'out');
+        screechLanes(L, s, s.name === 'build 2' ? 'in' : s.kind === 'break' || s.name === 'drop 2' || s.name === 'switch-up' ? 'chop' : 'out');
+        L.add('fx10', 'chaos', 'Screech stutters', [[a, s.kind === 'break' ? 0.3 : s.name === 'build 2' ? 0.4 : s.name === 'switch-up' ? 0.35 : s.name === 'drop 2' ? 0.25 : 0]]);
         L.add('fx0', 'chaos', 'Drum stutters, reverses, stops', [[a, drop ? (s.name === 'switch-up' ? 0.35 : 0.18) : 0]]); L.add('fx1', 'room', 'Screech room', [[a, s.kind === 'break' ? 0.7 : 0.45]]);
         L.add('fx3', 'amount', 'Growl OTT', [[a, drop ? 0.4 : 0.12]]);   // OTT lifted the growl ~10 dB at 0.75 (measured): gentler L.add('fx6', 'wear', 'Pad tape wear', [[a, s.kind === 'break' ? 0.6 : 0.25]]);
         L.add('fx7', 'mix', 'Screech echo throws', [[a, s.kind === 'break' ? 0.45 : 0.15]]); L.add('fx8', 'chaos', 'Hiccup stutters', [[a, drop ? 0.25 : 0]]);
@@ -292,7 +303,8 @@
       { organism: 'eravos.tape-memory', preset: 'Third Generation Dub', on: 'pad' },
       { organism: 'eravos.fx-echo', preset: 'Dub Throw', on: 'fx1' },
       { organism: 'eravos.fx-glitch', preset: 'Pitched Stutter Up', on: 'fx4', configure: { chaos: 0 } },
-      { organism: 'eravos.sidechain-compressor', preset: 'Kick Breath', on: 'fx6' }],
+      { organism: 'eravos.sidechain-compressor', preset: 'Kick Breath', on: 'fx6' },
+      { organism: 'eravos.fx-glitch', preset: 'Stutter 1/16', on: 'fx7', configure: { chaos: 0 } }],   // fx10: the screech's own stutters (after its room and echo)
     mods: SCREECH_MODS.concat([
       { organism: 'eravos.wub-rate', preset: 'Riddim Stabs', to: 'fx5', key: 'wub' },
       { organism: 'eravos.tension-field', preset: 'Pre-Drop', wireFrom: ['drums', 'pads.hook.audio_out'], wireTo: 'tf.hook.audio_in' },
@@ -368,7 +380,7 @@
       if (p === 'screech') { const h = at(deg + 2, 4);
         if (kind === 'build') { if (b === Math.floor(sec.bars / 2)) N(0, (sec.bars - b) * 16 - 2, h, 0.85, { b: { from: -12, to: 0, shape: 'early', osc: { rate: '1/8', rateTo: '1/32', depth: 0.35, shape: 'triangle' } } }); return n; }   // in at the half: rising, its wobble tightening
         if (kind === 'break') { if (b === 4) N(0, 64, h, 0.8); return n; }
-        if (b >= 8 && b % 4 === 0) N(0, 16, h, 0.9); if (b >= 8 && b % 4 === 2) N(8, 8, h + 5, 0.85); return n; }
+        if (b >= 8 && b % 4 === 0) N(0, 16, h, 0.9); if (b >= 8 && b % 4 === 2) N(8, 8, at(deg + 3, 4), 0.85); return n; }   // a fourth in the key (h + 5 semitones could leave it)
       if (p === 'pad') { const c = chord(at, deg, 3, [2, 4, 6]); N(0, 16, c.root, 0.55, { x: { iv: c.iv, strum: kind === 'intro' ? 90 : 0 } }); return n; }
       if (p === 'piano') { const c = chord(at, deg, 4, [2, 4, 7]); [[0, 6, 0.7], [6, 2, 0.45], [10, 6, 0.55]].forEach(([s, l, v]) => N(s, l, c.root, v, { x: { iv: c.iv, strum: 45, ht: 10, hv: 0.08 } })); return n; }
       return null; },
