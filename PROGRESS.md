@@ -2,6 +2,9 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## Release 0.2.45 (2026-11-29)
+His words: "merge and release." — 3.260–3.267: Song Import SI2 / SI3, the six layered songs, effects with side inputs in songs, vocal-tract.
+
 ## 3.267 His ear on the scream; the screech an octave or two higher, to pick (2026-11-29)
 His words: "the first three sound horrible, last one sounds great. i love the sound that starts at 32 seconds. all those layers sound great.
 the scream isn't the entire sound. you got close with what you made, but its higher pitch."
