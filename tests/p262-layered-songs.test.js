@@ -5,8 +5,8 @@ window.__phase = 'P262';
 describe('P262 layered songs: the breakdown’s layers as songs, the screech coming in', () => {
   const LS = () => window.LayeredSongbook, songs = () => Songbook.all({ same: true }).filter(s => LS().songs.includes(s.id));
   const notesOf = (st, alias) => [].concat(...st.filter(x => x.op === 'event' && x.topic === 'clip_add' && (!alias || x.payload.lane === alias || (x.payload.target || '') === '@' + alias)).map(x => x.payload.notes || []));
-  it('four songs on the Dubstep shelf (no new category), each with every layer as its own tool', () => {
-    const all = songs(); assert.equal(all.length, 4, all.length + ' songs');
+  it('five songs on the Dubstep shelf (no new category), each with every layer as its own tool', () => {
+    const all = songs(); assert.equal(all.length, 5, all.length + ' songs');
     all.forEach(s => { const G = SongEngine.genres().find(g => g.id === s.genre); assert.ok(/step/.test(G.id), G.id + ' on the shelf');
       ['pulse', 'mid', 'growl', 'screech', 'drums'].forEach(p => assert.ok(G.parts[p], s.title + ' has its ' + p));
       assert.equal(G.parts.screech.organism, 'eravos.ripple'); assert.ok(G.parts.screech.configure.modAmt > 0 && G.parts.screech.configure.modRatio === 4, s.title + ': the screech is the square two octaves up (MOD)');
@@ -21,7 +21,17 @@ describe('P262 layered songs: the breakdown’s layers as songs, the screech com
       const U = TH.universe(0.5, { bpm: 140 }), n0 = U.K.faults.list().length; await Recipes.run(rec.id, { K: U.K, headless: true, clear: true });
       assert.equal(U.K.faults.list().slice(n0).map(f => f.fault_class + ' ' + f.message).join(' | '), '', s.title + ': no fault'); }
   });
-  ['ls-collide', 'ls-fight', 'ls-teeth', 'ls-light'].forEach(id => it(id + ' plays 4 bars of drop 2: sound, no fault, nothing clipping', async () => {
+  // 3.263 his words (2026-11-29): "love glass teeth. make sure you use the full depth of eravos. extremely layered" · "i like how its like fighting itself"
+  it('Glass Teeth · Full Depth: thirteen layers, ten effects, eight modulators, the connectors wired (Collision keyed by the kick, Hits, Tension Field, Follow)', async () => {
+    const G = SongEngine.genres().find(g => g.id === 'layerstep-teeth-deep'); assert.equal(Object.keys(G.parts).length, 13); assert.equal(G.fx.length, 10); assert.equal(G.mods.length, 8);
+    const s = Songbook.all({ same: true }).find(x => x.id === 'ls-teeth-deep'), rec = Recipes.get('eravos.recipe.engine.' + s.genre); rec._pinned = s.seed;
+    const U = TH.universe(0.5, { bpm: 140 }); await Recipes.run(rec.id, { K: U.K, headless: true, clear: true });
+    const org = (id) => U.K.registry.get(id).organism_id, W = U.K.wires.list().map(w => org(w.src.instanceId) + ':' + w.src.hookId + ' → ' + org(w.dst.instanceId) + ':' + w.dst.hookId);
+    ['eravos.pads:pads.hook.audio_out → eravos.band-collision:col.hook.key_in', 'eravos.pads:pads.hook.audio_out → eravos.hits:hit.hook.audio_in', 'eravos.hits:hit.hook.note_out → eravos.sub-engine:sub.hook.note_in',
+     'eravos.pads:pads.hook.audio_out → eravos.tension-field:tf.hook.audio_in', 'eravos.tension-field:tf.hook.tension → eravos.ripple:ripple.hook.mod_cutoff', 'eravos.band-collision:col.hook.duck_out → eravos.bass-forge:bf.hook.mod_level']
+      .forEach(w => assert.ok(W.includes(w), 'wired: ' + w));
+  });
+  ['ls-collide', 'ls-fight', 'ls-teeth', 'ls-light', 'ls-teeth-deep'].forEach(id => it(id + ' plays 4 bars of drop 2: sound, no fault, nothing clipping', async () => {
     const s = Songbook.all({ same: true }).find(x => x.id === id), rec = Recipes.get('eravos.recipe.engine.' + s.genre); rec._pinned = s.seed;
     const st = SongEngine.generate(s.genre, s.seed), bpm = st.find(x => x.op === 'bpm').bpm, barSec = 240 / bpm, U = TH.universe(0.2 + barSec * 4, { bpm }), n0 = U.K.faults.list().length;
     await Recipes.run(rec.id, { K: U.K, headless: true, clear: true });

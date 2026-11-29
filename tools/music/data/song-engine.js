@@ -186,6 +186,10 @@
       if (i === 0) col = 4;                      // effects start their own row under the instruments
       steps.push({ op: 'mount', organism: f.organism, as: 'fx' + i, at: place(f.organism), preset: Array.isArray(f.preset) ? pick(r, f.preset) : f.preset });
       steps.push({ op: 'patch', from: f.on, to: 'fx' + i });
+      // 3.263 (his: "make sure you use the full depth of eravos"): an effect may carry its own settings and side inputs — f.configure, and
+      // f.wires: [[[from, its hook], this effect's hook] …] (a kick into Collision's key). Effects without them are untouched.
+      if (f.configure) steps.push({ op: 'configure', target: 'fx' + i, params: f.configure });
+      (f.wires || []).forEach(([from, hook]) => steps.push({ op: 'wire', from, to: ['fx' + i, hook] }));
     });
     // 3.40: modulators and followers — tools with no lane of their own. A mod with `to` + `key` is wired from its first
     // violet output into that tool's violet input (Wub Rate → Wub Filter's "wub"); without `to` it is just mounted

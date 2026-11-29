@@ -2,6 +2,23 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.263 Glass Teeth · Full Depth: thirteen layers fighting; an effect's own settings and side inputs in a song (2026-11-29)
+His words: "love glass teeth. make sure you use the full depth of eravos. extremely layered" · "i like how its like fighting itself. like
+glitchy almost"
+- Glass Teeth kept as it is (its steps byte-identical); beside it Glass Teeth · Full Depth: 13 layers (drums, glitch percussion, clean sub,
+  an 808 boom, the pulse, mid-bass, growl, talker, hiccups, the wub rig, the screech, pad, piano), 10 effects (Glitch ×2, Spatial Organism,
+  Collision, OTT, Destroyer, Wub Filter, Tape Memory, Echo, Sidechain), 8 modulators (Wub Rate ×3, Tension Field, Hits, Follow, an S&H LFO,
+  the XY Pad), 6 routes. The layers fight: every pulse hit a clash (Collide from by note, harder at phrase ends; the clash's length swelling),
+  the growl and the talker over each other, Collision ducking the pulse under every kick and its duck turning the talker down, Hits making
+  every kick an 808 boom, the drums' tension (Tension Field) opening the growl and grinding the screech, Follow grinding the growl on every hit,
+  the drums stuttering / reversing / stopping on the grid, triplets and ratchets against the four, notes by chance and on some passes only.
+- Song Engine: an effect may carry configure and wires (f.wires: a kick into Collision's key) — every one of the 290 songs writes byte-identical
+  steps before and after (compared).
+- Measured, fixed: OTT lifted the growl ~10 dB (solo renders: −24 → −14 dB; gentler now); Follow "Kick Ducks" rests at full and raised the pad
+  wherever no kick played (now "Every Hit", resting at 0, to the growl's drive; the pad pumps by a Sidechain); the intro sat 3 dB under the drop
+  (now −19 against −10). Clipping 0.009 %. I had said fourteen layers: the test counted thirteen.
+- tests/p262 9/9 (the connectors wired as written, drop 2 plays clean); P188 19/19; song parts regenerated (+1 song); validate, boundary.
+
 ## 3.262 Four layered dubstep songs from the Rumble breakdown's layers (2026-11-29)
 His words: "can you make some songs from that? like dubstep like skrillex style. full of layers"
 - tools/music/data/layered-songbook.js (data only, on the Dubstep shelf — no new category): Collide In (140, the breakdown in order) · Fight

@@ -332,3 +332,5 @@ kept), or **open** (not done yet, and what is missing). Newest at the bottom. Ad
 | N-X183 | "Okay this is backwards. The screech is a sound that comes in during the song. Do every layer. Can we make the canvas import a song and open the relevant tools to make it?" (2026-11-28) | **done** (every layer, 3.258) · **open** (Song Import SI1, building) | `specs/eravos.song-import.spec` ADDENDUM 2026-11-28 |
 | N-X184 | "merge and release, then keep building the import" (2026-11-29) | **done** (release 0.2.44) · **open** (import SI2 →) | T-112 |
 | N-X185 | "can you make some songs from that? like dubstep like skrillex style. full of layers" (2026-11-29) | **built** (four songs, Songbook › Dubstep) · his ear decides | 3.262 `tools/music/data/layered-songbook.js` |
+| N-X186 | "love glass teeth. make sure you use the full depth of eravos. extremely layered" (2026-11-29) | **built** (Glass Teeth · Full Depth; Glass Teeth kept) | 3.263 |
+| N-X187 | "i like how its like fighting itself. like glitchy almost" (2026-11-29) | **rule** for these songs: layers that fight (clashes, overlaps, ducking, stutters on the grid), never random | 3.263 |

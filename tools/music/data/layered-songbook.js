@@ -200,6 +200,113 @@
   }, { id: 'ls-light', title: 'Last Light', seed: 3265, listen: 'A piano and a pad first; the drop keeps the chords under every layer, and the screech sings the chord’s tones.',
     drop: 'Drop 2 chops the screech’s melody into stabs.', voice: 'The break is the place for your voice, over the piano (a Sample Player on your recording).' });
 
+  // ===================================================================================================== 5. Glass Teeth · Full Depth — 140, everything ERAVOS has
+  // His words (2026-11-29): "love glass teeth. make sure you use the full depth of eravos. extremely layered" · "i like how its like fighting
+  // itself. like glitchy almost". Glass Teeth kept as it is; this is its idea with all of it: 13 layers, 10 effects, 8 modulators, and the
+  // layers fighting — every pulse hit a clash (its voices far apart, colliding), the growl and the talker over each other instead of taking
+  // turns, Collision making the low end step back under each kick band by band, Hits turning every kick into an 808 boom, Follow grinding
+  // the growl harder on every hit, the build's tension
+  // (Tension Field, listening to the drums) opening the growl and grinding the screech, the drums stuttering, reversing and stopping on the
+  // grid (Glitch), triplets and ratchets pushing against the four, notes that play by chance or only on some passes.
+  add({ id: 'layerstep-teeth-deep', label: 'Layered dubstep (Glass Teeth, full depth)', icon: '🦷', accent: '#c06bff', family: 'EDM', bpm: [140, 140], roots: [2], scales: ['minor'],
+    progs: [[1, 1, 6, 7], [1, 6, 1, 2]], leadRhythm: 'sparse', drums: { main: {} },
+    tagline: 'Glass Teeth with all of it: thirteen layers fighting — clashing pulse hits, growl and talker over each other, Collision ducking the low end under every kick, every kick an 808 boom, the build’s tension opening the growl, stutters, reverses and tape stops on the grid',
+    form: [S('intro', 'intro', 8, ['piano', 'pad', 'growl', 'perc']), S('build', 'build', 8, ['drums', 'perc', 'pulse', 'growl', 'pad']),
+      S('drop', 'drop', 16, ['drums', 'perc', 'sub', 'boom', 'pulse', 'mid', 'growl', 'talk', 'wob']), S('break', 'break', 8, ['piano', 'pad', 'growl', 'screech']),
+      S('build 2', 'build', 4, ['drums', 'perc', 'pulse', 'screech']), S('drop 2', 'drop', 16, ['drums', 'perc', 'sub', 'boom', 'pulse', 'mid', 'growl', 'talk', 'wob', 'screech']),
+      S('switch-up', 'drop', 8, ['drums', 'perc', 'sub', 'boom', 'wub', 'talk', 'screech']), S('outro', 'outro', 4, ['piano', 'growl'])],
+    parts: Object.assign(PARTS({ drums: 0.62, pulse: 0.44, mid: 0.36, growl: 0.38, screech: 0.24 }), {
+      perc: { role: 'drums', organism: 'eravos.pads', preset: 'Bass Music · Brostep Metal', name: 'Glitch percussion', configure: { volume: 0.42 } },
+      sub: { role: 'bass', organism: 'eravos.sub-engine', preset: 'Dubstep Sub Layer', name: 'Sub (clean, under it all)', configure: { level: 0.36 } },
+      boom: { role: 'bass', organism: 'eravos.sub-engine', preset: '808 Boom', name: '808 boom (played by every kick — Hits)', configure: { level: 0.24 } },
+      talk: { role: 'bass', organism: 'eravos.bass-forge', preset: 'Yoi Talker', name: 'Talker (over the growl)', configure: { level: 0.3 } },
+      wob: { role: 'bass', organism: 'eravos.wobble-bass', preset: 'Brostep Hiccup', name: 'Hiccups (Wobble Bass)', configure: { level: 0.26 } },
+      wub: { role: 'bass', organism: 'eravos.wub-osc', preset: 'FM Riddim 2:1', name: 'Wub rig (switch-up)', configure: { level: 0.3 } },
+      pad: { role: 'chords', organism: 'eravos.supersaw', preset: 'EDM Pad · Dark Minor Seventh Pad', name: 'Pad (pumped by the kick — Sidechain)', configure: { level: 0.2 } },
+      piano: { role: 'chords', organism: 'eravos.piano', preset: 'Felt Lullaby', name: 'Piano', configure: { level: 0.42 } } }),
+    bar(cx) { const { partKey: p, kind, b, deg, sec } = cx, { n, N, at } = pen(cx), last = b === sec.bars - 1, phraseEnd = b % 4 === 3, name = sec.name;
+      const drop2b = name === 'drop 2' && b >= 8;
+      if (p === 'drums') {
+        if (kind === 'build') { kit(N, { kick: b < sec.bars - 1 ? 'X.......X.......' : 'X...X...X.X.XXXX' }); for (let s = 0; s < 16; s += b < sec.bars / 2 ? 4 : b < sec.bars - 1 ? 2 : 1) N(s, 1, D('snare'), 0.35 + 0.6 * b / sec.bars);
+          if (last) N(8, 8, D('snare'), 1, { rt: 12, x: { rs: 'accel', rv: 'grow' } }); return n; }
+        if (kind !== 'drop') return n;
+        if (drop2b || name === 'switch-up') { kit(N, { kick: 'X.....X...X..X..', snare: '....X..o....X..o', hat: 'x.x.x.x.x.x.x.x.', perc: phraseEnd ? '........rr..rrrr' : '' }, { roll: 5, hum: 4, ghost: 0.6 }); return n; }
+        kit(N, { kick: 'X.........X..x..', snare: '........X.......', hat: 'x.xxx.xxx.xxx.x.', perc: phraseEnd ? '........rr..rrrr' : '' }, { roll: 4, hum: 3 }); return n; }
+      if (p === 'perc') {   // the glitch layer: 32nd ratchets that play by chance, rim triplets against the four, a hit only every other pass
+        if (kind === 'intro' || kind === 'outro') { for (let s = 2; s < 16; s += 4) N(s, 1, D('hat'), 0.35, { pr: 0.6, mt: 0.05 }); return n; }
+        [[3, 'rim', 0.5], [7, 'rim', 0.4], [11, 'rim', 0.5]].forEach(([s, k, v]) => N(s - (b % 2 ? 0.33 : 0), 1, D(k), v, { pr: 0.75 }));
+        N(14, 2, D('hat'), 0.6, { rt: 4, x: { rs: 'accel', rv: 'grow' }, pr: phraseEnd ? 1 : 0.4 });
+        N(6, 1, D('clap'), 0.55, { x: { cond: { every: 2, at: 1 } } }); return n; }
+      if (p === 'sub') { N(0, 7, at(deg, 1), 0.9); N(8, 6, at(deg, 1), 0.8, phraseEnd ? { b: { from: 0, to: -12, shape: 'late', at: 0.5 } } : null); return n; }
+      if (p === 'boom') return n;                                                                    // every kick plays it (Hits)
+      if (p === 'pulse') { const clash = phraseEnd ? [70, 100, 140] : [40, 60, 30];
+        if (kind === 'build') { pulseBar(N, at, deg, [[0], [8]], { len: 3, clash: [40] }); return n; }
+        pulseBar(N, at, deg, b % 2 ? [[0], [5.33], [8], [10.67]] : [[0], [8], [10], [13]], { len: 2, clash, x: { p: { beat: b % 2 ? 11 : 7 } } }); return n; }
+      if (p === 'mid') { [[6, 1], [7, 1], [14, 1], [15, 2]].forEach(([s, l], i) => N(s, l, at(deg, 2) + (i % 2 ? 12 : 0), 0.85, Object.assign({ p: { collideFrom: 50 + 25 * i } }, phraseEnd && i === 3 ? { rt: 3, x: { rs: 'accel' } } : {}))); return n; }
+      if (p === 'growl') { if (kind === 'intro' || kind === 'break' || kind === 'outro') { if (b % 2 === 0) growlBar(N, at, deg, [[0, 28, 0, 1.5]]); return n; }
+        if (kind === 'build') { growlBar(N, at, deg, [[0, 16, 0, 1 + 2 * b / sec.bars]]); return n; }
+        const r = at(deg, 2);
+        N(0, 6, r, 0.95, { c: { modAmt: [[0, 0.3], [1, 2.5]], cutoff: [[0, 1000], [0.6, 3600], [1, 1600]] }, b: { from: 0, to: phraseEnd ? 5 : 0, shape: 'late', at: 0.7, osc: { rate: '1/16', depth: 0.15, shape: 'triangle', fade: 0.5 } } });
+        N(8, 6, r + (phraseEnd ? 12 : 0), 0.95, { c: { modAmt: [[0, 0.6], [1, phraseEnd ? 4 : 3]] } }); return n; }
+      if (p === 'talk') { const r = at(deg, 2), say = (s, l, m, v, talk, form, x) => N(s, l, m, v, Object.assign({ p: { talk, formant: form }, c: { formant: [[0, form * 0.5], [1, Math.min(1, form + 0.4)]] } }, x || {}));
+        // over the growl, not after it: the two mouths fight for the same bar
+        if (name === 'switch-up') { say(0, 4, r, 1, 0.9, 0.8, { rt: 2 }); say(8, 8, r + 12, 0.9, 1, 1, { b: { from: 0, to: -24, shape: 'late', at: 0.3 } }); return n; }
+        say(4, 4, r + 3, 0.9, 0.7, 0.6, { mt: 0.12 }); say(12, 4, r, 0.85, 0.9, 0.9, { rt: phraseEnd ? 3 : 1, pr: 0.85 }); return n; }
+      if (p === 'wob') { if (phraseEnd) { N(12, 4, at(deg, 2) + 12, 1, { p: { div: '1/32' }, b: { from: 0, to: -12, shape: 'linear' } }); return n; }
+        N(2, 2, at(deg, 2), 0.9, { p: { div: '1/16t' }, pr: 0.8 }); N(10, 2, at(deg + 4, 2), 0.85, { p: { div: '1/32' }, x: { cond: { every: 2, at: 2 } } }); return n; }
+      if (p === 'wub') { N(0, 8, at(deg, 2), 1); N(8, 8, at(deg, 2) + (phraseEnd ? 12 : 0), 0.95, { b: { from: 0, to: phraseEnd ? -12 : 0, shape: 'late', at: 0.6 } }); return n; }
+      if (p === 'screech') { const h = at(deg + 2, 4);
+        if (kind === 'break') { if (b === 4) N(0, 64, h, 0.8); return n; }
+        if (kind === 'build') { if (b === 0) N(0, sec.bars * 16 - 2, h, 0.85); return n; }
+        if (name === 'switch-up') { N(0, 16, h + (b % 2 ? 3 : 0), 0.9); return n; }
+        if (b >= 8 && b % 4 === 0) N(0, 16, h, 0.9); if (drop2b && b % 4 === 2) N(8, 8, h + 5, 0.85); return n; }
+      if (p === 'pad') { const c = chord(at, deg, 3, [2, 4, 6]); N(0, 16, c.root, 0.55, { x: { iv: c.iv, strum: kind === 'intro' ? 90 : 0 } }); return n; }
+      if (p === 'piano') { const c = chord(at, deg, 4, [2, 4, 7]); [[0, 6, 0.7], [6, 2, 0.45], [10, 6, 0.55]].forEach(([s, l, v]) => N(s, l, c.root, v, { x: { iv: c.iv, strum: 45, ht: 10, hv: 0.08 } }));
+        if (kind === 'break' && phraseEnd) N(14, 2, at(deg + 4, 5), 0.5, { rt: 3, x: { rs: 'decel', rv: 'fade' } }); return n; }
+      return null; },
+    curves(secs) { const L = lanes();
+      secs.forEach(s => { const a = s.bar, e = s.bar + s.bars, drop = s.kind === 'drop';
+        L.add('perc', 'volume', 'Glitch percussion', s.kind === 'intro' ? [[a, 0.12], [e - 0.05, 0.42]] : [[a, 0.42]]);
+        L.add('growl', 'cutoff', 'Growl brightness', drop ? swells(a, e, 2, 1100, 4200) : [[a, 1300], [e - 0.05, s.kind === 'build' ? 3200 : 1300]]);
+        L.add('growl', 'modRatio', 'Growl ratio (coarse)', [[a, s.name === 'drop 2' ? 3.5 : 3]]);
+        L.add('growl', 'level', 'Growl (low until the drops)', drop ? [[a, 0.3]] : s.kind === 'build' ? [[a, 0.12], [e - 0.05, 0.26]] : [[a, 0.12]]);
+        L.add('pulse', 'level', 'Pulse', s.kind === 'build' ? [[a, 0.2], [e - 0.05, 0.38]] : [[a, 0.44]]);
+        L.add('pulse', 'collideTime', 'Pulse clash (how long it fights)', drop ? swells(a, e, 4, 0.08, 0.35) : [[a, 0.15]]);
+        L.add('talk', 'fm', 'Talker FM', drop ? swells(a, e, 2, 3, 12) : [[a, 2]]); L.add('wob', 'cutoff', 'Hiccup brightness', [[a, 1500], [e - 0.05, drop ? 6000 : 2000]]);
+        L.add('pad', 'cutoff', 'Pad filter', s.kind === 'intro' ? [[a, 500], [e - 0.05, 2500]] : [[a, 1800]]);
+        // the quiet parts quiet (measured: the intro's piano and pad sat 3 dB under the drop, 150–500 Hz as full as it)
+        L.add('pad', 'level', 'Pad', [[a, s.kind === 'intro' || s.kind === 'break' ? 0.1 : 0.16]]); L.add('piano', 'level', 'Piano', [[a, s.kind === 'intro' ? 0.22 : 0.3]]);
+        screechLanes(L, s, s.kind === 'break' || s.name === 'build 2' ? 'in' : s.name === 'drop 2' || s.name === 'switch-up' ? 'chop' : 'out');
+        L.add('fx0', 'chaos', 'Drum stutters, reverses, stops', [[a, drop ? (s.name === 'switch-up' ? 0.35 : 0.18) : 0]]); L.add('fx1', 'room', 'Screech room', [[a, s.kind === 'break' ? 0.7 : 0.45]]);
+        L.add('fx3', 'amount', 'Growl OTT', [[a, drop ? 0.4 : 0.12]]);   // OTT lifted the growl ~10 dB at 0.75 (measured): gentler L.add('fx6', 'wear', 'Pad tape wear', [[a, s.kind === 'break' ? 0.6 : 0.25]]);
+        L.add('fx7', 'mix', 'Screech echo throws', [[a, s.kind === 'break' ? 0.45 : 0.15]]); L.add('fx8', 'chaos', 'Hiccup stutters', [[a, drop ? 0.25 : 0]]);
+        L.add('mod7', 'posX', 'XY · X (growl FM)', drop ? swells(a, e, 4, 0.1, 0.9) : [[a, 0.2]]); L.add('mod7', 'posY', 'XY · Y (hiccup vowel)', drop ? swells(a, e, 2, 0.2, 0.8) : [[a, 0.3]]); });
+      return L.done(); },
+    fx: [{ organism: 'eravos.fx-glitch', preset: 'Chaos 50', on: 'drums', configure: { chaos: 0 } },
+      { organism: 'eravos.spatial-organism', preset: 'Wide Horizon', on: 'screech' },
+      { organism: 'eravos.band-collision', preset: 'Kick Takes the Floor', on: 'pulse', wires: [[['drums', 'pads.hook.audio_out'], 'col.hook.key_in']] },
+      { organism: 'eravos.fx-squash', preset: 'OTT Growl', on: 'growl' },
+      { organism: 'eravos.fx-destroyer', preset: 'Fold Growl', on: 'wob' },
+      { organism: 'eravos.wub-filter', preset: 'Riddim Notch', on: 'wub' },
+      { organism: 'eravos.tape-memory', preset: 'Third Generation Dub', on: 'pad' },
+      { organism: 'eravos.fx-echo', preset: 'Dub Throw', on: 'fx1' },
+      { organism: 'eravos.fx-glitch', preset: 'Pitched Stutter Up', on: 'fx4', configure: { chaos: 0 } },
+      { organism: 'eravos.sidechain-compressor', preset: 'Kick Breath', on: 'fx6' }],
+    mods: SCREECH_MODS.concat([
+      { organism: 'eravos.wub-rate', preset: 'Riddim Stabs', to: 'fx5', key: 'wub' },
+      { organism: 'eravos.tension-field', preset: 'Pre-Drop', wireFrom: ['drums', 'pads.hook.audio_out'], wireTo: 'tf.hook.audio_in' },
+      { organism: 'eravos.hits', preset: 'Kick Plays Bass', configure: { note: 26, length: 0.35 }, wireFrom: ['drums', 'pads.hook.audio_out'], wireTo: 'hit.hook.audio_in', out: 'hit.hook.note_out', into: ['boom', 'sub.hook.note_in'] },
+      { organism: 'eravos.level-follow', preset: 'Every Hit', wireFrom: ['drums', 'pads.hook.audio_out'], wireTo: 'fol.hook.audio_in' },   // rests at 0 ("Kick Ducks" rests at full, and raised the pad wherever no kick played — measured)
+      { organism: 'eravos.lfo', configure: { shape: 'sh', sync: true, div: '1/16', depth: 0.35 }, to: 'wob', key: 'cutoff' },
+      { organism: 'eravos.xy-pad', configure: { maxX: 0.6, maxY: 0.5 } }]),
+    routes: [{ from: 'mod3', out: 'tension', to: 'growl', key: 'cutoff' }, { from: 'mod3', out: 'tension', to: 'screech', key: 'drive' },
+      { from: 'mod5', out: 'level', to: 'growl', key: 'drive' }, { from: 'fx2', out: 'duck', to: 'talk', key: 'level' },
+      { from: 'mod7', out: 'x', to: 'growl', key: 'knob.modAmt' }, { from: 'mod7', out: 'y', to: 'wob', key: 'knob.formantShift' }],
+    master: { compThresh: -12, compRatio: 3.5, reverbMix: 0.08 },
+  }, { id: 'ls-teeth-deep', title: 'Glass Teeth · Full Depth', seed: 3266, mood: ['edm', 'heavy', 'party'],
+    listen: 'Glass Teeth with all of it: every pulse hit a clash, the growl and the talker over each other, the low end stepping back under each kick, every kick an 808 boom.',
+    drop: 'Drop 2 brings the screech in chopped and turns the second half to a breakbeat; the switch-up is the wub rig, the talker and the screech fighting.', voice: 'The break is yours: over the piano and the tape-worn pad (a Sample Player on your recording).' });
+
   if (window.Songbook && window.Songbook.add) SONGS.forEach(s => window.Songbook.add(Object.assign({ tools: 'the Rumble breakdown’s layers, each its own tool: the pulsing bass (fights itself) · mid-bass · triangle-FM growl · the screech coming in (Wub Rate tightening, then chopping) · drums with Glitch' }, s)));
   window.LayeredSongbook = { genres: GENRES.slice(), songs: SONGS.map(s => s.id) };
 })();
