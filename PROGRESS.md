@@ -2,6 +2,14 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.267 His ear on the scream; the screech an octave or two higher, to pick (2026-11-29)
+His words: "the first three sound horrible, last one sounds great. i love the sound that starts at 32 seconds. all those layers sound great.
+the scream isn't the entire sound. you got close with what you made, but its higher pitch."
+- The made screams (vocal-tract takes 1–3) rejected; the same voice singing (take 4) kept — VL3 stays for the Voice Lab's singing.
+- The screech is one layer among the rest, and higher: Glass Teeth · Full Depth rendered with the screech as it is, an octave up and two
+  octaves up (the render script now lays settings on a tool after the song is written — nothing in the song changed until he picks);
+  measured on the screech alone: its strongest frequency 1,360 → 2,730 Hz. Three 41 s clips of bars 33–56 sent.
+
 ## 3.266 The Voice Lab begins: vocal-tract, a voice made from nothing — it sings and it screams (2026-11-29)
 His words: "I think it's a scream. The screech. In rumble. Like a high pitched screech with a glitchy wobble like sound." · "Voice lab next?
 Like need that I feel like?"
