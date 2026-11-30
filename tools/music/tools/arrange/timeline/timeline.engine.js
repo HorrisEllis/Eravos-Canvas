@@ -261,6 +261,9 @@
         const bars = clamp(Math.round(o.bars || 4), 1, 128);
         const c = { id: uid('C'), kind: 'notes', lane: lane.id, name: o.name || lane.name, startBar: snap16(o.startBar || 1), bars, notes: cleanNotes(o.notes, bars) };
         const L = cleanLoop(o.loop, bars); if (L) c.loop = L;
+        // 3.270 a clip may carry its own seed (the Song Engine's: song · seed · part · bar): its chance and humanize then play the same every
+        // time the song is made, not only within one project (its id is new on each load). Without one, the id as before.
+        if ((typeof o.seed === 'string' && o.seed) || Number.isFinite(o.seed)) c.seed = String(o.seed).slice(0, 80);
         if (o.fill && typeof o.fill === 'object') fillNotes(c, o.fill.progression, o.fill.style, o.fill.voicing);
         clips.push(c); sync(); return c;
       }
@@ -297,11 +300,11 @@
           const pass = Math.floor(tk.step16 / Math.max(1, L || c.bars * 16));   // which time round this clip (or its repeat) is playing
           c.notes.forEach((n, ni) => {
             if (Math.floor(n.s + 1e-9) !== lp || n.s >= room) return;
-            if (n.pr && chanceOf(c.id, ni, pass) >= n.pr) return;   // 3.117 chance: the same pass always decides the same way
+            if (n.pr && chanceOf(c.seed || c.id, ni, pass) >= n.pr) return;   // 3.117 chance: the same pass always decides the same way
             const x = n.x;
             if (x && x.cond) { const on = pass % x.cond.every === x.cond.at; if (on === !!x.cond.skip) return; }   // W3d when: this pass or not
             const len = Math.min(n.l, room - n.s), hits = n.rt || 1, each = len * sd / hits;
-            const jt = x && x.ht ? (chanceOf(c.id + '~t', ni, pass) * 2 - 1) * x.ht / 1000 : 0, jv = x && x.hv ? (chanceOf(c.id + '~v', ni, pass) * 2 - 1) * x.hv : 0;
+            const jt = x && x.ht ? (chanceOf((c.seed || c.id) + '~t', ni, pass) * 2 - 1) * x.ht / 1000 : 0, jv = x && x.hv ? (chanceOf((c.seed || c.id) + '~v', ni, pass) * 2 - 1) * x.hv : 0;
             const t0 = tk.time + (n.s - lp + (n.mt || 0)) * sd + jt;
             // the ratchet's hits: evenly (as before), speeding up or slowing down — u is where hit k starts, as a fraction of the note
             const at = (k) => !x || !x.rs ? k / hits : x.rs === 'accel' ? Math.pow(k / hits, 0.6) : 1 - Math.pow(1 - k / hits, 0.6);

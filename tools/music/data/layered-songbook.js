@@ -485,9 +485,84 @@
     master: { compThresh: -12, compRatio: 3, reverbMix: 0.08 },
   };
   SE.addGenre(CHEW); GENRES.push(CHEW.id);
-  [{ id: 'ls-chew', title: 'Chewed Glass', seed: 3269 }, { id: 'ls-chew-2', title: 'Chewed Glass II', seed: 3270 }, { id: 'ls-chew-3', title: 'Chewed Glass III', seed: 3271 }].forEach(x => SONGS.push(Object.assign({ genre: CHEW.id, mood: ['edm', 'heavy'],
+  // 3.270 his words (2026-11-29): "i love the third one, the other are just the same but a little different." — measured (build/reference-compare.mjs):
+  // I, II and III 0.04–0.17 apart. III stays (its id, seed and sound); I and II are replaced by the Rumble Walls below (they stay in git, 3.269).
+  [{ id: 'ls-chew-3', title: 'Chewed Glass III', seed: 3271 }].forEach(x => SONGS.push(Object.assign({ genre: CHEW.id, mood: ['edm', 'heavy'],
     listen: 'Glass Teeth’s growl leads; an octave above, the same growl chopped on 1/16 — stuttering, dropping out, its pitch wavering more each drop.',
     drop: 'The break lets the screech rise in alone; drop 2 brings it chopped and wavering over everything, as in Rumble.', voice: 'Your voice can sit over the break’s growl (a Sample Player on your recording).' }, x)));
+
+  // ===================================================================================================== 8–9. Rumble Wall I and II — 140, written toward Rumble as MEASURED
+  // 3.270 his words (2026-11-29): "doesn;t sound like rumble at all" · "use the null renderer." — Rumble's drop measured against Chewed Glass
+  // III's (build/reference-compare.mjs): most of its energy under 120 Hz (Chewed Glass 4 dB short), 120 Hz–2 kHz 7 dB lower, the top 5 dB
+  // lower, a crest of 6.8 dB (squashed into a wall; ours 13.8), and twice the movement frame to frame. So: a sub WALL (Ripple an octave down,
+  // its voices beating and colliding, the grind kept low and dark), the growl under it, the hats quiet, the master squashed — and the screech
+  // thin on top, chopped and wavering as measured. Two ways: I holds long diving wall notes; II chops the wall itself on 1/16 with Glitch.
+  // Rumble's sub, measured (1:56–2:04): around D1 (35–47 Hz), RISING on every beat — 35 → 41 → 47 Hz in ~0.43 s, then again — with short
+  // drop-outs at phrase ends. So each beat is a wall note rising in from 5 semitones under (Dive −5, curved slow-then-fast)
+  const WALL = { wave: 'saw', voices: 3, beat: 6, width: 0.3, sub: 1, grind: 0.45, midOct: '+1', octave: 0, drive: 18, bias: 0.4, cutoff: 420, res: 2, fEnv: 1.2, fDec: 0.12,
+    aA: 0.004, aD: 0.25, aS: 0.9, aR: 0.05, dive: -5, diveTime: 0.36, diveCurve: 0.4, collideFrom: 30, collideTime: 0.35, modAmt: 0.5, modRatio: 1.5, modWave: 'sine',
+    // and Rumble's whole drop — the sub too — pulses on 1/16 (every band's loudness strongest at 9.3 Hz, 77–96 % deep): Chop 1/16
+    chop: '1/16', chopLen: 0.5, chopGlitch: 0.1 };
+  const beatRise = (N, r, last) => { for (let q = 0; q < 16; q += 4) if (!(last && q === 12)) N(q, 4, r, 0.95); };   // a note a beat, each rising in; a gap at the phrase end
+  const SQUASH = { compThresh: -32, compRatio: 14, compAttack: 0.001, compRelease: 0.05, makeup: 5, ceiling: -1, reverbMix: 0.03, delayMix: 0 };
+  const wallParts = (o) => { const P = PARTS(Object.assign({ drums: 0.6, pulse: 0.35, mid: 0.18, growl: 0.22, screech: 0.22 }, o.lv || {})), pace = o.pace || '1/16';   // pace: the whole song's pulse
+    if (o.subUnder) P.floor = { role: 'bass', organism: 'eravos.ripple', preset: 'Clean Pressure', name: '0b · The floor (sub only, rising each beat under the chops)', configure: Object.assign({}, WALL, { grind: 0, sub: 1, collideFrom: 0, chop: pace, level: 0.55 }) };
+    P.wall = { role: 'bass', organism: 'eravos.ripple', preset: 'Tremor Hit', name: '0 · The wall (sub, fighting)', configure: Object.assign({}, WALL, o.wall || {}, { level: 0.6 }) };
+    Object.assign(P.growl.configure, { cutoff: 900, waver: 18, waverRate: 2.5, chop: pace, chopLen: 0.5 });
+    Object.assign(P.screech.configure, { aA: 0.004, cutoff: 3200, chop: o.screechChop || '1/16', chopLen: 0.35, chopGlitch: 0.6, waver: 80, waverRate: 5 });
+    return P; };
+  function wallGenre(id, label, icon, o) {
+    return { id, label, icon, accent: '#ff3d2e', family: 'EDM', bpm: [140, 140], roots: o.roots, scales: ['minor'], progs: o.progs, leadRhythm: 'sparse', drums: { main: {} }, tagline: o.tagline,
+      form: (() => { const f = o.subUnder ? ['floor'] : []; return [S('intro', 'intro', 8, ['drums', 'wall']), S('build', 'build', 8, ['drums', 'wall', 'growl'].concat(f)), S('drop', 'drop', 16, ['drums', 'wall', 'pulse', 'mid', 'growl'].concat(f)),
+        S('break', 'break', 8, ['wall', 'screech']), S('drop 2', 'drop', 16, ['drums', 'wall', 'pulse', 'mid', 'growl', 'screech'].concat(f)), S('outro', 'outro', 4, ['drums', 'wall'])]; })(),
+      parts: wallParts(o),
+      bar(cx) { const { partKey: p, kind, b, deg, sec } = cx, { n, N, at } = pen(cx), last = b === sec.bars - 1, phraseEnd = b % 4 === 3, odd = b % 2 === 1;
+        if (p === 'drums') {
+          if (kind === 'intro' || kind === 'outro') { kit(N, { kick: 'X.......X.......' }); return n; }
+          if (kind === 'build') { kit(N, { kick: 'X.......X.......' }); for (let s = 0; s < 16; s += b < sec.bars / 2 ? 4 : 2) N(s, 1, D('snare'), 0.4 + 0.5 * b / sec.bars); if (last) N(8, 8, D('snare'), 1, { rt: 12, x: { rs: 'accel', rv: 'grow' } }); return n; }
+          if (kind === 'break') return n;
+          kit(N, { kick: o.kick(odd), snare: '........X.......', hat: o.hat || 'x.x.x.x.x.x.x.x.', perc: phraseEnd ? '............rrrr' : '' }, { roll: 4, hum: 3 }); return n; }
+        if (p === 'wall') return o.wallBar(N, at, deg, kind, b, sec, phraseEnd, odd) || n;
+        if (p === 'floor') { beatRise(N, at(deg, 1), phraseEnd); return n; }   // under the chopped wall, rising each beat
+        if (p === 'growl') { if (kind === 'build') { if (b % 2 === 0) growlBar(N, at, deg, [[0, 28, 0, 1.5]]); return n; }
+          growlBar(N, at, deg, phraseEnd ? [[0, 4, 0, 3], [4, 4, 1, 4], [8, 8, 0, 4]] : [[0, 6, 0, 2.5], [8, 6, 0, 3]]); return n; }
+        if (p === 'mid') { [[6, 1], [14, 2]].forEach(([s, l]) => N(s, l, at(deg, 2), 0.8, { p: { collideFrom: 50 } })); return n; }
+        if (p === 'pulse') { pulseBar(N, at, deg, [[0], [8], [10]], { len: 2 }); return n; }
+        if (p === 'screech') { const h = at(deg + 2, 4); if (kind === 'break') { if (b === 4) N(0, 64, h, 0.8); return n; } if (b % 2 === 0) N(0, 16, h, 0.9); return n; }
+        return null; },
+      curves(secs) { const L = lanes();
+        secs.forEach(s => { const a = s.bar, e = s.bar + s.bars;
+          L.add('drums', 'volume', 'Drums', [[a, 0.6]]);
+          L.add('wall', 'cutoff', 'The wall opens and shuts (it never sits still)', s.kind === 'drop' ? swells(a, e, 4, 180, 900) : s.kind === 'build' ? [[a, 200], [e - 0.05, 1200]] : [[a, 300]]);
+          L.add('wall', 'beat', 'The wall fights harder in the drops', [[a, s.kind === 'drop' ? 9 : 4]]);
+          if (o.chopWall) L.add('wall', 'chopGlitch', 'The wall stutters more through each drop', s.kind === 'drop' ? [[a, 0.2], [e - 0.05, 0.9]] : [[a, 0.1]]);
+          L.add('growl', 'cutoff', 'Growl under the wall', s.kind === 'drop' ? swells(a, e, 2, 500, 1400) : [[a, 700]]);
+          L.add('growl', 'level', 'Growl', [[a, s.kind === 'drop' ? (o.lv && o.lv.growl || 0.22) : 0.12]]);
+          L.add('pulse', 'level', 'Pulse', [[a, o.lv && o.lv.pulse || 0.35]]);
+          screechLanes(L, s, s.kind === 'break' ? 'in' : s.name === 'drop 2' ? 'chop' : 'out');
+          L.add('fx0', 'chaos', 'Drum stutters', [[a, s.kind === 'drop' ? 0.12 : 0]]); L.add('fx1', 'room', 'Screech room', [[a, 0.3]]);
+          L.add('fx2', 'chaos', 'Wall stutters (Glitch)', [[a, s.kind === 'drop' ? (o.chopWall ? 0.35 : 0.2) : 0]]); });
+        return L.done(); },
+      fx: [{ organism: 'eravos.fx-glitch', preset: 'Build Roll', on: 'drums' }, { organism: 'eravos.spatial-organism', preset: 'Wide Horizon', on: 'screech' }, { organism: 'eravos.fx-glitch', preset: 'Build Roll', on: 'wall' }],
+      // the movement Rumble measures (its spectrum changes twice as much, frame to frame): the wall's cutoff stepping at random on 1/16 (mod2)
+      mods: SCREECH_MODS.concat([{ organism: 'eravos.lfo', configure: { shape: 'sh', sync: true, div: o.lfoDiv || '1/16', depth: o.lfoDepth || 0.6 }, to: 'wall', key: 'cutoff' }]), master: SQUASH };
+  }
+  const WALLS = [
+    wallGenre('layerstep-wall', 'Layered dubstep (a sub wall that fights itself)', '🧱', { roots: [2], progs: [[1, 1, 6, 7], [1, 6, 7, 1]],
+      tagline: 'A wall of sub: Ripple an octave down, its voices beating and colliding, every note diving in; the growl under it; the screech thin on top, chopped and wavering; the master squashed',
+      kick: (odd) => odd ? 'X.....X...X.....' : 'X.........X.....',
+      wallBar: (N, at, deg, kind, b, sec, phraseEnd) => { const r = at(deg, 1); if (kind === 'intro' || kind === 'break') { if (b % 2 === 0) N(0, 30, r, 0.9); return; } beatRise(N, r, phraseEnd); } }),
+    wallGenre('layerstep-wall-chop', 'Layered dubstep (the sub wall chopped and glitched)', '🪓', { roots: [4], progs: [[1, 7, 6, 7], [1, 1, 2, 7]], chopWall: true, screechChop: '1/32', pace: '1/32', subUnder: true, lfoDiv: '1/32', lfoDepth: 0.7,
+      lv: { pulse: 0.3, mid: 0.12, growl: 0.18, screech: 0.34 }, hat: 'xxxxxxxxxxxxxxxx',
+      wall: { chop: '1/32', chopLen: 0.6, chopGlitch: 0.45, waver: 25, waverRate: 7 },
+      tagline: 'Rumble at double speed: the sub wall, its floor and the growl chopped on 1/32 — stuttering, dropping out and holding on more through each drop, its pitch wavering — under a growl and a screech chopped on 1/32; the master squashed',
+      kick: (odd) => odd ? 'X..X......X..X..' : 'X.........X.....',
+      wallBar: (N, at, deg, kind, b) => { const r = at(deg, 1); if (kind === 'intro' || kind === 'break') { N(0, 16, r, 0.9); return; } N(0, 16, r + (b % 4 === 3 ? 12 : 0), 0.95, { c: { modAmt: [[0, 0.3], [1, 2.5]] } }); } }),
+  ];
+  WALLS.forEach(g => { SE.addGenre(g); GENRES.push(g.id); });
+  [{ id: 'ls-wall', title: 'Rumble Wall', genre: 'layerstep-wall', seed: 3272 }, { id: 'ls-wall-2', title: 'Rumble Wall II', genre: 'layerstep-wall-chop', seed: 3273 }].forEach(x => SONGS.push(Object.assign({ mood: ['edm', 'heavy'],
+    listen: 'Written toward Rumble as measured: a wall of sub that fights itself, the mids and top held down, the master squashed, the screech thin on top.',
+    drop: 'Drop 2 brings the screech in chopped and wavering over the wall.', voice: 'Your voice can sit over the break (a Sample Player on your recording).' }, x)));
 
   if (window.Songbook && window.Songbook.add) SONGS.forEach(s => window.Songbook.add(Object.assign({ tools: 'the Rumble breakdown’s layers, each its own tool: the pulsing bass (fights itself) · mid-bass · triangle-FM growl · the screech coming in (Wub Rate tightening, then chopping) · drums with Glitch' }, s)));
   window.LayeredSongbook = { genres: GENRES.slice(), songs: SONGS.map(s => s.id) };

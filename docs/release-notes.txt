@@ -1,6 +1,6 @@
-ERAVOS v0.2.45 (2026-11-29)
+ERAVOS v0.2.46 (2026-11-30)
 
-Install: ERAVOS-Setup-0.2.45.exe from the release, or ERAVOS offers it by itself.
+Install: ERAVOS-Setup-0.2.46.exe from the release, or ERAVOS offers it by itself.
 
 - Fixed: Glitch did nothing when it was added after ERAVOS had been running — every stutter, reverse and stop came late. It lands on
   the beat now.
@@ -8,9 +8,18 @@ Install: ERAVOS-Setup-0.2.45.exe from the release, or ERAVOS offers it by itself
 - Ripple: CHOP and WAVER, made from the screech in Rumble (measured: chopped on 1/16 and 1/32, its pitch wavering). Chop gates every
   note on the song's grid (1/8, 1/16, 1/32), Length is how much of each step sounds, Glitch makes steps stutter, drop out or hold on. Waver
   makes the grind's pitch drift at random (the sub stays on the note). Both are off in every preset, so they sound as before.
-- Three new songs on the Dubstep shelf: Chewed Glass I, II and III — Glass Teeth's growl leading, the same growl an octave up chopped and
-  wavering, stuttering more through each drop; the screech comes in chopped as in Rumble.
+- Chewed Glass III (Dubstep shelf): Glass Teeth's growl leading, the same growl an octave up chopped and wavering, stuttering more
+  through each drop; the screech comes in chopped as in Rumble.
+- Rumble Wall and Rumble Wall II (Dubstep shelf), written toward Rumble as measured: a wall of sub rising in on every beat, the whole drop
+  chopped on 1/16 (II: 1/32), the mids and top held down, the master squashed, the screech thin on top.
+- Glitch, the Drum Machine and Ripple's Waver vary the same way every time a song plays (each hit still varies) — a song made twice
+  sounds the same twice.
 - Saved projects (.erv) go into Documents\ERAVOS\projects.
+
+ERAVOS v0.2.45 (2026-11-29)
+
+Install: ERAVOS-Setup-0.2.45.exe from the release, or ERAVOS offers it by itself.
+
 - Four layered dubstep songs on the Dubstep shelf, from the Rumble breakdown's layers: Collide In, Fight Itself, Glass Teeth and
   Last Light. Every layer is its own tool, and the screech comes in during the song.
 - Glass Teeth · Full Depth: thirteen layers fighting each other; the screech comes back glitchy and wobbly, never long.

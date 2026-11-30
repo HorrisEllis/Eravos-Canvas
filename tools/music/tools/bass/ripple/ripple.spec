@@ -57,7 +57,8 @@ acceptance:
 #   start); Glitch = the chance a step ratchets into two at twice the speed, drops out, or holds through — seeded by the note (the same note
 #   at the same time chops the same way). The sub is chopped with the grind. Off = a unity gain: every note as before.
 #   WAVER (Waver 0–200 cents; Waver rate 0.5–16 Hz): the grind's pitch (and its modulator's, so the ratio holds) drifts at random, smoothly —
-#   random-source (seeded, cosine glide), one for the tool; the sub stays on the note. 0 = nothing made (the source is made on first use).
+#   random-source's kernel (seeded, cosine glide) draws a path for each note (seeded by the note and its start), played as automation; the
+#   sub stays on the note. 0 at a note's start = nothing made for it. (3.270: first one shared worklet; two renders then wavered differently.)
 #   All five change while a note sounds (axiom 4). Every factory preset has both off.
 #   Proof: P239 (Chop 1/16 at 140: the loudness's strongest rate 9.33 Hz; Glitch puts 1/32 steps in; Waver 80: the pitch spreads by ±tens of
 #   cents, 0: by none; the presets have neither). ERAVOS makes a screech from these and the same measure finds it (P269).
@@ -68,7 +69,7 @@ dag:
   layer 0: random-source ✓ · saturator-tube ✓ · unison-stack ✓
   tool: eravos.ripple ← unison-stack + saturator-tube + random-source
   build order: random-source ✓ → saturator-tube ✓ → unison-stack ✓ → ripple
-  shared with: random-source 9 · saturator-tube 5 · unison-stack 17  (other tools on each)
+  shared with: random-source 11 · saturator-tube 5 · unison-stack 17  (other tools on each)
   in it now: unison-stack · saturator-tube · random-source
   comes out of it: —
   planned: —
