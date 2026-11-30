@@ -1,7 +1,7 @@
 {
  "schema": "eravos.song-parts/1",
  "about": "songs decomposed (build/song-decompose.mjs — do not edit): per tool, the rhythms and lines it plays across the songs",
- "songs": 265,
+ "songs": 268,
  "failed": [],
  "tools": {
   "eravos.acid-synth": {
@@ -48,9 +48,9 @@
   },
   "eravos.pads": {
    "file": "pads.json",
-   "rhythms": 2810,
+   "rhythms": 2812,
    "lines": 0,
-   "bars": 18566
+   "bars": 18722
   },
   "eravos.piano": {
    "file": "piano.json",
@@ -78,9 +78,9 @@
   },
   "eravos.ripple": {
    "file": "ripple.json",
-   "rhythms": 20,
-   "lines": 91,
-   "bars": 808
+   "rhythms": 22,
+   "lines": 106,
+   "bars": 1321
   },
   "eravos.sub-engine": {
    "file": "sub-engine.json",

@@ -32,13 +32,15 @@ const pitch = AM.pitch(mono, SR, PHRASE[0].t + 0.2, PHRASE[0].t + 0.5).hz; ok(Ma
 ok(AM.rms(mono, SR, 2.7, 2.79) < 1e-3, 'silent after the last note');
 
 // 4 · offered = plays cleanly AND heard to differ; a clipping or inaudible mutant is never offered; the same seed, the same sounds
-for (const [seed, count] of [[7, 6], [11, 8], [23, 10]]) {
+// seed 11 draws 10 (was 8): 3.204 gave ensemble-core and osc-noise adapters, so the pool it draws from grew and its 8th draw became an
+// inaudible insert (a bitcrusher at 24 bits / 48 kHz) — rightly not offered; the 9th and 10th give it two offered again (2026-11-29)
+for (const [seed, count] of [[7, 6], [11, 10], [23, 10]]) {
   const R = run({ seed, count });
   ok(R.rows.every(r => r.offered === (r.ok && r.fromParent >= 0.005)), `seed ${seed}: offered means plays and heard`);
   ok(R.rows.filter(r => r.offered).length >= 2, `seed ${seed}: at least two mutants offered (got ${R.rows.filter(r => r.offered).length})`);
   ok(R.rows.filter(r => !r.ok).every(r => r.why.length && !r.offered), `seed ${seed}: every refused mutant says why`);
 }
-const A = run({ seed: 11, count: 8 }); ok(A.rows.some(r => !r.ok && /pinned/.test(r.why.join())), 'seed 11: a clipping mutant (the tube removed, a resonant filter peaking) is caught');
+const A = run({ seed: 11, count: 10 }); ok(A.rows.some(r => !r.ok && /pinned/.test(r.why.join())), 'seed 11: a clipping mutant (the tube removed, a resonant filter peaking) is caught');
 ok(A.rows.some(r => r.ok && !r.heard), 'seed 11: an inaudible change (pulse width on a saw) is caught');
 const R1 = run({ seed: 7, count: 6 }), R2 = run({ seed: 7, count: 6 }); ok(R2.rows.every((r, i) => r.fromParent === R1.rows[i].fromParent), 'the same seed, the same sounds');
 console.log(`mutants ${n} checks pass`);

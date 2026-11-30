@@ -2,8 +2,36 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.269 Ripple 1.4: Chop and Waver, from the Rumble screech measured; Chewed Glass I–III; .erv into projects/ (2026-11-29)
+His words: "Okay but it saves in eravos as a json file. That needs to be fixed. I love the sound from the ripple tool sound from the file I'm
+saying. More of that. And yes. Build what it needed."
+- Rumble measured (his file, 1:56–2:10; numpy in a scratch folder, nothing kept): the screech is one tone near 1,153 Hz with strong 2nd and
+  3rd harmonics, chopped exactly on 1/16 and 1/32 at 140 BPM (the loudness's strongest rates 9.33 / 18.7 Hz, bursts ~35 ms, the longest
+  0.28 s), its pitch wavering ±80 cents (p10/p90) at ~4–8 Hz; a climb ~1.03 → 1.9 kHz over ~10 s leads into it (1:44–1:54).
+- Ripple 1.4 (spec ADDENDUM 2026-11-29): CHOP (off · 1/8 · 1/16 · 1/32, Length, Glitch: stutter / drop-out / hold, seeded by the note) on
+  the song's grid, sub and grind together; WAVER (cents, rate) — random-source (its worklet), one per tool, the grind and its modulator,
+  the sub on the note. Off by default and in no preset (a unity gain; nothing made for Waver until used). P239 18/18 (Chop 1/16 at 140 →
+  9.33 Hz, 1/32 → 18.67; Glitch stutters and drops, the same twice; Waver 80 spreads the pitch, 0 none, the sub on the note; ERAVOS makes
+  the screech and the Rumble measure finds it). Ripple's presets do not render the same twice (null render: 8 unstable), so "unchanged" is
+  by construction: off = no new nodes but two unity gains.
+- Chewed Glass I–III (Dubstep shelf, the layered songbook): Glass Teeth's growl (Waver 18), the same growl an octave up chopped on 1/16
+  (Glitch 0.15 → 0.85 through each drop, Length tightening over the build, a Glitch on it), the screech as Rumble measured. P262 16/16
+  (each plays drop 2: no fault, no clipping). Rendered for his ear (scratchpad; no-toys).
+- Session's Save (3.268) wrote .erv, but the desktop app filed only .json into projects/ — .erv went to exports/. Now .erv → projects/.
+
+## 3.268 Glitch lands on time; Save writes .erv; the two checks red on main fixed (2026-11-29)
+His words: "also gitch doesn't seem to do anything." · "i love this the uploaded json. but should be a .erv file."
+- Glitch (fx-glitch 1.0.1): the worklet counted its own frames from when it was made, while the engine booked events in the audio context's
+  time — a Glitch added a minute into a session played every event a minute late. It reads the context's clock (currentFrame) now.
+  tests/p268-glitch-late.test.js (fails on the old code: repeat 1 0.337 for 0.458); P17's Glitch tests green. Chaos still starts at 0.
+- Session › Save writes .erv (Erv.toErv); Open takes .erv and .eravos.json. Save → New → Open with an embedded clip round-trips (P4).
+- tests/mutants.test.mjs seed 11 draws 10 (3.204 widened the pool; its 8th draw is an inaudible insert, rightly not offered);
+  docs/previews/**/*.wav ignored (voice-rest.wav, 3.217, tripped no-toys — red on main since then; release.yml's pwsh step hid it).
+- His whole message mapped: docs/HIS-WORDS-MAP.md N-X195–N-X204, docs/TODO-LEDGER.md T-119–T-131.
+
 ## Release 0.2.45 (2026-11-29)
-His words: "merge and release." — 3.260–3.267: Song Import SI2 / SI3, the six layered songs, effects with side inputs in songs, vocal-tract.
+His words: "can you merge and release?" — 3.260 SI2, 3.261 SI3, 3.262–3.265 the layered dubstep songs (Glass Teeth · Full Depth,
+Pressure Drop), 3.266 vocal-tract, 3.267 the screech auditioned. tools/music/compat/contracts.js regenerated (CI said out of date).
 
 ## 3.267 His ear on the scream; the screech an octave or two higher, to pick (2026-11-29)
 His words: "the first three sound horrible, last one sounds great. i love the sound that starts at 32 seconds. all those layers sound great.

@@ -1,7 +1,7 @@
 {
   "schema": "eravos.tool/1",
   "id": "eravos.ripple",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "label": "Ripple",
   "icon": "≈",
   "accent": "#ff5a3c",
@@ -37,11 +37,13 @@
     ],
     "components": [
       "unison-stack@1.1.0",
-      "saturator-tube@1.0.0"
+      "saturator-tube@1.0.0",
+      "random-source@1.0.0"
     ],
     "elements": [
       "unison-stack.element@1",
-      "saturator-tube.element@1"
+      "saturator-tube.element@1",
+      "random-source.element@1"
     ]
   },
   "packs": {

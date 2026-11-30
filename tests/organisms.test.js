@@ -498,7 +498,7 @@ describe('eravos.session', () => {
     Kernel.wires.register({ src: { instanceId: sp, hookId: 'samp.hook.audio_out' }, dst: { instanceId: ch, hookId: 'ch.hook.audio_in' } });
     let file = null; const un = Kernel.bus.subscribe('org:file_ready:' + s, f => { file = f; });
     Kernel.bus.publish('ui:save:' + s, {}); un();
-    assert.ok(file && file.name.endsWith('.eravos.json'));
+    assert.ok(file && file.name.endsWith('.erv'), 'Save writes .erv (2026-11-29)'); assert.ok(!/^\s*\{/.test(file.data), 'layered YAML, not JSON');
     Kernel.bus.publish('ui:new:' + s, {}); await TH.sleep(50);
     assert.equal(OrganismFactory.handles().filter(r => r.K === Kernel).length, 1);
     const ns = OrganismFactory.handles().find(r => r.id === 'eravos.session' && r.K === Kernel).instanceId;

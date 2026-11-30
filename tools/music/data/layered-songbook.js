@@ -433,6 +433,62 @@
     listen: 'The build is curves: sixteen bars where every layer tightens on its own lane, the ripple speeding from a swell into a growl, the riser climbing with its vibrato tightening.',
     drop: 'One bar of nothing but a sub diving two octaves — then everything at once: the crash, the kick, an 808 boom on every kick, the pulse fighting itself, the screech snapped dry.', voice: 'Your voice can go in the break, before build 2 (a Sample Player on your recording).' });
 
+  // ===================================================================================================== 7. Chewed Glass — 140, Glass Teeth's growl lane, chopped and wavering
+  // 3.269 his words (2026-11-29), of the growl lane he kept from Glass Teeth: "i love this … more like this. seriously, this is like ding ding
+  // ding. more glitchy weirdness." · "I love the sound from the ripple tool sound from the file I'm saying. More of that." — the same growl
+  // (triangle FM, its FM opening inside each note, its brightness swelling), with Ripple 1.4's Chop and Waver: a second growl an octave up
+  // chopped on 1/16 (Glitch rising through each drop), a Glitch on it too, and the screech as measured in Rumble (1/16 chop, ±80 cents).
+  // One style, three songs (each its own seed and key).
+  const CHEW = { id: 'layerstep-chew', label: 'Layered dubstep (the growl, chopped and wavering)', icon: '🫦', accent: '#c45aff', family: 'EDM', bpm: [140, 140], roots: [2, 4, 9], scales: ['minor'],
+    progs: [[1, 1, 6, 7], [1, 6, 1, 2], [1, 7, 6, 7]], leadRhythm: 'sparse', drums: { main: {} },
+    tagline: 'Glass Teeth’s growl leads, its FM opening inside each note; an octave above it the same growl chopped on 1/16, stuttering and dropping out more through each drop, its pitch wavering; the screech comes in chopped and wavering as in Rumble',
+    form: [S('intro', 'intro', 8, ['drums', 'growl']), S('build', 'build', 8, ['drums', 'pulse', 'growl', 'chew']), S('drop', 'drop', 16, ['drums', 'pulse', 'mid', 'growl', 'chew']),
+      S('break', 'break', 8, ['growl', 'screech']), S('drop 2', 'drop', 16, ['drums', 'pulse', 'mid', 'growl', 'chew', 'screech']), S('outro', 'outro', 4, ['drums', 'growl'])],
+    parts: (() => { const P = PARTS({ drums: 0.7, pulse: 0.5, mid: 0.4, growl: 0.4, screech: 0.26 });
+      Object.assign(P.growl.configure, { waver: 18, waverRate: 2.5 });
+      P.chew = { role: 'bass', organism: 'eravos.ripple', preset: 'Low Growl', name: '3b · Growl chopped (an octave up)', configure: Object.assign({}, P.growl.configure, { midOct: '+2', drive: 16, cutoff: 2600,
+        chop: '1/16', chopLen: 0.45, chopGlitch: 0.3, waver: 45, waverRate: 6, aA: 0.003, level: 0.3 }) };
+      Object.assign(P.screech.configure, { aA: 0.004, chop: '1/16', chopLen: 0.35, chopGlitch: 0.6, waver: 80, waverRate: 5 });   // Rumble, measured (ripple.spec ADDENDUM 2026-11-29)
+      return P; })(),
+    bar(cx) { const { partKey: p, kind, b, deg, sec } = cx, { n, N, at } = pen(cx), last = b === sec.bars - 1, phraseEnd = b % 4 === 3, odd = b % 2 === 1;
+      if (p === 'drums') {
+        if (kind === 'intro' || kind === 'outro') { kit(N, { hat: '..x...x...x...x.', rim: '....x.......x...' }); return n; }
+        if (kind === 'build') { kit(N, { kick: 'X.......X.......' }); for (let s = 0; s < 16; s += b < sec.bars / 2 ? 4 : 2) N(s, 1, D('snare'), 0.4 + 0.5 * b / sec.bars); if (last) N(8, 8, D('snare'), 1, { rt: 12, x: { rs: 'accel', rv: 'grow' } }); return n; }
+        if (kind === 'break') return n;
+        kit(N, { kick: odd ? 'X......X..X.....' : 'X.........X..x..', snare: '........X.......', hat: 'x.xxx.xxx.xxx.x.', perc: phraseEnd ? '....rr..rr..rrrr' : '' }, { roll: 4, hum: 3 }); return n; }
+      if (p === 'growl') { if (kind === 'intro' || kind === 'break') { if (b % 2 === 0) growlBar(N, at, deg, [[0, 28, 0, 1.5]]); return n; }
+        growlBar(N, at, deg, phraseEnd ? [[0, 3, 0, 3], [3, 3, 1, 4], [6, 2, 0, 4], [8, 8, 0, 4]] : odd ? [[0, 6, 0, 3], [8, 4, 0, 2.5], [12, 4, 1, 3.5]] : [[0, 6, 0, 2.5], [8, 6, 0, 3]]); return n; }
+      if (p === 'chew') { growlBar(N, at, deg, kind === 'build' ? [[0, 16, 0, 1 + 2 * b / sec.bars]] : phraseEnd ? [[0, 8, 0, 4], [8, 8, 1, 4]] : [[0, 16, 0, odd ? 3.5 : 2.5]]); return n; }   // held: its own chop makes the rhythm
+      if (p === 'mid') { [[6, 1], [7, 1], [14, 1], [15, 2]].forEach(([s, l], i) => N(s, l, at(deg, 2) + (i % 2 ? 12 : 0), 0.85, { p: { collideFrom: 50 } })); return n; }
+      if (p === 'pulse') { pulseBar(N, at, deg, odd ? [[0], [6], [10]] : [[0], [8], [10]], { len: 2 }); return n; }
+      if (p === 'screech') { const h = at(deg + 2, 4);
+        if (kind === 'break') { if (b === 4) N(0, 64, h, 0.8); return n; }
+        if (b >= 4 && b % 2 === 0) N(0, 16, h + (b % 4 ? 0 : 12 * (b % 8 === 0)), 0.9); return n; }
+      return null; },
+    curves(secs) { const L = lanes();
+      secs.forEach(s => { const a = s.bar, e = s.bar + s.bars;
+        if (s.kind === 'intro') fadeIn(L, s, 0.7); else L.add('drums', 'volume', 'Drums', [[a, 0.7]]);
+        L.add('growl', 'cutoff', 'Growl brightness', s.kind === 'drop' ? swells(a, e, 2, 1100, 4200) : [[a, 1300], [e - 0.05, s.kind === 'build' ? 3200 : 1300]]);
+        L.add('growl', 'modRatio', 'Growl ratio (coarse)', [[a, s.name === 'drop 2' ? 3.5 : 3]]);
+        L.add('growl', 'level', 'Growl (low until the drops)', s.kind === 'drop' ? [[a, 0.4]] : s.kind === 'build' ? [[a, 0.15], [e - 0.05, 0.35]] : [[a, 0.16]]);
+        L.add('growl', 'waver', 'Growl wavers more in drop 2', [[a, s.name === 'drop 2' ? 35 : 18]]);
+        L.add('chew', 'chopGlitch', 'Chopped growl: more stutters and drop-outs through each drop', s.kind === 'drop' ? [[a, 0.15], [e - 0.05, 0.85]] : [[a, 0.2], [e - 0.05, 0.5]]);
+        L.add('chew', 'chopLen', 'Chopped growl: tighter as it builds', s.kind === 'build' ? [[a, 0.8], [e - 0.05, 0.3]] : [[a, 0.45]]);
+        L.add('chew', 'level', 'Chopped growl', s.kind === 'drop' ? [[a, 0.32]] : s.kind === 'build' ? [[a, 0.08], [e - 0.05, 0.28]] : [[a, 0]]);
+        L.add('pulse', 'level', 'Pulse', s.kind === 'build' ? [[a, 0.2], [e - 0.05, 0.45]] : [[a, 0.5]]);
+        screechLanes(L, s, s.kind === 'break' ? 'in' : s.name === 'drop 2' ? 'chop' : 'out');
+        L.add('fx0', 'chaos', 'Drum stutters', [[a, s.kind === 'drop' ? 0.15 : 0]]); L.add('fx1', 'room', 'Screech room', [[a, 0.5]]);
+        L.add('fx2', 'chaos', 'Growl stutters (Glitch)', [[a, s.kind === 'drop' ? 0.25 : s.kind === 'build' ? 0.1 : 0]]); });
+      return L.done(); },
+    fx: [{ organism: 'eravos.fx-glitch', preset: 'Build Roll', on: 'drums' }, { organism: 'eravos.spatial-organism', preset: 'Wide Horizon', on: 'screech' }, { organism: 'eravos.fx-glitch', preset: 'Build Roll', on: 'chew' }],
+    mods: SCREECH_MODS,
+    master: { compThresh: -12, compRatio: 3, reverbMix: 0.08 },
+  };
+  SE.addGenre(CHEW); GENRES.push(CHEW.id);
+  [{ id: 'ls-chew', title: 'Chewed Glass', seed: 3269 }, { id: 'ls-chew-2', title: 'Chewed Glass II', seed: 3270 }, { id: 'ls-chew-3', title: 'Chewed Glass III', seed: 3271 }].forEach(x => SONGS.push(Object.assign({ genre: CHEW.id, mood: ['edm', 'heavy'],
+    listen: 'Glass Teeth’s growl leads; an octave above, the same growl chopped on 1/16 — stuttering, dropping out, its pitch wavering more each drop.',
+    drop: 'The break lets the screech rise in alone; drop 2 brings it chopped and wavering over everything, as in Rumble.', voice: 'Your voice can sit over the break’s growl (a Sample Player on your recording).' }, x)));
+
   if (window.Songbook && window.Songbook.add) SONGS.forEach(s => window.Songbook.add(Object.assign({ tools: 'the Rumble breakdown’s layers, each its own tool: the pulsing bass (fights itself) · mid-bass · triangle-FM growl · the screech coming in (Wub Rate tightening, then chopping) · drums with Glitch' }, s)));
   window.LayeredSongbook = { genres: GENRES.slice(), songs: SONGS.map(s => s.id) };
 })();

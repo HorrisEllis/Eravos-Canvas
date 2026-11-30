@@ -5,9 +5,9 @@ TH.toolContract('eravos.ripple');
 window.__rippleWas = window.__phase; window.__phase = 'P239';
 describe('Ripple — a clean sub under a grind that swells at Beat Hz', () => {
   const BASE = { voices: 2, beat: 1.6, detune: 0, width: 0, sub: 0, grind: 1, drive: 0, cutoff: 12000, fEnv: 0, res: 0.7, dive: 0, aA: 0.002, aD: 0.01, aS: 1, aR: 0.05, octave: 0, level: 0.7, wave: 'sine', midOct: '0' };
-  async function play(params, notes, sec) {
+  async function play(params, notes, sec, bpm) {
     const sr = 22050, ctx = new OfflineAudioContext(2, Math.ceil(sec * sr), sr);
-    const K = Kernel.create({ ctx, quiet: true, syncIR: true }); MasterTransport.create(K, { offline: true, bpm: 120 }).boot();
+    const K = Kernel.create({ ctx, quiet: true, syncIR: true }); MasterTransport.create(K, { offline: true, bpm: bpm || 120 }).boot();
     const a = OrganismFactory.spawn('eravos.ripple', { K, headless: true }), c = OrganismFactory.handle(a).ctx;
     Object.entries(Object.assign({}, BASE, params || {})).forEach(([k, v]) => c.params.set(k, v));
     await c.ready;
@@ -85,6 +85,51 @@ describe('Ripple — a clean sub under a grind that swells at Beat Hz', () => {
     const mid = (r) => pitch(r.L, S(r, 0.55), S(r, 0.68), r.sr), end = (r) => pitch(r.L, S(r, 1.5), S(r, 2.0), r.sr), st = (f) => 1200 * Math.log2(f / 110);
     assert.lt(Math.abs(st(mid(lin)) + 600), 120, 'straight: about half way (' + st(mid(lin)).toFixed(0) + ' cents)'); assert.lt(st(mid(cur)), -900, 'curved: still low (' + st(mid(cur)).toFixed(0) + ' cents)');
     assert.lt(Math.abs(st(end(cur))), 10, 'curved lands on A2'); assert.lt(Math.abs(st(end(lin))), 10, 'straight lands on A2');
+  });
+  // 1.4.0 his words (2026-11-29): "I love the sound from the ripple tool … More of that. And yes. Build what it needed." — the Rumble screech
+  // measured (ripple.spec ADDENDUM 2026-11-29): chopped on 1/16 and 1/32 at 140, its pitch wavering ±80 cents at ~4–8 Hz
+  const envRate = (r, a, b, lo, hi) => {   // the strongest rate of the loudness (5 ms windows), lo…hi Hz
+    const w = Math.floor(r.sr * 0.005), e = []; for (let i = S(r, a); i + w < S(r, b); i += w) e.push(rms(r.L, i, i + w));
+    const m = e.reduce((x, y) => x + y, 0) / e.length, fs = 200; let best = 0, at = 0;
+    for (let hz = lo; hz <= hi; hz += 0.05) { let re = 0, im = 0; e.forEach((x, k) => { re += (x - m) * Math.cos(2 * Math.PI * hz * k / fs); im += (x - m) * Math.sin(2 * Math.PI * hz * k / fs); }); const p = Math.hypot(re, im); if (p > best) { best = p; at = hz; } }
+    return at; };
+  const SCREECH = { wave: 'saw', voices: 2, beat: 0, detune: 0, width: 0, sub: 0, grind: 1, drive: 0, cutoff: 12000, res: 0.5, fEnv: 0, octave: 0, midOct: '0' };
+  it('Chop, Glitch, Waver are off by default and in no preset, so every note plays as before', () => {
+    const d = OrganismFactory.def('eravos.ripple'), c = (k) => d.config.find(x => x.key === k);
+    assert.equal(c('chop').default, 'off'); assert.equal(c('chopGlitch').default, 0); assert.equal(c('waver').default, 0);
+    Object.entries(d.presets).forEach(([n, pr]) => { const q = pr.params || pr; assert.ok(!q.chop || q.chop === 'off', n + ' has no Chop'); assert.ok(!q.waver, n + ' has no Waver'); });
+  });
+  it('Chop 1/16 at 140 BPM gates a held note 9.33 times a second; 1/32 at 18.67', async () => {
+    const a = await play(Object.assign({}, SCREECH, { chop: '1/16', chopLen: 0.4 }), [[57, 0, 3]], 3.1, 140), b = await play(Object.assign({}, SCREECH, { chop: '1/32', chopLen: 0.4 }), [[57, 0, 3]], 3.1, 140);
+    const ra = envRate(a, 0.2, 2.9, 4, 25), rb = envRate(b, 0.2, 2.9, 4, 25);
+    assert.lt(Math.abs(ra - 9.333), 0.15, '1/16: ' + ra.toFixed(2) + ' Hz'); assert.lt(Math.abs(rb - 18.667), 0.25, '1/32: ' + rb.toFixed(2) + ' Hz');
+    const off = await play(Object.assign({}, SCREECH, { chop: 'off' }), [[57, 0, 3]], 3.1, 140), qa = rms(a.L, S(a, 0.2), S(a, 2.9)), qo = rms(off.L, S(off, 0.2), S(off, 2.9));
+    assert.lt(qa, qo * 0.8, 'chopped is quieter than held (' + (qa / qo).toFixed(2) + ')');
+  });
+  it('Glitch puts stutters (1/32) and drop-outs into a 1/16 chop; the same note chops the same way twice', async () => {
+    const p = Object.assign({}, SCREECH, { chop: '1/16', chopLen: 0.5, chopGlitch: 1 }), a = await play(p, [[57, 0, 3]], 3.1, 140), b = await play(p, [[57, 0, 3]], 3.1, 140);
+    const st = 60 / 140 / 4, steps = []; for (let k = 1; k < 26; k++) { const t = k * st; steps.push([rms(a.L, S(a, t + 0.004), S(a, t + st * 0.22)), rms(a.L, S(a, t + st * 0.52), S(a, t + st * 0.72))]); }
+    const top = Math.max(...steps.flat()), stut = steps.filter(([x, y]) => x > top * 0.3 && y > top * 0.3).length, drop = steps.filter(([x, y]) => x < top * 0.05 && y < top * 0.05).length;
+    assert.gt(stut, 2, stut + ' steps stutter (both halves sound)'); assert.gt(drop, 0, drop + ' steps drop out');
+    let d = 0; for (let i = 0; i < a.L.length; i++) d = Math.max(d, Math.abs(a.L[i] - b.L[i])); assert.lt(d, 1e-3, 'twice the same (' + d.toExponential(1) + ')');
+  });
+  it('Waver 80 spreads a held note\u2019s pitch by tens of cents; Waver 0 by none; the sub stays on the note', async () => {
+    const cents = async (q) => { const r = await play(Object.assign({}, SCREECH, { wave: 'sine', voices: 2 }, q), [[57, 0, 3.2]], 3.3), out = [];
+      for (let t = 0.3; t < 3.0; t += 0.08) { const f = pitch(r.L, S(r, t), S(r, t + 0.08), r.sr); if (f > 0) out.push(1200 * Math.log2(f / 220)); } out.sort((x, y) => x - y);
+      return out[Math.floor(out.length * 0.9)] - out[Math.floor(out.length * 0.1)]; };
+    const on = await cents({ waver: 80, waverRate: 5 }), off = await cents({ waver: 0 });
+    assert.gt(on, 40, 'Waver 80: p10–p90 spread ' + on.toFixed(0) + ' cents'); assert.lt(off, 5, 'Waver 0: ' + off.toFixed(1) + ' cents');
+    const sub = await play({ sub: 1, grind: 0, waver: 150, waverRate: 6, octave: 0, voices: 2, beat: 0 }, [[45, 0, 2.2]], 2.3), fs = pitch(sub.L, S(sub, 0.5), S(sub, 2.0), sub.sr);
+    assert.lt(Math.abs(1200 * Math.log2(fs / 110)), 5, 'the sub on A2: ' + fs.toFixed(2) + ' Hz');
+  });
+  it('ERAVOS makes the screech from these: a tone near 1,150 Hz, chopped on 1/16 and 1/32, wavering — the Rumble measure finds it', async () => {
+    // the settings are a capability test, not a preset (his rule, 2026-11-24: "eravos makes it, not you. only add capability.")
+    const r = await play({ wave: 'triangle', voices: 2, beat: 0.5, width: 0.4, sub: 0, grind: 1, drive: 8, cutoff: 6000, res: 1, fEnv: 0, octave: 0, midOct: '+2', modAmt: 0.6, modRatio: 2, modWave: 'square',
+      chop: '1/16', chopLen: 0.35, chopGlitch: 0.6, waver: 80, waverRate: 5 }, [[62, 0, 4]], 4.1, 140);   // D4 two octaves up: D6 ≈ 1,175 Hz
+    const rate = envRate(r, 0.2, 3.9, 4, 25);
+    assert.ok(Math.abs(rate - 9.333) < 0.2 || Math.abs(rate - 18.667) < 0.3, 'the chop at 1/16 or 1/32: ' + rate.toFixed(2) + ' Hz');
+    let re = 0, im = 0, re2 = 0, im2 = 0; for (let i = S(r, 0.2); i < S(r, 3.9); i++) { const w = 2 * Math.PI * 1175 * i / r.sr; re += r.L[i] * Math.cos(w); im += r.L[i] * Math.sin(w); const w2 = 2 * Math.PI * 300 * i / r.sr; re2 += r.L[i] * Math.cos(w2); im2 += r.L[i] * Math.sin(w2); }
+    assert.gt(Math.hypot(re, im), Math.hypot(re2, im2) * 10, 'its energy at ~1,175 Hz, not low');
   });
   it('the ripple goes out as a modulation signal any tool can take', () => {
     const def = OrganismFactory.def('eravos.ripple'); assert.ok(JSON.stringify(def.hooks).includes('ripple.hook.ripple_out'), 'declares the ripple out');

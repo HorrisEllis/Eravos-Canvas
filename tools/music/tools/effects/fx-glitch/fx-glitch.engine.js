@@ -1,4 +1,4 @@
-/* eravos.fx-glitch 1.0.0 — Glitch (P11 gate F) · spec eravos.organism.fx-glitch · inherits STD.fx
+/* eravos.fx-glitch 1.0.1 — Glitch (P11 gate F) · spec eravos.organism.fx-glitch · inherits STD.fx
  * An AudioWorklet keeps a rolling 16 s capture of the input, stamped with the audio clock. Events are scheduled to land
  * ON the grid (the next transport tick of the chosen rate) and replay captured audio:
  *   repeat (stutter a slice N times) · reverse (the last slice backwards) · stop (tape-stop: speed falls to zero)
@@ -18,6 +18,7 @@ class EravosGlitch extends AudioWorkletProcessor {
   rd(c, pos) { const N = this.N; let i = Math.floor(pos); const f = pos - i; const b = this.buf[c]; const a = ((i % N) + N) % N; return b[a] + (b[(a + 1) % N] - b[a]) * f; }
   process(inputs, outputs) {
     const inp = inputs[0], out = outputs[0], n = out[0].length, N = this.N, xf = this.xf;
+    this.frame = currentFrame;   // the context's clock, as the engine books events (2026-11-29: a Glitch added late played every event late)
     for (let i = 0; i < n; i++, this.frame++) {
       const xl = inp[0] ? inp[0][i] : 0, xr = inp[1] ? inp[1][i] : xl;
       this.buf[0][this.w] = xl; this.buf[1][this.w] = xr;
@@ -58,7 +59,7 @@ registerProcessor('eravos-glitch', EravosGlitch);`;
   const STEPS = { '1/4': 4, '1/8': 2, '1/16': 1, '1/32': 0.5, '1/2': 8, '1/1': 16 };
   const EVENTS = ['repeat', 'reverse', 'stop', 'half', 'scatter'];
   OrganismFactory.define({
-    id: 'eravos.fx-glitch', domain: 'music', version: '1.0.0', label: 'Glitch', icon: '⌗', accent: '#ff0044', phase: 'P11',
+    id: 'eravos.fx-glitch', domain: 'music', version: '1.0.1', label: 'Glitch', icon: '⌗', accent: '#ff0044', phase: 'P11',
     category: 'Effects', blurb: 'Stutters, reverses, tape-stops and scatters that land exactly on the beat. Hold a pad, or let Chaos do it.',
     size: { w: 600, h: 500 }, minSize: { w: 460, h: 400 },
     permissions: ['audio_out', 'audio_in', 'bus_publish', 'bus_subscribe'],
