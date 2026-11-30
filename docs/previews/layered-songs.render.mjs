@@ -19,7 +19,7 @@ for (const s of songs) { if (only && s.id !== only) continue; const t0 = Date.no
     // solo: 'organism:index' — the master muted, that tool's own output straight to the speakers
     if (solo) { const [org, idx] = solo.split(':'), e = K.registry.byOrganism('eravos.' + org)[+idx || 0]; K.audio.chain.out.gain.value = 0;
       K.audio.ports(e.instance_id).find(x => x.kind === 'audio' && x.direction === 'out' && !x.internal).node.connect(ctx.destination); window.__soloPk = 1; }
-    const sd = barSec / 16; for (let k = 0; k < bars * 16; k++) { const t = 0.1 + k * sd; ctx.suspend(Math.max(0, Math.floor((t - 0.04) * SR / 128) * 128 / SR)).then(() => { T.renderTicks(k, k + 1, t); ctx.resume(); }).catch(() => {}); }
+    const sd = barSec / 16; for (let k = 0; k < bars * 16; k++) { const t = 0.1 + k * sd; ctx.suspend(Math.max(0, Math.floor((t - 0.04) * SR / 128) * 128 / SR)).then(() => { setTimeout(() => { T.renderTicks(k, k + 1, t); setTimeout(() => ctx.resume(), 4); }, 4); }).catch(() => {}); }   // 3.270: what the last stretch scheduled (automation's knob:live lands on an 'ended' event) is in before the step reads it, and a worklet's messages (Glitch's events) land before the render passes them — the same song, the same render
     const buf = await ctx.startRendering(), L = buf.getChannelData(0), R = buf.getChannelData(1), n = L.length;
     let pk = 0, clip = 0; for (let i = 0; i < n; i++) { const a = Math.max(Math.abs(L[i]), Math.abs(R[i])); pk = Math.max(pk, a); if (a > 0.98) clip++; }
     // per section: loudness and the share under 100 Hz

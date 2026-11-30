@@ -244,7 +244,8 @@
           if (total > L && total % L === 0) { const first = notes.filter(n => n.s < L), sig = first.map(key).sort().join(';'), same = Array.from({ length: total / L }, (_, k) => notes.filter(n => n.s >= k * L && n.s < (k + 1) * L && n.s + n.l <= (k + 1) * L + 1e-9).map(key).sort().join(';')).every(x => x === sig) && notes.every(n => Math.floor(n.s / L) === Math.floor((n.s + n.l - 1e-9) / L));
             if (same) { loop = L; notes.splice(0, notes.length, ...first); } }
         }
-        if (notes.length) steps.push({ op: 'event', target: 'tl', topic: 'clip_add', payload: Object.assign({ kind: 'notes', target: '@' + p, startBar: bar, bars: sec.bars, name: `${P.name || p} · ${sec.name}`, notes }, loop ? { loop } : {}) });
+        if (notes.length) steps.push({ op: 'event', target: 'tl', topic: 'clip_add', payload: Object.assign({ kind: 'notes', target: '@' + p, startBar: bar, bars: sec.bars, name: `${P.name || p} · ${sec.name}`, notes,
+          seed: `${G.id}:${seed}:${p}:${bar}` }, loop ? { loop } : {}) });   // 3.270 the clip's own seed: its chance and humanize are the song's, not this load's (a clip id is new each load)
       });
       bar += sec.bars;
     });

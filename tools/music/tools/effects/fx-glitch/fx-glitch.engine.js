@@ -1,4 +1,4 @@
-/* eravos.fx-glitch 1.0.1 — Glitch (P11 gate F) · spec eravos.organism.fx-glitch · inherits STD.fx
+/* eravos.fx-glitch 1.0.2 — Glitch (P11 gate F) · spec eravos.organism.fx-glitch · inherits STD.fx
  * An AudioWorklet keeps a rolling 16 s capture of the input, stamped with the audio clock. Events are scheduled to land
  * ON the grid (the next transport tick of the chosen rate) and replay captured audio:
  *   repeat (stutter a slice N times) · reverse (the last slice backwards) · stop (tape-stop: speed falls to zero)
@@ -59,7 +59,7 @@ registerProcessor('eravos-glitch', EravosGlitch);`;
   const STEPS = { '1/4': 4, '1/8': 2, '1/16': 1, '1/32': 0.5, '1/2': 8, '1/1': 16 };
   const EVENTS = ['repeat', 'reverse', 'stop', 'half', 'scatter'];
   OrganismFactory.define({
-    id: 'eravos.fx-glitch', domain: 'music', version: '1.0.1', label: 'Glitch', icon: '⌗', accent: '#ff0044', phase: 'P11',
+    id: 'eravos.fx-glitch', domain: 'music', version: '1.0.2', label: 'Glitch', icon: '⌗', accent: '#ff0044', phase: 'P11',
     category: 'Effects', blurb: 'Stutters, reverses, tape-stops and scatters that land exactly on the beat. Hold a pad, or let Chaos do it.',
     size: { w: 600, h: 500 }, minSize: { w: 460, h: 400 },
     permissions: ['audio_out', 'audio_in', 'bus_publish', 'bus_subscribe'],
@@ -81,6 +81,10 @@ registerProcessor('eravos-glitch', EravosGlitch);`;
       const ac = ctx.ac, P = ctx.params, SR = ac.sampleRate;
       const fx = SDK.fxShell(ctx);
       let node = null, seq = 1; const pending = [], holds = new Map();
+      // 1.0.2 (2026-11-29) Chaos and Scatter draw from a seeded random, started again at every Stop: the same song stutters the same way
+      // every time it is played (a render can be null-rendered; his "use the null renderer."); live, it still sounds random. At Stop, not
+      // Play: an offline render announces Play at every step
+      const R0 = window.MusicParts && window.MusicParts.rng; let rand = R0 ? R0(1) : Math.random;
       const stepSec = () => 60 / ctx.bpm / 4;
       const frames = (div) => Math.max(32, Math.round((STEPS[div] || 1) * stepSec() * SR));
       function post(ev) { if (!node) return null; ev.id = ev.id || seq++; node.port.postMessage(ev); ctx.emitUI('event', { kind: ev.kind, id: ev.id, at: ev.at / SR, len: ev.len / SR, dur: (ev.end - ev.at) / SR }); return ev.id; }
@@ -93,7 +97,7 @@ registerProcessor('eravos-glitch', EravosGlitch);`;
         else if (kind === 'reverse') ev.end = ev.at + len;
         else if (kind === 'stop') { ev.len = Math.round(P.get('stopBeats') * 4 * stepSec() * SR); ev.end = ev.at + ev.len; }
         else if (kind === 'half') ev.end = ev.at + len * 2;
-        else if (kind === 'scatter') { const bar = Math.round(16 * stepSec() * SR); ev.from = Math.max(len, Math.round(len + Math.random() * Math.max(0, bar - len))); ev.end = ev.at + len; }
+        else if (kind === 'scatter') { const bar = Math.round(16 * stepSec() * SR); ev.from = Math.max(len, Math.round(len + rand() * Math.max(0, bar - len))); ev.end = ev.at + len; }
         return ev;
       }
       // quantize: a fire request waits for the next grid tick (or the next 1/32 half-step)
@@ -103,8 +107,8 @@ registerProcessor('eravos-glitch', EravosGlitch);`;
         times.forEach(tm => {
           while (pending.length) { const p = pending.shift(); if (p.release) { const id = holds.get(p.key); if (id && node) node.port.postMessage({ type: 'release', id, at: Math.round(tm * SR) }); holds.delete(p.key); continue; } const id = post(build(p.kind, tm, p)); if (p.hold) holds.set(p.key, id); }
           const chaos = Math.max(0, Math.min(1, P.get('chaos')));
-          if (chaos > 0 && Math.random() < chaos * 0.35) {
-            const r = Math.random(), a = P.get('reverseProb'), b = a + P.get('stopProb'), c = b + P.get('scatterProb');
+          if (chaos > 0 && rand() < chaos * 0.35) {
+            const r = rand(), a = P.get('reverseProb'), b = a + P.get('stopProb'), c = b + P.get('scatterProb');
             const kind = r < a ? 'reverse' : r < b ? 'stop' : r < c ? 'scatter' : 'repeat';
             post(build(kind, tm, { count: Math.max(1, Math.round(P.get('repeats') / 2)) }));
           }
@@ -116,7 +120,7 @@ registerProcessor('eravos-glitch', EravosGlitch);`;
       ctx.onUI('hold', { type: 'object', required: ['key'] }, (p) => { const kind = p.event || 'hold'; if (kind === 'reverse' || kind === 'stop' || kind === 'scatter') return fire(kind, { div: p.div }); pending.push({ kind: 'hold', div: p.div, hold: true, key: p.key }); if (!ctx.playing) { const id = post(build('hold', ac.currentTime + 0.02, { div: p.div })); holds.set(p.key, id); pending.length = 0; } });
       ctx.onUI('release', { type: 'object', required: ['key'] }, (p) => { if (!holds.has(p.key)) { const i = pending.findIndex(x => x.key === p.key); if (i >= 0) pending.splice(i, 1); return; } if (ctx.playing) pending.push({ release: true, key: p.key }); else { if (node) node.port.postMessage({ type: 'release', id: holds.get(p.key), at: Math.round((ac.currentTime + 0.01) * SR) }); holds.delete(p.key); } });
       ctx.on('fx:glitch', { type: 'object', required: ['event'] }, (p) => { if (p.target && p.target !== ctx.id) return; fire(p.event, { div: p.div, count: p.count }); });
-      ctx.playing = false; ctx.onPlay(() => { ctx.playing = true; }); ctx.onStop(() => { ctx.playing = false; pending.length = 0; if (node) node.port.postMessage({ type: 'clear' }); });
+      ctx.playing = false; ctx.onPlay(() => { ctx.playing = true; }); ctx.onStop(() => { ctx.playing = false; if (R0) rand = R0(1); pending.length = 0; if (node) node.port.postMessage({ type: 'clear' }); });
       ctx.ready = ctx.loadWorklet('eravos-glitch', GLITCH).then(() => {
         node = new AudioWorkletNode(ac, 'eravos-glitch', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] }); ctx.track(node);
         fx.wetIn.connect(node); node.connect(fx.wetOut);

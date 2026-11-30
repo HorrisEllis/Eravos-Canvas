@@ -62,7 +62,7 @@
   }
 
   OrganismFactory.define({
-    id: 'eravos.pads', preview: 'kit', domain: 'music', version: '3.1.0', label: 'Drum Machine', icon: '🥁', accent: '#00ff88', phase: 'P2',
+    id: 'eravos.pads', preview: 'kit', domain: 'music', version: '3.1.1', label: 'Drum Machine', icon: '🥁', accent: '#00ff88', phase: 'P2',
     category: 'Drums & rhythm', blurb: '16 pads · every drum has several synthesis models and its own sound design · kits for every genre — or drop any sound on a pad.',
     lib: { MODELS, DRIVE_TYPES },
     size: { w: 580, h: 680 }, minSize: { w: 420, h: 420 },
@@ -99,13 +99,18 @@
       const kitBus = ac.createGain(); ctx.track(kitBus); ctx.slot('kit', kitBus, { label: 'the whole kit' }).connect(mix);   // every pad → its mods → the volume
       const active = []; // {amp, choke, end}
       const last808 = { freq: 0, t: 0 };
+      // 3.1.1 (2026-11-29) where each noise hit starts in its buffer, and the velocity humanize, draw from a seeded random started again at
+      // every Stop: each hit still varies, and the same song varies the same way every time it is played — so a render can be null-rendered
+      // (his "use the null renderer."; it measured a song's two renders as unrelated). At Stop, not Play: an offline render announces Play
+      // at every step.
+      const R0 = window.MusicParts && window.MusicParts.rng; let rand = R0 ? R0(1) : Math.random; ctx.onStop(() => { if (R0) rand = R0(1); });
 
       function env(g, t, peak, dec, attack) {
         g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + (attack || 0.001));
         g.gain.exponentialRampToValueAtTime(0.0001, t + (attack || 0.001) + dec);
       }
       function osc(type, f, t, end) { const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.start(t); o.stop(end + 0.05); return o; }
-      function noise(t, end, color) { const n = dsp.noiseSource(ac, color); n.start(t, Math.random() * 1.5); n.stop(end + 0.05); return n; }
+      function noise(t, end, color) { const n = dsp.noiseSource(ac, color); n.start(t, rand() * 1.5); n.stop(end + 0.05); return n; }
       function bp(f, q) { const b = ac.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; return b; }
       function hp(f) { const b = ac.createBiquadFilter(); b.type = 'highpass'; b.frequency.value = f; return b; }
       function metal(t, end, tuneRatio, dst) { // six squares at the TR-808 cymbal frequencies + a little noise sizzle
@@ -390,7 +395,7 @@
         if (!p) return;
         const t = Math.max(time || 0, ac.currentTime);
         let vel = Math.max(0, Math.min(1, velocity));
-        const hv = ctx.params.get('swingVel'); if (hv) vel *= 1 - hv * Math.random() * 0.35;
+        const hv = ctx.params.get('swingVel'); if (hv) vel *= 1 - hv * rand() * 0.35;
         // choke: cut other voices in same group (≥ −60 dB within 5 ms)
         if (p.choke) active.forEach(a => { if (a.choke === p.choke && a.end > t) { const g = a.chain.gain; g.cancelScheduledValues(t); g.setValueAtTime(a.level, t); g.setTargetAtTime(0, t, 0.0006); a.end = t; } });
         const chain = ac.createGain(); chain.gain.value = p.level;

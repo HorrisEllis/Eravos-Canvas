@@ -8,7 +8,7 @@
  * Dive: every note can fall into its pitch (Dive semitones over Dive time), sub and grind together, so the frequencies sweep through each other.
  * Out: stereo audio · ripple (mod): the swell itself, |cos(π·Beat·t)| 0…1, so any other tool can move with the ripple.
  * Components (tools/music/components — never re-implemented here): unison-stack (layout: Hz offsets, cents, equal-power pans, levels) ·
- * saturator-tube (its worklet, its kernel) · random-source (Waver: its worklet) · the rest is Web Audio's own oscillators and filters, as Supersaw.
+ * saturator-tube (its worklet, its kernel) · random-source (Waver: its kernel, a curve per note) · the rest is Web Audio's own oscillators and filters, as Supersaw.
  * 1.4.0 (2026-11-29) Chop and Waver — the Rumble screech measured (ripple.spec ADDENDUM 2026-11-29): gated on 1/16 and 1/32, its pitch wavering.
  * Every control reaches sounding notes (axiom 4: "Tools, keys and values can be adjusted while playing them"). */
 (function () {
@@ -86,17 +86,14 @@
         driveMod.connect(tube.parameters.get('drive'));
         grindLvl.disconnect(grindBus); grindLvl.connect(tube); tube.connect(grindBus);
       }).catch(er => ctx.fault('RUNTIME_003', 'ripple tube: ' + er.message));
-      // Waver (1.4.0): one random-source for the tool, made on first use (Waver above 0) — before that nothing is made
-      let wav = null, wavDepth = null, randLoaded = false;
-      const randReady = ctx.loadWorklet('eravos-random', MP.RANDOM_WORKLET).then(() => { randLoaded = true; if (!ctx.disposed && P.get('waver') > 0) ensureWaver(); })
-        .catch(er => ctx.fault('RUNTIME_003', 'ripple waver: ' + er.message));
-      ctx.ready = Promise.all([ctx.ready, randReady]);
-      function ensureWaver() {
-        if (wav || !randLoaded || P.get('waver') <= 0) return;
-        wav = new AudioWorkletNode(ac, 'eravos-random', { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2], parameterData: { rate: P.get('waverRate'), smooth: 1 }, processorOptions: { seed: 7 } });
-        const sp = ac.createChannelSplitter(2); wavDepth = ac.createGain(); wavDepth.gain.value = P.get('waver'); wav.connect(sp); sp.connect(wavDepth, 0); [wav, sp, wavDepth].forEach(n => ctx.track(n));
-        voices.forEach(v => v.oscs.forEach(x => { wavDepth.connect(x.o.detune); if (x.mo) wavDepth.connect(x.mo.detune); }));
-      }
+      // Waver (1.4.0; 3.270 a curve per note): random-source's own kernel (MP.Random — never re-implemented) draws a smooth random path for
+      // each note, seeded by the note and its start, played as automation into the grind's pitch. A note's waver is its own: the same song
+      // wavers the same way every time (a shared worklet started whenever it was made, so two renders wavered differently — measured, 3.270)
+      const WCR = 200;   // the curve's points a second
+      function waverCurve(seed, sec) {
+        const K = MP.Random(), n = Math.max(2, Math.ceil(sec * WCR)), o0 = new Float32Array(n), o1 = new Float32Array(n); K.setRate(WCR);
+        K.process([], [o0, o1], n, { rate: [P.get('waverRate')], smooth: [1], dist: [0], a: [2], b: [2], seed: [seed], depth: [1], offset: [0], unipolar: [0], density: [0], eventLen: [0.002] });
+        return o0; }
       // Chop (1.4.0): the song's grid starts where the transport started
       let grid0 = 0; ctx.onPlay((p) => { if (p && typeof p.time === 'number') grid0 = p.time; });
       const CHOPDIV = { '1/8': 2, '1/16': 1, '1/32': 0.5 };
@@ -104,10 +101,12 @@
         const gs = [v.cg.gain, v.cgs.gain], ch = P.get('chop');
         gs.forEach(g => { g.cancelScheduledValues(from); g.setValueAtTime(ch === 'off' ? 1 : 0, from); }); if (ch === 'off') return;
         const st = 60 / ctx.bpm / 4 * CHOPDIV[ch], len = P.get('chopLen'), gl = P.get('chopGlitch'), e = 0.002, until = Math.min(v.end === Infinity ? from + 16 : v.end, from + 32);
-        const R = MP.rng(((v.note * 7919) ^ Math.round(v.start * 1000)) >>> 0 || 1);
+        // each step's roll is the note's and the step's own (its place on the grid): planned again at any time, the same steps chop the same
+        // way — a render repeats to the sample, and a knob moved mid-note changes only what is still to come (3.270)
+        const seed = ((v.note * 7919) ^ Math.round(v.start * 1000)) >>> 0, roll = (k) => MP.rng((seed + Math.imul(k + 1, 2654435761)) >>> 0 || 1)();
         const burst = (a, l) => { const L = Math.max(2 * e, l); gs.forEach(g => { g.setValueAtTime(0, a); g.linearRampToValueAtTime(1, a + e); g.setValueAtTime(1, a + L - e); g.linearRampToValueAtTime(0, a + L); }); };
-        for (let ts = grid0 + Math.ceil((from - grid0) / st - 1e-6) * st; ts < until; ts += st) {
-          const r = R();
+        for (let k = Math.ceil((from - grid0) / st - 1e-6), ts = grid0 + k * st; ts < until; k++, ts = grid0 + k * st) {
+          const r = roll(k);
           if (r < gl * 0.3) { burst(ts, st / 2 * len); burst(ts + st / 2, st / 2 * len); }   // a stutter: twice as fast
           else if (r < gl * 0.45) continue;                                               // a drop-out
           else if (r < gl * 0.55) burst(ts, st * 0.98);                                   // held on through the step
@@ -128,6 +127,9 @@
           prm.setValueCurveAtTime(c, t, dT); };
         const sumL = ac.createGain(), sumR = ac.createGain(), sum = ac.createChannelMerger(2); sumL.connect(sum, 0, 0); sumR.connect(sum, 0, 1);
         const wBeat = ctx.modWired('beat'), oscs = [];
+        // Waver: only made when it is above 0 at the note's start (0 = the note built exactly as before)
+        let wg = null, wcs = null; const wv = P.get('waver'); if (wv > 0) { const sec = dur !== undefined ? dur + P.get('aR') * 2 + 0.1 : 16;
+          wcs = ac.createConstantSource(); wcs.offset.setValueCurveAtTime(waverCurve(((note * 7919) ^ Math.round(t * 1000)) + 17 >>> 0 || 1, sec), t, sec); wg = ac.createGain(); wg.gain.value = wv; wcs.connect(wg); wcs.start(t); }
         for (let i = 0; i < n; i++) {
           const o = ac.createOscillator(); o.type = WAVES[P.get('wave')]; o.frequency.value = fm + L.offsetHz[i];
           // 3.250 Collide: the voices start Collide-from Hz apart (outer two) and slide to Beat — a clash slowing into a ripple; 0 = as before
@@ -139,7 +141,7 @@
           let mo = null, mg = null; const ma = P.get('modAmt'); if (ma > 0) { mo = ac.createOscillator(); mo.type = WAVES[P.get('modWave')]; mo.frequency.value = (fm + L.offsetHz[i]) * P.get('modRatio');
             divePath(mo.detune, L.cents[i] + dive, L.cents[i]);   // it rises / dives with its voice, so the ratio holds
             mg = ac.createGain(); mg.gain.value = ma * fm * P.get('modRatio'); mo.connect(mg); mg.connect(o.frequency); mo.start(t); }
-          if (wavDepth) { wavDepth.connect(o.detune); if (mo) wavDepth.connect(mo.detune); }   // Waver: the grind and its modulator drift together
+          if (wg) { wg.connect(o.detune); if (mo) wg.connect(mo.detune); }   // Waver: the grind and its modulator drift together
           o.connect(gL); o.connect(gR); gL.connect(sumL); gR.connect(sumR); o.start(t, L.phase[i] / Math.max(1, fm)); oscs.push({ o, bm, gL, gR, i, mo, mg });
         }
         const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = P.get('res'); if (ctx.modWired('cutoff')) cutMod.connect(lp.detune);
@@ -152,7 +154,7 @@
         [amp, sAmp].forEach(g => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + A); g.gain.linearRampToValueAtTime(peak * Sus, t + A + D); });
         const c = P.get('cutoff'), fk = Math.min(18000, c * Math.pow(2, P.get('fEnv')));
         lp.frequency.setValueAtTime(fk, t); lp.frequency.setTargetAtTime(c, t + 0.002, P.get('fDec') / 3);
-        const v = { note, f, fm, oscs, so, amp, sAmp, cg, cgs, lp, sum, start: t, released: false, end: Infinity, c0: Math.max(1, c) };
+        const v = { note, f, fm, oscs, so, amp, sAmp, cg, cgs, wg, wcs, lp, sum, start: t, released: false, end: Infinity, c0: Math.max(1, c) };
         voices.push(v); if (dur !== undefined) release(v, t + Math.max(0.01, dur)); if (P.get('chop') !== 'off') chopFrom(v, t); return v;
       }
       function release(v, t) {
@@ -164,7 +166,8 @@
       function cleanup(v) {
         const i = voices.indexOf(v); if (i >= 0) voices.splice(i, 1);
         v.oscs.forEach(x => { try { if (x.bm) beatMod.disconnect(x.bm); x.o.disconnect(); if (x.mo) { x.mo.disconnect(); x.mg.disconnect(); } } catch (e) {}
-          if (wavDepth) { try { wavDepth.disconnect(x.o.detune); } catch (e) {} if (x.mo) try { wavDepth.disconnect(x.mo.detune); } catch (e) {} } });
+          });
+        if (v.wcs) { try { v.wcs.stop(); } catch (e) {} try { v.wcs.disconnect(); v.wg.disconnect(); } catch (e) {} }
         try { v.so.disconnect(); v.amp.disconnect(); v.sAmp.disconnect(); v.cg.disconnect(); v.cgs.disconnect(); } catch (e) {} try { cutMod.disconnect(v.lp.detune); } catch (e) {}
         ctx.emitUI('voices', { active: voices.filter(x => !x.released).map(x => x.note) });
       }
@@ -203,9 +206,12 @@
       P.onChange('modAmt', (a) => voices.forEach(v => v.oscs.forEach(x => { if (x.mg) glide(x.mg.gain, a * v.fm * P.get('modRatio')); })));
       P.onChange('modRatio', (r) => { const L = layout(); voices.forEach(v => v.oscs.forEach(x => { if (x.mo) { glide(x.mo.frequency, (v.fm + L.offsetHz[x.i]) * r); glide(x.mg.gain, P.get('modAmt') * v.fm * r); } })); });
       P.onChange('modWave', (w) => voices.forEach(v => v.oscs.forEach(x => { if (x.mo) x.mo.type = WAVES[w]; })));
-      ['chop', 'chopLen', 'chopGlitch'].forEach(k => P.onChange(k, () => { const t0 = now() + 0.005; voices.forEach(v => { if (!v.released || v.end > t0) chopFrom(v, t0); }); }));
-      P.onChange('waver', (w) => { ensureWaver(); if (wavDepth) glide(wavDepth.gain, w); });
-      P.onChange('waverRate', (r) => { if (wav) glide(wav.parameters.get('rate'), r); });
+      // a change re-plans what is still to come, from the next step (a lane ramping by a hair does not: under 1 % of the range, or the same step)
+      const chopWas = {}; ['chop', 'chopLen', 'chopGlitch'].forEach(k => { chopWas[k] = P.get(k); P.onChange(k, (val) => {
+        if (k !== 'chop' && Math.abs(val - chopWas[k]) < 0.01) return; chopWas[k] = val;
+        const ch = P.get('chop'), st = ch === 'off' ? 0 : 60 / ctx.bpm / 4 * CHOPDIV[ch], t0 = st ? grid0 + Math.ceil((now() + 0.005 - grid0) / st) * st : now() + 0.005;
+        voices.forEach(v => { if (!v.released || v.end > t0) chopFrom(v, Math.max(t0, v.start)); }); }); });
+      P.onChange('waver', (w) => voices.forEach(v => { if (v.wg) glide(v.wg.gain, w); }));   // Waver rate: the next notes (each note's path is drawn at its start)
       ctx.onKey(() => ctx.syncUI());
       ctx.audition = (p) => noteOn(p.note || 45, 0.85, ac.currentTime, 0.9);
       return { unmount() { voices.slice().forEach(v => kill(v, ac.currentTime)); } };

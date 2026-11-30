@@ -2,6 +2,25 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.270 Measured beside Rumble: Rumble Wall I–II; Chewed Glass III kept; songs that render the same twice (2026-11-30)
+His words: "i love the third one, the other are just the same but a little different. use the null renderer." · "doesn;t sound like
+rumble at all"
+- build/reference-compare.mjs (+ its test, in CI): any render beside a reference, measured the same way — energy share in nine bands,
+  centre, movement, crest, loudness, and the pulse (the loudness's strongest rate and depth); a distance and which way to move. The
+  measuring floor of the planned Reference Match tool (its face: his yes first). The null render itself only says identical or not.
+- Measured: Chewed Glass I–II–III 0.04–0.17 apart (his ear was right); III 1.56 from Rumble's drop. Rumble: most of its energy under 120 Hz,
+  the mids and top far down, crest 6.8 dB, the whole drop pulsing on 1/16 (every band 77–96 % deep), its sub around D1 rising on every beat.
+- III kept (its id, seed, song data byte-identical); I and II replaced by Rumble Wall (1/16, as Rumble) and Rumble Wall II (1/32): a sub wall
+  rising in each beat (Ripple Dive −5, curved), the whole drop chopped (Ripple 1.4 Chop), the master squashed, the screech thin on top.
+  Rumble Wall 0.71 · II 0.84 from Rumble; 0.52 apart; 1.17 / 1.53 from III. P262 17/17 (no fault, no clipping).
+- A song made twice sounded unrelated (III twice: −2.9 dB). Found and fixed, each measured: Glitch's Chaos and Scatter (unseeded;
+  fx-glitch 1.0.2), the Drum Machine's noise starts and velocity humanize (unseeded; pads 3.1.1) — both seeded, started again at Stop (an
+  offline render announces Play every step); Ripple's Waver (a shared worklet started whenever made → random-source's kernel draws a curve
+  per note) and Chop (re-planned from "now" with a fresh roll → each step's roll its own; a lane under 1 % does not re-plan); the Timeline's
+  chance and humanize keyed by the clip's id, new on every load (a clip may now carry a seed; the Song Engine gives one; saved projects
+  unchanged); the render harness waits for scheduled events. III twice now −28.9 dB (drops −38); left: the break −16 dB (T-132).
+- Release notes: v0.2.45 went out from #233 before #234 merged, so its lines for the Glitch fix, .erv, Ripple 1.4 and the songs are 0.2.46.
+
 ## 3.269 Ripple 1.4: Chop and Waver, from the Rumble screech measured; Chewed Glass I–III; .erv into projects/ (2026-11-29)
 His words: "Okay but it saves in eravos as a json file. That needs to be fixed. I love the sound from the ripple tool sound from the file I'm
 saying. More of that. And yes. Build what it needed."

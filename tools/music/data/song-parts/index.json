@@ -48,7 +48,7 @@
   },
   "eravos.pads": {
    "file": "pads.json",
-   "rhythms": 2812,
+   "rhythms": 2819,
    "lines": 0,
    "bars": 18722
   },
@@ -78,9 +78,9 @@
   },
   "eravos.ripple": {
    "file": "ripple.json",
-   "rhythms": 22,
-   "lines": 106,
-   "bars": 1321
+   "rhythms": 23,
+   "lines": 121,
+   "bars": 1349
   },
   "eravos.sub-engine": {
    "file": "sub-engine.json",
