@@ -1,3 +1,16 @@
+ERAVOS v0.2.47 (2026-12-03)
+
+Install: ERAVOS-Setup-0.2.47.exe from the release, or ERAVOS offers it by itself.
+
+- Wobble Bass sounds cleaner and less electric: a new Clean control (More depth › GROWL+) filters the source by the note and backs off the
+  drive, grit and fizz. Every factory preset is at 0.7 (0 sounds as before).
+- Ten Wobble Bass presets retired: off every list, still loaded by any song that names one.
+- Every pattern of Glass Teeth, Glass Teeth · Full Depth and Tension Study No. 1 is in the rhythm library (every part and section, each
+  note's shaping, the curves). Any other song: ⇣ in the Songbook.
+- Patterns › Sections: song layer — a song's patterns bundled by instrument, one section per layer in song order.
+- The Voice tool: the made voice on the canvas.
+- Settings › Look › Colours: One colour (a choice; today's mix stays the default).
+
 ERAVOS v0.2.46 (2026-11-30)
 
 Install: ERAVOS-Setup-0.2.46.exe from the release, or ERAVOS offers it by itself.
