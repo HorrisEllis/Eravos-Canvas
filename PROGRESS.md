@@ -2,6 +2,15 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.268 The Voice tool: the made voice on the canvas (2026-12-03)
+His words: "add the voice la b" · "just the voice lab for the synthesized voice like you gave me earlier"
+- tools/music/tools/voice-and-words/voice (Voice, VT2 of the Voice Lab): vocal-tract's kernel (its source now exported with its constants,
+  VT_SRC) in a worklet; one singer (the newest note sings, gliding from the last); MOUTH (Vowel, To vowel, Morph, Size) · THROAT (Tension,
+  Breath, Rasp, Grit) · SING (Vibrato, depth, Glide, Attack, Release) · OUT; every setting live; mod in Morph · Tension · Breath; the mouth
+  drawn from the one vowel table; 6 presets. Words (consonants, VL4) next. Shown to him before merge (window + a sung phrase).
+- Release / Attack first meant a time constant (still 2 % after 0.35 s); now the time to fade all the way (the test caught it).
+- tests: voice contract + sings A3 within 15 c, quiet before and after (27/27 with the matching suites); validate 212; tool needs 28; boundary.
+
 ## Release 0.2.45 (2026-11-29)
 His words: "merge and release." — 3.260–3.267: Song Import SI2 / SI3, the six layered songs, effects with side inputs in songs, vocal-tract.
 
