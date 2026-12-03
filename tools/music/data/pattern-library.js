@@ -61,7 +61,8 @@
     return out;
   }
   function build() {
-    const out = [], have = new Set(), add = (p) => { const k = sig(p); if (have.has(k)) return; have.add(k); p.id = 'pat-' + (out.length + 1).toString(36) + '-' + p.type; out.push(p); };
+    const out = [], have = new Set(), add = (p) => { const k = sig(p) + (p.full ? '|' + p.song.id : '');   // 3.276 a song taken in full keeps every pattern under its name
+    if (have.has(k)) return; have.add(k); p.id = 'pat-' + (out.length + 1).toString(36) + '-' + p.type; out.push(p); };
     // Floor Falls first: its four pause moves and its freefall curves, by name (the moves come from the seed: 7001 falls · 7002 stairs …)
     const FF = global.FloorFallsSongbook, G = FF && SE() && SE().genres().find(g => g.id === 'hd-floor-falls');
     if (G) [7001, 7002, 7003, 7004].forEach(seed => { const mv = FF.moveOf(seed), label = { falls: 'The floor falls', stairs: 'Stairs down', freefall: 'Freefall', rises: 'Rises from the floor' }[mv];
@@ -71,6 +72,7 @@
     (SE() ? SE().genres() : []).forEach(Gx => [1, 2].forEach(seed => fromGenre(Gx, seed).forEach(p => { if (!named.has(p.type + '|' + p.tool + '|' + JSON.stringify(p.notes || p.curve))) add(p); })));
     // 3.86 every named song, piece by piece: each instrument's each section is a block of its own
     songBlocks().forEach(add);
+    fullIds().forEach(id => everyPattern(id).forEach(add));   // 3.276 every pattern of the songs taken in full (kept by novel: p.full)
     // 3.92 "make sure all the patterns are novel": a pattern whose notes are nearly another's (same tool and kind, 85 % of its hits the
     // same place and pitch) is not a new idea — the first (named moves, hand-made, genres, then songs) stays
     const kept = novel(out); out.length = 0; kept.forEach((p, i) => { p.id = 'pat-' + (i + 1).toString(36) + '-' + p.type; out.push(p); });   // numbered again: what is added next must not take a kept one's id
@@ -85,7 +87,7 @@
   function novel(list) {
     const buckets = new Map(), keep = [];
     list.forEach(p => {
-      if (!p.notes || !p.notes.length || p.move) { keep.push(p); return; }
+      if (!p.notes || !p.notes.length || p.move || p.full) { keep.push(p); return; }
       const set = new Set(p.notes.map(n => Math.round(n.s) + ':' + (p.drums ? n.n : n.r))), k = p.type + '|' + p.tool;
       const b = buckets.get(k) || []; buckets.set(k, b);
       const dup = b.some(o => { let inter = 0; set.forEach(x => { if (o.has(x)) inter++; }); return inter / (set.size + o.size - inter) >= 0.85; });
@@ -100,6 +102,49 @@
       fromGenre(G, song.seed, null, song).filter(p => !p.curve).forEach(p => out.push(p)); });
     return out;
   }
+
+  // ---- 3.276 every pattern of a song — his words (2026-12-03): "can you make all the patterns in glass teeth for the rythm library? same with
+  //      the tensnio lab 1?". songBlocks keeps a song's first bars per kind of section and the note's knobs and bend; this takes ALL of it: each
+  //      part's each section, phrase by phrase (up to 4 bars), every different one, with everything a note carries (CARRY), and every curve lane
+  //      section by section. Which songs: any, by id — a song's ⇣ in the Songbook, or the data's list (PatternLibrary.addFullSong).
+  const FULL = 'eravos.patterns.fullsongs.v1', fullData = new Set();
+  const fullMine = new Set((() => { try { return JSON.parse(global.localStorage.getItem(FULL)) || []; } catch (e) { return []; } })());
+  const fullIds = () => { const SB = global.Songbook, flagged = SB && SB.songs ? SB.songs().filter(x => x.allPatterns).map(x => x.id) : []; return [...new Set([...flagged, ...fullData, ...fullMine])]; };   // a song's data may say allPatterns: true
+  function everyPattern(song) {
+    const SB = global.Songbook; if (typeof song === 'string') song = SB && SB.songs ? SB.songs().find(x => x.id === song) : null;
+    if (!song || song.recipe || !song.genre || typeof song.seed !== 'number' || !SE()) return [];
+    const G = SE().genres().find(g => g.id === song.genre); if (!G) return [];
+    let steps; try { steps = SE().generate(G.id, song.seed); } catch (e) { return []; } if (!steps) return []; steps = steps.steps || steps;
+    const sess = steps.find(s => s.op === 'configure' && s.target === 'session'), root = sess ? +sess.params.root || 0 : 0, scale = sess ? sess.params.scale : 'minor';
+    const bpm = (steps.find(s => s.op === 'bpm') || {}).bpm || 120, mounts = {}, conf = {};
+    steps.forEach(s => { if (s.op === 'mount') mounts[s.as] = s; if (s.op === 'configure' && s.target) conf[s.target] = Object.assign(conf[s.target] || {}, s.params); });
+    const base = (alias, P) => ({ genre: G.id, genreLabel: G.label, bpm, scale, tool: P.organism, preset: mounts[alias] && mounts[alias].preset, configure: conf[alias], full: true, song: { id: song.id, title: song.title } });
+    const out = [], seen = new Set(), secs = [];
+    const clips = steps.filter(s => s.op === 'event' && s.topic === 'clip_add' && s.payload && s.payload.kind === 'notes').map(s => s.payload);
+    clips.forEach(c => { const secName = String(c.name || '').split(' · ').pop(); if (!secs.some(x => x.name === secName && x.bar === c.startBar)) secs.push({ name: secName, bar: +c.startBar || 1, bars: c.bars }); });
+    clips.forEach(c => {
+      const alias = String(c.target || '').replace(/^@/, ''), P = G.parts[alias]; if (!P) return; const t0 = typeOf(G, P); if (!t0) return;
+      const secName = String(c.name || '').split(' · ').pop(), kind = secName.replace(/\s*\d+$/, ''), drums = t0 === 'drums';
+      const note = (n) => Object.assign(drums ? { s: n.s, l: n.l, n: n.n, v: n.v } : { s: n.s, l: n.l, r: n.n - root, v: n.v }, carry(n));
+      const take = (from, bars) => c.notes.filter(n => n.s >= from * 16 && n.s < (from + bars) * 16).map(n => Object.assign({}, n, { s: n.s - from * 16 }));
+      const push = (type, bars, notes, label) => { if (!notes.length) return; const ns = notes.map(note), k = alias + '|' + type + '|' + JSON.stringify(ns); if (seen.has(k)) return; seen.add(k);
+        out.push(Object.assign(base(alias, P), { type, bars, drums, notes: ns, name: song.title + ' · ' + (P.name || alias) + ' · ' + label, source: song.title + ' · ' + secName })); };
+      const step = Math.min(MAX_BARS, c.loop ? Math.max(1, Math.round(c.loop / 16)) : MAX_BARS), total = c.loop ? step : c.bars;
+      for (let a = 0; a < total; a += step) { const bars = Math.min(step, total - a), label = secName + (total > step ? ' · bars ' + (a + 1) + '–' + (a + bars) : '');
+        push(kind === 'pause' && P.role === 'bass' ? 'drop' : t0, bars, take(a, bars), label); }
+      if (drums && kind === 'build' && c.bars > 1) push('fill', 1, take(c.bars - 1, 1), secName + ' · fill');
+    });
+    steps.filter(s => s.op === 'event' && s.topic === 'lane_add' && s.payload && s.payload.kind === 'auto').forEach(s => {
+      const c = s.payload, alias = String(c.target || '').replace(/^@/, ''), P = G.parts[alias]; if (!P || !Array.isArray(c.points) || !c.points.length) return;
+      const pts = c.points.slice().sort((a, b) => a[0] - b[0]);
+      secs.forEach(sec => { const a = sec.bar, e = a + Math.min(16, sec.bars), inn = pts.filter(q => q[0] >= a && q[0] < e); let before = null; pts.forEach(q => { if (q[0] < a) before = q; });
+        const first = (before && (!inn.length || inn[0][0] > a) ? [[a, before[1]]] : []).concat(inn); if (!first.length) return;
+        const curve = Object.assign({ key: c.key, points: first.map(q => [+(q[0] - a).toFixed(4), q[1]]) }, c.osc ? { osc: c.osc } : {}), k = alias + '|curve|' + JSON.stringify(curve); if (seen.has(k)) return; seen.add(k);
+        out.push(Object.assign(base(alias, P), { type: 'curve', bars: Math.max(1, Math.min(16, sec.bars)), curve, name: (c.name || c.key) + ' (' + (P.name || alias) + ') · ' + song.title + ' · ' + sec.name, source: song.title + ' · ' + sec.name })); });
+    });
+    return out;
+  }
+  function fullSong(id, on) { if (on === false) fullMine.delete(id); else fullMine.add(id); try { global.localStorage.setItem(FULL, JSON.stringify([...fullMine])); } catch (e) {} LIB = null; return everyPattern(id).length; }
   // ---- into a song: the Timeline on the canvas (or a new one), the track that plays this kind of tool (or a new one with it), after
   //      what is already on that track (or at `bar`), in the song's key
   function trackFor(K, tl, p, headless) {
@@ -454,5 +499,5 @@
   }
   // tests: the page as on a fresh start (nothing picked, no tool chosen yet)
   function forget() { pick.types.clear(); pick.genres.clear(); Object.assign(pick, { fav: false, q: '', lo: '', hi: '', sort: 'genre', group: 'type', tool: null }); }
-  global.PatternLibrary = { newPattern, forTool, discard, deleted: () => [...gone], kindsFor, about: ABOUT, draw: drawCard, forget, edit, addTransform: (fn) => { if (typeof fn === 'function') { transforms.push(fn); LIB = null; } }, addSource: (fn) => { if (typeof fn === 'function') { sources.push(fn); LIB = null; } }, all, types: TYPES.map(t => ({ id: t[0], label: t[1] })), get: (id) => all().find(p => p.id === id) || null, send, render, play, stop, open, rebuild: () => { LIB = null; return all(); }, fromGenre, families: FAMILIES.map(f => ({ id: f[0], label: f[1] })), familyOf, matches };
+  global.PatternLibrary = { newPattern, forTool, discard, deleted: () => [...gone], kindsFor, about: ABOUT, draw: drawCard, forget, edit, addTransform: (fn) => { if (typeof fn === 'function') { transforms.push(fn); LIB = null; } }, addSource: (fn) => { if (typeof fn === 'function') { sources.push(fn); LIB = null; } }, all, types: TYPES.map(t => ({ id: t[0], label: t[1] })), get: (id) => all().find(p => p.id === id) || null, send, render, play, stop, open, rebuild: () => { LIB = null; return all(); }, fromGenre, everyPattern, fullSong, fullSongs: fullIds, isFull: (id) => fullIds().includes(id), addFullSong: (id) => { fullData.add(id); LIB = null; }, families: FAMILIES.map(f => ({ id: f[0], label: f[1] })), familyOf, matches };
 })(typeof window !== 'undefined' ? window : globalThis);

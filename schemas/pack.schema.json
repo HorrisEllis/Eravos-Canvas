@@ -57,6 +57,15 @@
       "default": true,
       "description": "default state; the user's choice is remembered"
     },
+    "unlisted": {
+      "type": "boolean",
+      "default": false,
+      "description": "retired: its items load by name (songs and suites that name them still find them) but no list shows them or the pack"
+    },
+    "note": {
+      "type": "string",
+      "description": "why the pack is as it is (who asked, when) — for people reading the file"
+    },
     "preview": {
       "type": "string",
       "description": "preview.png or a short preview.mp3/ogg inside the pack folder"

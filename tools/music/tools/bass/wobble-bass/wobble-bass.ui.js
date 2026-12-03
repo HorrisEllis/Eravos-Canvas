@@ -202,7 +202,7 @@ OrganismFactory.reg('eravos.wobble-bass', function (view) {
   // 4.0 FULL DEPTH (specs/eravos.tool-depth.spec D1): everything new behind one button, so the face stays as it was
   const deep = [
     group('FILTER+ — slope, tracking, envelope', ['slope', 'keyTrack', 'fEnvAmt', 'fEnvDecay', 'velCutoff']),
-    group('GROWL+ — FM fine, ring, voices, sub', ['fmFine', 'ring', 'voices', 'subWave']),
+    group('GROWL+ — FM fine, ring, voices, sub', ['clean', 'fmFine', 'ring', 'voices', 'subWave']),
     group('ENVELOPE+ — decay and sustain', ['decay', 'sustain']),
     group('LFO 2 — a second motion', ['lfo2Dest', 'lfo2Shape', 'lfo2Sync', 'lfo2Div', 'lfo2Hz', 'lfo2Depth']),
     group('WAVETABLE — a third voice', ['wtMix', 'wtTable', 'wtPos']),

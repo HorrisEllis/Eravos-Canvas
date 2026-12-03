@@ -150,6 +150,8 @@ it moves to **Done**, and says where and the proof. His words in full, with what
 | T-132 | **Songs that repeat, measured**: a render made twice must cancel (the null render). 3.270: Glitch, Drum Machine, Ripple's Waver and the Timeline's chance and humanize seeded (III twice −2.9 → −28.9 dB); left: the break (−16 dB: the screech's Wub Rate modulators) and Ripple's own −47 dB. | "use the null renderer." | open — the break |
 | T-133 | **Reference Match, the tool** (its face shown first): build/reference-compare.mjs is its measuring floor — any render beside a reference (Rumble, an Ableton export). | "can you use null renderer for eravos and ableton.?" · "doesn;t sound like rumble at all" | measure built (3.270) — **face: his yes** |
 | T-131 | **Voice Lab, mods, packs** — making music needs more. | "like I am struggling to make music with this. voice lab maybe? mods. packs." | T-116, T-124 |
+| T-136 | **The wobble's tightness, tension and contrast on Wobble Bass; Tension Field and Glitch connect and respond** (preview / renders first) | "how tight the frquency is for the wavelength. the wobble. yes make the tension tool compatable but also more responsive." · "the tools don't connect will anymore. some connect but nothing happens, some cant connect to each other at all. the tension tool cant or the glitch much" | specs/eravos.2026-12-03-session.map.spec |
+| T-134 | **Wobble Bass cleaner, less electric, on all presets** — like the Ripple in Glass Teeth. | "like the wobble bass i want to sound cleaner less electric. the ripple in glass teeth." | specs/eravos.2026-12-03-session.map.spec |
 
 ## Shipped, to confirm on his PC
 
@@ -194,3 +196,4 @@ it moves to **Done**, and says where and the proof. His words in full, with what
 | D-07 | Start in two steps; borderless window; the 3D exploded note (3.220, 0.2.36) | PR #217 · p16-ui (the two steps) |
 | D-08 | This ledger, the 2026-11-24 session map, the specs' addenda and phases (3.221) | `specs/eravos.2026-11-24-session.map.spec`, `specs/eravos.performance-plan.spec` |
 | D-09 | The piano without its rumble (3.234): "The piano doesn't get enough love." — energy under hearing cut (each voice under its note, the piano at 28 Hz), loudness given back per model | `piano.engine.js` · P182 7/7 (guard fails on the old code) |
+| T-135 | ✓ 3.276 **Glass Teeth and Tension Lab 1 patterns into the rhythm library** | "can you make all the patterns in glass teeth for the rythm library? same with the tensnio lab 1?" | specs/eravos.2026-12-03-session.map.spec |

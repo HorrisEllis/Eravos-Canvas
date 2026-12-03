@@ -314,6 +314,11 @@
                         "minimum": 0,
                         "maximum": 1
                       },
+                      "clean": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
                       "sqOct": {
                         "enum": [
                           "0",

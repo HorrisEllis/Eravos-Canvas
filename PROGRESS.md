@@ -2,6 +2,32 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.275 Wobble Bass cleaner, less electric (2026-12-03)
+His words: "like its too electric on all presets. like the wobble bass i want to sound cleaner less electric. the ripple in glass teeth."
+- Clean (More depth ▸ GROWL+, 0–1, 0 = as before — null render 24/24 at 0): the saws and square through two lowpasses that follow the note
+  (40 → 2.5 harmonics), the drive and grit backed off, the fizz rolled down (9.5 → 2.5 kHz); every factory preset at 0.7 (pack 1.3.0).
+- Measured (one phrase, each preset): the energy above 2 kHz roughly halved or less on every preset (Dancehall Yoi Stabs 5.3 → 0.3 %);
+  the vowel presets about 2 dB quieter. A/B renders made for his ear (before / clean, with Ripple's growl from Glass Teeth).
+- tests/p275-wobble-clean.test.js 1/1; Wobble 47/47 (two of its checks set Clean 0 — they measure the filter alone); P163 P199 P200 green.
+## 3.276 Every pattern of a song into the rhythm library (2026-12-03)
+His words: "can you make all the patterns in glass teeth for the rythm library? same with the tensnio lab 1?"
+- PatternLibrary.everyPattern(song): every part, every section, phrase by phrase (up to 4 bars), every different one, with everything a note
+  carries (knobs, bends, per-note curves, how it plays, chance, ratchets, timing) and every curve lane section by section. Before, a song gave
+  only its first bars per kind of section and its notes lost their shaping (only knobs and bend went).
+- Which songs: a song's data may say `allPatterns: true` (Glass Teeth, Glass Teeth · Full Depth, Tension Study No. 1 — "tensnio lab 1"), or
+  any song by the Songbook's new ⇣ Every pattern to the library (beside Another like it; kept on this machine). Named "<song> · <part> ·
+  <section> · bars a–b", searchable by the song's name in Patterns.
+- Measured: Glass Teeth 54 (14 curves), Full Depth 141 (30 curves, 7 tools), Tension Study No. 1 113; library 3,327 → 3,635.
+- tests/p276-every-pattern-of-a-song.test.js 2/2 (any song taken and given back; a shaped pattern reaches the Timeline shaped); P71 P151
+  P171 P229 green; P73 and P76 fail the same on main (pre-existing).
+## 3.274 Ten Wobble Bass presets retired (2026-12-03)
+His words: "these are garbage:" — centered growl chain · fowl growl sub · siund system screech · start stop drop · robot gate 1/16 · brostep
+hiccup · riddim · vowel morph · head shaker · robot 1/16 square.
+- Off every preset list (factory 34 → 24, pack 1.2.0): Centered Growl Chain, Fold Growl Wub 1/8, Sound-System Screech, Stop-Start Drop,
+  Robot Gate 1/16, Brostep Hiccup, Riddim Stair, Vowel Morph (shifted down), Head Shaker, Robot 1/16 square.
+- Not deleted: kept in packs/retired, a pack marked `"unlisted": true` (new in ContentPacks and the pack schema) — its presets load by name
+  (the songs, suites and tests that name them still play) but are on no list, and the pack is hidden from the packs list.
+- tests/p274-retired-presets.test.js 1/1; Wobble 46/46, boundary 10/10, validate 213.
 ## 3.273 The Voice tool: the made voice on the canvas (2026-12-03)
 His words: "add the voice la b" · "just the voice lab for the synthesized voice like you gave me earlier"
 - tools/music/tools/voice-and-words/voice (Voice, VT2 of the Voice Lab): vocal-tract's kernel (its source now exported with its constants,

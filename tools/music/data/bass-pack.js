@@ -286,7 +286,7 @@
       listen: 'No drums for 8 bars. A 16-bar build climbs VI → VII → iv → V, then two bars of held dread.',
       drop: 'Two bars of just the choir, half a beat of silence, then vowel bass + tearout metal. Drop 2 ends on a machine-gun roll.',
       voice: 'Slow, dry, in the two-bar pause.' },
-    { id: 'bp-study', title: 'Tension Study No. 1', genre: 'tension-study', seed: 3, mood: ['heavy', 'dark'],
+    { id: 'bp-study', title: 'Tension Study No. 1', genre: 'tension-study', seed: 3, allPatterns: true, mood: ['heavy', 'dark'],
       listen: 'Drone, pulse, build, pause, drop, switch, strip, heavier build, final drop (lifted). Every section is a different kind of contrast.',
       drop: 'Two drops, one switch-up, one stripped section (sub, hats and a bell) — put Contrast on a pair of sections and compare.',
       voice: 'The strip section is the place for her voice: it is only a sub, hats and a bell.' },
