@@ -137,6 +137,34 @@
                           "triangle"
                         ]
                       },
+                      "chop": {
+                        "enum": [
+                          "off",
+                          "1/8",
+                          "1/16",
+                          "1/32"
+                        ]
+                      },
+                      "chopLen": {
+                        "type": "number",
+                        "minimum": 0.1,
+                        "maximum": 1
+                      },
+                      "chopGlitch": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "waver": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 200
+                      },
+                      "waverRate": {
+                        "type": "number",
+                        "minimum": 0.5,
+                        "maximum": 16
+                      },
                       "aA": {
                         "type": "number",
                         "minimum": 0.001,

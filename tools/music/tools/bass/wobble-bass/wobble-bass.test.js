@@ -245,10 +245,10 @@ describe('Wobble Bass 4.0 · full depth (filter, envelope, growl, LFO 2, output)
     assert.gt(db(s12, s36), 3, 'steeper = less above the cutoff');
   });
   it('a filter envelope opens the start of each note; velocity → cutoff darkens soft notes', async () => {
-    const F = { sub: 0, cutoff: 200, shaper: 0, drive: 0 };
+    const F = { sub: 0, cutoff: 200, shaper: 0, drive: 0, clean: 0 };   // 3.275: Clean off, the filter alone measured
     const off = bright((await play(F)).buf, 0.06, 0.16), env = bright((await play(Object.assign({ fEnvAmt: 4, fEnvDecay: 0.6 }, F))).buf, 0.06, 0.16);
     assert.gt(db(env, off), 3, 'brighter at the attack');
-    const V = { sub: 0, cutoff: 800, velCutoff: 1, shaper: 0, drive: 0 };
+    const V = { sub: 0, cutoff: 800, velCutoff: 1, shaper: 0, drive: 0, clean: 0 };
     assert.gt(db(bright((await play(V, { vel: 1 })).buf, 0.2, 0.7), bright((await play(V, { vel: 0.3 })).buf, 0.2, 0.7)), 3, 'the soft note is darker');
   });
   it('ADSR: sustain 0.25 settles a held note near a quarter of its peak', async () => {

@@ -1,7 +1,7 @@
 {
  "schema": "eravos.pack/1",
  "id": "wobble-bass.factory",
- "version": "1.2.0",
+ "version": "1.3.0",
  "label": "Factory",
  "prefix": "",
  "author": "James Brooks",
@@ -15,6 +15,7 @@
    "presets": {
     "Classic Wub 1/8": {
      "params": {
+      "clean": 0.7,
       "div": "1/8",
       "lfoShape": "sine",
       "filterMode": "lowpass",
@@ -36,6 +37,7 @@
     },
     "Half-time Growl 1/4t": {
      "params": {
+      "clean": 0.7,
       "div": "1/4t",
       "lfoShape": "sawdown",
       "filterMode": "lowpass",
@@ -57,6 +59,7 @@
     },
     "Yoi Talker": {
      "params": {
+      "clean": 0.7,
       "div": "1/8",
       "lfoShape": "yoy",
       "filterMode": "formant",
@@ -80,6 +83,7 @@
     },
     "Sub Pressure": {
      "params": {
+      "clean": 0.7,
       "div": "1/2",
       "lfoShape": "sine",
       "filterMode": "lowpass",
@@ -101,6 +105,7 @@
     },
     "Monstercat Wub 1/4": {
      "params": {
+      "clean": 0.7,
       "div": "1/4",
       "lfoShape": "sine",
       "filterMode": "lowpass",
@@ -123,6 +128,7 @@
     },
     "Talking Chord Bass 1/8t": {
      "params": {
+      "clean": 0.7,
       "div": "1/8t",
       "lfoShape": "yoy",
       "filterMode": "formant",
@@ -146,6 +152,7 @@
     },
     "Riddim Square 1/16t": {
      "params": {
+      "clean": 0.7,
       "div": "1/16t",
       "lfoShape": "square",
       "filterMode": "lowpass",
@@ -170,6 +177,7 @@
     },
     "Tearout Screech": {
      "params": {
+      "clean": 0.7,
       "div": "1/16",
       "lfoShape": "sawdown",
       "filterMode": "formant",
@@ -198,6 +206,7 @@
     },
     "Laser Dive Wub": {
      "params": {
+      "clean": 0.7,
       "div": "1/8",
       "lfoShape": "sine",
       "filterMode": "lowpass",
@@ -222,6 +231,7 @@
     },
     "Wide Melodic Wub": {
      "params": {
+      "clean": 0.7,
       "div": "1/4",
       "lfoShape": "sine",
       "filterMode": "lowpass",
@@ -246,6 +256,7 @@
     },
     "Free-run Growl 5.3 Hz": {
      "params": {
+      "clean": 0.7,
       "lfoSync": false,
       "lfoHz": 5.3,
       "retrig": false,
@@ -271,6 +282,7 @@
     },
     "Off-beat Yoi (phase ½)": {
      "params": {
+      "clean": 0.7,
       "div": "1/4",
       "lfoShape": "yoy",
       "lfoPhase": 0.5,
@@ -294,6 +306,7 @@
     },
     "Wobble Vibrato Lead": {
      "params": {
+      "clean": 0.7,
       "div": "1/8t",
       "lfoShape": "sine",
       "filterMode": "lowpass",
@@ -320,6 +333,7 @@
     },
     "Trap Wub 808": {
      "params": {
+      "clean": 0.7,
       "div": "1/2",
       "lfoShape": "sine",
       "filterMode": "lowpass",
@@ -346,6 +360,7 @@
     },
     "Sub Quake (-2 oct)": {
      "params": {
+      "clean": 0.7,
       "div": "1/4",
       "lfoShape": "sine",
       "filterMode": "lowpass",
@@ -368,6 +383,7 @@
     },
     "80s Synth Wub": {
      "params": {
+      "clean": 0.7,
       "div": "1/8",
       "lfoShape": "sawdown",
       "filterMode": "lowpass",
@@ -393,6 +409,7 @@
     },
     "Yoi Drawn Talker": {
      "params": {
+      "clean": 0.7,
       "lfoShape": "draw",
       "shapePts": [
        [
@@ -443,6 +460,7 @@
     },
     "Tearout Gnarl Seq": {
      "params": {
+      "clean": 0.7,
       "lfoShape": "sawdown",
       "filterMode": "lowpass",
       "cutoff": 120,
@@ -486,6 +504,7 @@
     },
     "Half-time Throat": {
      "params": {
+      "clean": 0.7,
       "lfoShape": "yoy",
       "filterMode": "formant",
       "vowelA": "UH",
@@ -530,6 +549,7 @@
     },
     "Talking Neuro Roll": {
      "params": {
+      "clean": 0.7,
       "lfoShape": "draw",
       "shapePts": [
        [
@@ -603,6 +623,7 @@
     },
     "Triplet Chew": {
      "params": {
+      "clean": 0.7,
       "lfoShape": "yoy",
       "filterMode": "formant",
       "vowelA": "OO",
@@ -646,6 +667,7 @@
     },
     "Deep Stair Sub": {
      "params": {
+      "clean": 0.7,
       "lfoShape": "sine",
       "filterMode": "lowpass",
       "cutoff": 90,
@@ -688,6 +710,7 @@
     },
     "Dancehall Yoi Stabs": {
      "params": {
+      "clean": 0.7,
       "wubOn": true,
       "wubStep": "1/8",
       "wubLen": 8,
@@ -732,6 +755,7 @@
     },
     "Half-time Talk Roll": {
      "params": {
+      "clean": 0.7,
       "wubOn": true,
       "wubStep": "1/4",
       "wubLen": 16,

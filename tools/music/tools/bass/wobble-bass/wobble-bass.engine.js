@@ -181,6 +181,7 @@
       { key: 'spread', type: 'number', default: 9, min: 0, max: 50, step: 0.1, unit: 'c', label: 'Unison', group: 'TONE' },
       { key: 'width', type: 'number', default: 0, min: 0, max: 1, step: 0.01, label: 'Width', group: 'TONE' },
       { key: 'noise', type: 'number', default: 0, min: 0, max: 1, step: 0.01, label: 'Noise', group: 'TONE' },
+      { key: 'clean', type: 'number', default: 0, min: 0, max: 1, step: 0.01, label: 'Clean', group: 'TONE', hint: 'less electric: the saws and square lose their buzzing top (a filter that follows the note), the drive and grit back off, the fizz rolls down — round like Ripple (0 = as before)' },
       { key: 'sqOct', type: 'enum', options: ['0', '-1'], default: '0', label: 'Square oct', group: 'TONE', hint: 'the Square layer against the saw: 0 = same pitch, −1 = an octave under (thick, but 27.5 Hz under an A2 is rumble you feel more than hear)' },
       { key: 'keepRange', type: 'boolean', default: true, label: 'Keep in range', group: 'TONE', hint: 'the sub never under 30 Hz, the note never under 25 Hz — lifted by octaves, so it is heard (3.77 sound audit)' },
       { key: 'subOct', type: 'enum', options: ['0', '-1', '-2'], default: '0', label: 'Sub oct', group: 'TONE', hint: 'the sub against the wub: 0 = same pitch (the usual), −1 / −2 = deeper (−2 is below most speakers)' },
@@ -271,7 +272,11 @@
       const ringVca = ac.createGain(); ringVca.gain.value = 1; oscSum.connect(ringVca); ctx.track(ringVca);
       // pre-drive
       const pre = ac.createGain(), preSh = ac.createWaveShaper(); preSh.oversample = '4x';
-      ringVca.connect(pre); pre.connect(preSh);
+      // 3.275 CLEAN (his: "cleaner less electric"): ringVca → [straight, its switch at exactly 1 while Clean is 0] or [two lowpasses that follow
+      // the note (fHz × harmonics, 40 → 3 as Clean goes 0 → 1) → made up] → pre. At 0 the filtered path is held at exactly 0: as before.
+      const tDry = ac.createGain(), tWet = ac.createGain(), tA = ac.createBiquadFilter(), tB = ac.createBiquadFilter(), tK = ac.createGain(); tDry.gain.value = 1; tWet.gain.value = 0;
+      [tA, tB].forEach(b => { b.type = 'lowpass'; b.frequency.value = 0; b.Q.value = 0.55; tK.connect(b.frequency); }); tK.gain.value = 40;
+      ringVca.connect(tDry); tDry.connect(pre); ringVca.connect(tA); tA.connect(tB); tB.connect(tWet); tWet.connect(pre); pre.connect(preSh); [tDry, tWet, tA, tB, tK].forEach(n => ctx.track(n)); let cleanWas = false;
       // 4.3 the DRIVE socket: preSh → ownD (exactly 1) → drvBus; a swapped-in part: pre → it → cdG → drvBus (made when first chosen)
       const ownD = ac.createGain(), drvBus = ac.createGain(); ownD.gain.value = 1; drvBus.gain.value = 1; preSh.connect(ownD); ownD.connect(drvBus); [ownD, drvBus].forEach(n => ctx.track(n));
       const driveMod = ctx.modBus('drive', { min: 0, max: 1 }); const driveModG = ac.createGain(); driveModG.gain.value = 4; driveMod.connect(driveModG); driveModG.connect(pre.gain);
@@ -301,6 +306,7 @@
       // 3.4 FM: sine at Ratio × note → depth = note Hz × (index·(1 − wub) + index·wub·wobble) → the saws' and square's frequency
       const fmOsc = ac.createOscillator(); fmOsc.type = 'sine'; fmOsc.frequency.value = 55; fmOsc.start();
       const fHz = ac.createConstantSource(); fHz.offset.value = 55; fHz.start();
+      fHz.connect(tK);   // 3.275 Clean's filter follows the note
       const fmVca = ac.createGain(); fmVca.gain.value = 0; fmOsc.connect(fmVca);
       const fmStatic = ac.createGain(); fmStatic.gain.value = 0; fHz.connect(fmStatic); fmStatic.connect(fmVca.gain);
       const fmWubVca = ac.createGain(); fmWubVca.gain.value = 0; fHz.connect(fmWubVca); fmWubVca.connect(fmVca.gain);
@@ -497,14 +503,19 @@
       function applyTone() {
         const now = ac.currentTime;
         dsp.setSmooth(sqG.gain, P.get('osc2') * 0.55, ac); dsp.setSmooth(subG.gain, P.get('sub') * 0.55, ac);
-        preSh.curve = dsp.curve('tanh', 0.1 + P.get('drive') * 0.9); pre.gain.setTargetAtTime(0.8 + P.get('drive') * 1.5, now, 0.01);
-        const gm = P.get('gritMode'), kind = gm === 'auto' ? (P.get('shaper') > 0.6 ? 'asym' : 'soft') : gm;
-        post.curve = kind === 'crush' ? dsp.curve('crush', Math.round(12 - P.get('shaper') * 10)) : dsp.curve(kind, P.get('shaper') * (kind === 'fold' ? 1 : kind === 'hard' ? 0.5 : 0.75));
+        // 3.275 Clean: the drive and grit back off, the fizz rolls down, the source filtered (each exactly as before at 0)
+        const cl = Math.max(0, Math.min(1, +P.get('clean') || 0)), drv = cl ? P.get('drive') * (1 - 0.85 * cl) : P.get('drive'), shp = cl ? P.get('shaper') * (1 - 0.95 * cl) : P.get('shaper');
+        if (cl || cleanWas) { cleanWas = cl > 0;   // (a flag, not tWet.gain.value: a scheduled ramp has not moved .value yet)
+          tDry.gain.setTargetAtTime(cl ? 0 : 1, now, 0.01); tWet.gain.setTargetAtTime(cl ? 1 + 1.8 * cl : 0, now, 0.01); tK.gain.setTargetAtTime(40 * Math.pow(2.5 / 40, cl), now, 0.01);
+          fizz.frequency.setTargetAtTime(9500 * Math.pow(2500 / 9500, cl), now, 0.01); }
+        preSh.curve = dsp.curve('tanh', 0.1 + drv * 0.9); pre.gain.setTargetAtTime(0.8 + drv * 1.5, now, 0.01);
+        const gm = P.get('gritMode'), kind = gm === 'auto' ? (shp > 0.6 ? 'asym' : 'soft') : gm;
+        post.curve = kind === 'crush' ? dsp.curve('crush', Math.round(12 - shp * 10)) : dsp.curve(kind, shp * (kind === 'fold' ? 1 : kind === 'hard' ? 0.5 : 0.75));
         const comp = 1 / (0.6 + dsp.curveRms(post.curve) * 0.8);
-        dsp.setSmooth(level.gain, 0.45 * comp * P.get('level'), ac);
+        dsp.setSmooth(level.gain, 0.45 * comp * P.get('level') * (cl && P.get('filterMode') === 'formant' ? 1 + 1.3 * cl : 1), ac);   // 3.275 the vowels lose more to Clean (they live on the harmonics): made up
         saw2.detune.setTargetAtTime(P.get('spread'), now, 0.02);
         const w = P.get('width'); panA.pan.setTargetAtTime(-w, now, 0.02); panB.pan.setTargetAtTime(w, now, 0.02);
-        dsp.setSmooth(noiseG.gain, P.get('noise') * 0.35, ac);
+        dsp.setSmooth(noiseG.gain, P.get('noise') * 0.35 * (1 - 0.8 * cl), ac);
         const am = P.get('ampMod'); trem.gain.setTargetAtTime(1 - am, now, 0.01); tremDepth.gain.setTargetAtTime(am, now, 0.01);
         vibG.gain.setTargetAtTime(P.get('vibrato') * 2, now, 0.01); // lfoBus is ±0.5 → ±cents
         const rg = P.get('ring') || 0; if (rg > 0 || ringDepth.gain.value !== 0) { ringVca.gain.setTargetAtTime(1 - rg, now, 0.01); ringDepth.gain.setTargetAtTime(rg, now, 0.01); }
@@ -573,7 +584,7 @@
       P.onChange('velCutoff', (v) => { if (!v) velBus.offset.setValueAtTime(0, ac.currentTime); });
       P.onChange('keyTrack', () => { keyBus.offset.setTargetAtTime(keyCents(curF), ac.currentTime, 0.01); });
       P.onChange('squash', applySquash);
-      ['osc2', 'sub', 'drive', 'shaper', 'gritMode', 'level', 'spread', 'width', 'noise', 'ampMod', 'vibrato', 'ring', 'voices'].forEach(k => P.onChange(k, applyTone));
+      ['osc2', 'sub', 'drive', 'shaper', 'gritMode', 'clean', 'filterMode', 'level', 'spread', 'width', 'noise', 'ampMod', 'vibrato', 'ring', 'voices'].forEach(k => P.onChange(k, applyTone));
       ['filterMode', 'cutoff', 'res', 'depth', 'vowelA', 'vowelB', 'formantShift', 'slope'].forEach(k => P.onChange(k, applyFilter));
       ['lfoShape', 'lfoPhase', 'shapePts'].forEach(k => P.onChange(k, () => { if (lfo) setWave(curWave()); }));
       const retime = () => {
