@@ -362,3 +362,4 @@ kept), or **open** (not done yet, and what is missing). Newest at the bottom. Ad
 | N-X213 | "can you make all the patterns in glass teeth for the rythm library? same with the tensnio lab 1?" (2026-12-03) | **done** (3.276: every pattern of a song; Glass Teeth ×2 and Tension Study No. 1 taken) | T-135 |
 | N-X214 | "not the retired presets. the rest yes" · "like make sure they are retired" (2026-12-03) | **done** (merged: the ten stay retired) | — |
 | N-X215 | "how tight the frquency is for the wavelength. the wobble. yes make the tension tool compatable but also more responsive." (2026-12-03) | **open** (wobble tightness, tension, contrast on Wobble Bass; Tension Field connects and answers faster; Glitch connecting) | T-136 |
+| N-X216 | "can you bundle the glass teeth patterns by instrument?" (2026-12-03) | **done** 3.277 (Patterns › Sections: song layer) | T-135 |

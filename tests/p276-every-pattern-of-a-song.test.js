@@ -33,4 +33,15 @@ describe('P276 every pattern of a song', () => {
       assert.ok(clip && clip.notes.some(n => n.c && n.rt), 'the clip keeps the curves and ratchets'); }
     finally { try { OrganismFactory.destroy(r.tl); OrganismFactory.destroy(r.tool); } catch (e) {} }
   });
+  it('3.277 bundled by instrument: Patterns › Sections: song layer — one section per layer of the song, in its order', async () => {
+    const PL = PatternLibrary; PL.open({ group: 'part', q: 'Glass Teeth' });
+    try { const secs = [...document.querySelectorAll('.plib-sec')].map(x => x.querySelector('b').textContent);
+      const deep = secs.filter(t => /Glass Teeth · Full Depth · /.test(t));
+      assert.ok(deep.length >= 10, 'one section per layer: ' + deep.length);
+      assert.ok(deep.some(t => /Growl/.test(t)) && deep.some(t => /Screech/.test(t)) && deep.some(t => /Hiccups/.test(t)), 'the growl, the screech, the hiccups each their own');
+      const i = (re) => deep.findIndex(t => re.test(t)); assert.ok(i(/Pulsing/) < i(/Growl/) && i(/Growl/) < i(/Screech/), 'in the song\'s order');
+      const sec = [...document.querySelectorAll('.plib-sec')].find(x => /Full Depth · 3 · Growl/.test(x.querySelector('b').textContent));
+      assert.ok(sec && sec.querySelectorAll('.plib-grid > *').length > 1, 'its patterns inside');
+    } finally { PL.open(); PL.forget(); }
+  });
 });

@@ -118,7 +118,7 @@
     const sess = steps.find(s => s.op === 'configure' && s.target === 'session'), root = sess ? +sess.params.root || 0 : 0, scale = sess ? sess.params.scale : 'minor';
     const bpm = (steps.find(s => s.op === 'bpm') || {}).bpm || 120, mounts = {}, conf = {};
     steps.forEach(s => { if (s.op === 'mount') mounts[s.as] = s; if (s.op === 'configure' && s.target) conf[s.target] = Object.assign(conf[s.target] || {}, s.params); });
-    const base = (alias, P) => ({ genre: G.id, genreLabel: G.label, bpm, scale, tool: P.organism, preset: mounts[alias] && mounts[alias].preset, configure: conf[alias], full: true, song: { id: song.id, title: song.title } });
+    const base = (alias, P) => ({ genre: G.id, genreLabel: G.label, bpm, scale, tool: P.organism, preset: mounts[alias] && mounts[alias].preset, configure: conf[alias], full: true, song: { id: song.id, title: song.title }, part: P.name || alias, partAt: Object.keys(G.parts).indexOf(alias) });   // 3.277 its layer: bundled by instrument
     const out = [], seen = new Set(), secs = [];
     const clips = steps.filter(s => s.op === 'event' && s.topic === 'clip_add' && s.payload && s.payload.kind === 'notes').map(s => s.payload);
     clips.forEach(c => { const secName = String(c.name || '').split(' · ').pop(); if (!secs.some(x => x.name === secName && x.bar === c.startBar)) secs.push({ name: secName, bar: +c.startBar || 1, bars: c.bars }); });
@@ -267,7 +267,7 @@
   const QUICK = [['deep', '🕳 Deep drops', { family: 'deep' }], ['curve', '📈 Curves', { type: 'curve' }], ['tension', '🔺 Tension', { type: 'tension' }],
     ['chain', '⛓ Build → Drop', { type: 'chain' }], ['fav', '★ Favourites', { fav: true }]];
   const SORTS = [['genre', 'Genre'], ['name', 'Name'], ['bpm', 'BPM ↑'], ['bpm-', 'BPM ↓'], ['bars', 'Longest']];
-  const GROUPS = [['tool', 'Sections: instrument'], ['song', 'Sections: song'], ['type', 'Sections: type'], ['family', 'Sections: family'], ['genre', 'Sections: genre'], ['none', 'No sections']];
+  const GROUPS = [['tool', 'Sections: instrument'], ['song', 'Sections: song'], ['part', 'Sections: song layer'], ['type', 'Sections: type'], ['family', 'Sections: family'], ['genre', 'Sections: genre'], ['none', 'No sections']];
   const STORE = 'eravos.patterns.page', SECTION = 24;
   const store = { get() { try { return JSON.parse(global.localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } },
     set(o) { try { global.localStorage.setItem(STORE, JSON.stringify(Object.assign(store.get(), o))); } catch (e) {} } };
@@ -290,7 +290,7 @@
   function open(o) {
     if (page) { page.close(); if (!o) return; }
     // 3.86 Songs → "the built-in songs, in blocks" opens it by song: every tool, every song in full (nothing picked)
-    if (o && o.group && GROUPS.some(g => g[0] === o.group)) { pick.group = o.group; pick.tool = ''; pick.types.clear(); pick.genres.clear(); pick.fav = false; pick.q = ''; pick.lo = pick.hi = ''; }
+    if (o && o.group && GROUPS.some(g => g[0] === o.group)) { pick.group = o.group; pick.tool = ''; pick.types.clear(); pick.genres.clear(); pick.fav = false; pick.q = String(o.q || '').toLowerCase(); pick.lo = pick.hi = ''; }
     const UI = global.UIKit, h = UI.h, saved = store.get(); let lib = all();
     // 3.92 a line's curved twin ("· curved", 3.74) is not a card of its own: a 〰 on the line's card turns it on
     const twinKey = (p) => p.name.replace(/ · curved$/, '') + '|' + p.tool + '|' + p.genre;
@@ -440,11 +440,13 @@
       const o = opts(), list = lib.filter(p => matches(p, o)), byName = (a, b) => a.name.localeCompare(b.name);
       const cmp = { genre: (a, b) => a.genreLabel.localeCompare(b.genreLabel) || byName(a, b), name: byName, bpm: (a, b) => a.bpm - b.bpm || byName(a, b), 'bpm-': (a, b) => b.bpm - a.bpm || byName(a, b), bars: (a, b) => b.bars - a.bars || byName(a, b) }[pick.sort] || byName;
       list.sort(cmp);
-      const keyOf = { tool: (p) => p.tool, song: (p) => p.song ? p.song.id : '~', type: (p) => p.type, family: (p) => familyOf(p.genre), genre: (p) => p.genre, none: () => 'all' }[pick.group] || ((p) => p.type);
-      const labelOf = { tool: toolLabel, song: (k) => k === '~' ? 'Not from a song (genres, studies)' : '♪ ' + ((songs.get(k) || {}).title || k), type: typeLabel, family: familyLabel, genre: (g) => (genres.find(x => x[0] === g) || [0, g])[1], none: () => 'Every pattern' }[pick.group] || typeLabel;
+      const keyOf = { tool: (p) => p.tool, song: (p) => p.song ? p.song.id : '~', part: (p) => p.song && p.part ? p.song.id + '|' + p.part : '~', type: (p) => p.type, family: (p) => familyOf(p.genre), genre: (p) => p.genre, none: () => 'all' }[pick.group] || ((p) => p.type);
+      const partOf = new Map(); list.forEach(p => { if (p.song && p.part) partOf.set(p.song.id + '|' + p.part, p); });
+      const labelOf = { tool: toolLabel, song: (k) => k === '~' ? 'Not from a song (genres, studies)' : '♪ ' + ((songs.get(k) || {}).title || k), part: (k) => { const p = partOf.get(k); return !p ? 'Not taken in full from a song' : '♪ ' + p.song.title + ' · ' + p.part + ' — ' + toolLabel(p.tool); }, type: typeLabel, family: familyLabel, genre: (g) => (genres.find(x => x[0] === g) || [0, g])[1], none: () => 'Every pattern' }[pick.group] || typeLabel;
       const order = pick.group === 'type' ? TYPES.map(t => t[0]) : pick.group === 'family' ? fams.map(f => f.id) : null;
       const sections = new Map(); list.forEach(p => { const k = keyOf(p); if (!sections.has(k)) sections.set(k, []); sections.get(k).push(p); });
       const keys = [...sections.keys()]; if (order) keys.sort((a, b) => order.indexOf(a) - order.indexOf(b)); else if (pick.group === 'genre' || pick.group === 'song') keys.sort((a, b) => (a === '~') - (b === '~') || labelOf(a).localeCompare(labelOf(b)));
+      else if (pick.group === 'part') keys.sort((a, b) => (a === '~') - (b === '~') || (partOf.get(a) || {}).song.title.localeCompare((partOf.get(b) || {}).song.title) || (partOf.get(a).partAt - partOf.get(b).partAt));   // 3.277 each song's layers in the song's order
       else if (pick.group === 'tool') keys.sort((a, b) => toolRank(a) - toolRank(b) || toolLabel(a).localeCompare(toolLabel(b)));
       // inside a song: drums, bass, then the rest — and each instrument's sections in the song's order
       if (pick.group === 'song') sections.forEach(items => items.sort((a, b) => toolRank(a.tool) - toolRank(b.tool) || toolLabel(a.tool).localeCompare(toolLabel(b.tool)) || (a.source || '').localeCompare(b.source || '')));
