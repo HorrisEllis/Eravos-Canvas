@@ -2,6 +2,17 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.276 Every pattern of a song into the rhythm library (2026-12-03)
+His words: "can you make all the patterns in glass teeth for the rythm library? same with the tensnio lab 1?"
+- PatternLibrary.everyPattern(song): every part, every section, phrase by phrase (up to 4 bars), every different one, with everything a note
+  carries (knobs, bends, per-note curves, how it plays, chance, ratchets, timing) and every curve lane section by section. Before, a song gave
+  only its first bars per kind of section and its notes lost their shaping (only knobs and bend went).
+- Which songs: a song's data may say `allPatterns: true` (Glass Teeth, Glass Teeth · Full Depth, Tension Study No. 1 — "tensnio lab 1"), or
+  any song by the Songbook's new ⇣ Every pattern to the library (beside Another like it; kept on this machine). Named "<song> · <part> ·
+  <section> · bars a–b", searchable by the song's name in Patterns.
+- Measured: Glass Teeth 54 (14 curves), Full Depth 141 (30 curves, 7 tools), Tension Study No. 1 113; library 3,327 → 3,635.
+- tests/p276-every-pattern-of-a-song.test.js 2/2 (any song taken and given back; a shaped pattern reaches the Timeline shaped); P71 P151
+  P171 P229 green; P73 and P76 fail the same on main (pre-existing).
 ## 3.274 Ten Wobble Bass presets retired (2026-12-03)
 His words: "these are garbage:" — centered growl chain · fowl growl sub · siund system screech · start stop drop · robot gate 1/16 · brostep
 hiccup · riddim · vowel morph · head shaker · robot 1/16 square.

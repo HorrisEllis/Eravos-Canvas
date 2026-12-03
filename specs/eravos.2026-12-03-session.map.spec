@@ -12,7 +12,9 @@
 
 ## 3 — verbatim:
   > can you make all the patterns in glass teeth for the rythm library? same with the tensnio lab 1?
-  - see 3.276 (PROGRESS.md).
+  - BUILT 3.276: PatternLibrary.everyPattern — every part, every section phrase by phrase, each note's shaping, the curves; Glass Teeth,
+    Glass Teeth · Full Depth and Tension Study No. 1 ("tensnio lab 1") taken by their data (allPatterns); any song by ⇣ in the Songbook.
+  - PROOF: tests/p276-every-pattern-of-a-song.test.js 2/2.
 
 ## 4 — verbatim:
   > these are garbage:

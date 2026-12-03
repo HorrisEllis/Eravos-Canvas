@@ -341,7 +341,11 @@
         h('button', { class: 'sbk-go', text: '🧠 Go to that lesson', onclick: () => { close(); window.Learn && window.Learn.open(s.lock); } }));
       else detail.append(shiftBox(h, s, paint), h('div', { class: 'sbk-actions' }, [
         h('button', { class: 'sbk-go', text: '▶ Write this song', title: 'replaces what is on the canvas (Ctrl+Z brings it back)', onclick: () => { if (write(s, false, shift)) close(); } }),
-        s.recipe ? h('span') : h('button', { class: 'sbk-alt', text: 'Another like it', onclick: () => { if (write(s, true, shift)) close(); } })]),
+        s.recipe ? h('span') : h('button', { class: 'sbk-alt', text: 'Another like it', onclick: () => { if (write(s, true, shift)) close(); } }),
+        // 3.276 every pattern of this song into the rhythm library (his: "can you make all the patterns in glass teeth for the rythm library?")
+        s.recipe || !window.PatternLibrary || !PatternLibrary.everyPattern ? h('span') : (() => { const PL = window.PatternLibrary, b = h('button', { class: 'sbk-alt sbk-allpat' });
+          const label = () => { b.textContent = PL.isFull(s.id) ? '✓ Every pattern in the library' : '⇣ Every pattern to the library'; b.title = PL.isFull(s.id) ? 'every part, every section, phrase by phrase, with its curves — in Patterns (search the song’s name)' : 'every part, every section, phrase by phrase, with each note’s shaping and the curves — into Patterns'; };
+          b.onclick = () => { const n = PL.fullSong(s.id, true); label(); b.textContent += ' (' + n + ')'; }; label(); return b; })()]),
         h('p', { class: 'sbk-note', text: 'It replaces the canvas. Press Space to play. Every clip opens in the piano roll.' }));
     }
     async function paintMine() {

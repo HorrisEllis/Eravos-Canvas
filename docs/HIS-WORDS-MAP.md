@@ -359,4 +359,4 @@ kept), or **open** (not done yet, and what is missing). Newest at the bottom. Ad
 | N-X210 | "check the other branch." (2026-12-03) | **done** (3.271–3.273, PR #236) | — |
 | N-X211 | "these are garbage:" + ten Wobble Bass presets (2026-12-03) | **done** (3.274: off every list, kept unlisted) | — |
 | N-X212 | "also yeah the wobble bass would be nice cleaner. like its too electric on all presets. like the wobble bass i want to sound cleaner less electric. the ripple in glass teeth." (2026-12-03) | **open** | T-134 |
-| N-X213 | "can you make all the patterns in glass teeth for the rythm library? same with the tensnio lab 1?" (2026-12-03) | **open** | T-135 |
+| N-X213 | "can you make all the patterns in glass teeth for the rythm library? same with the tensnio lab 1?" (2026-12-03) | **done** (3.276: every pattern of a song; Glass Teeth ×2 and Tension Study No. 1 taken) | T-135 |

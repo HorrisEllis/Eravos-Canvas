@@ -158,7 +158,7 @@
     fx: [{ organism: 'eravos.fx-glitch', preset: 'Build Roll', on: 'drums' }, { organism: 'eravos.spatial-organism', preset: 'Wide Horizon', on: 'screech' }],
     mods: SCREECH_MODS,
     master: { compThresh: -12, compRatio: 3, reverbMix: 0.08 },
-  }, { id: 'ls-teeth', title: 'Glass Teeth', seed: 3264, listen: 'The growl leads: its FM opens inside every note, mid-bass stabs answer it, the drums stutter at each phrase end.',
+  }, { id: 'ls-teeth', title: 'Glass Teeth', seed: 3264, allPatterns: true, listen: 'The growl leads: its FM opens inside every note, mid-bass stabs answer it, the drums stutter at each phrase end.',
     drop: 'The break lets the screech rise in alone and tighten; drop 2 chops it over everything.', voice: 'Your voice can sit over the break’s growl (a Sample Player on your recording).' });
 
   // ===================================================================================================== 4. Last Light — 140, melodic: piano and pad first, then every layer
@@ -316,7 +316,7 @@
       { from: 'mod5', out: 'level', to: 'growl', key: 'drive' }, { from: 'fx2', out: 'duck', to: 'talk', key: 'level' },
       { from: 'mod7', out: 'x', to: 'growl', key: 'knob.modAmt' }, { from: 'mod7', out: 'y', to: 'wob', key: 'knob.formantShift' }],
     master: { compThresh: -12, compRatio: 3.5, reverbMix: 0.08 },
-  }, { id: 'ls-teeth-deep', title: 'Glass Teeth · Full Depth', seed: 3266, mood: ['edm', 'heavy', 'party'],
+  }, { id: 'ls-teeth-deep', title: 'Glass Teeth · Full Depth', seed: 3266, allPatterns: true, mood: ['edm', 'heavy', 'party'],
     listen: 'Glass Teeth with all of it: every pulse hit a clash, the growl and the talker over each other, the low end stepping back under each kick, every kick an 808 boom.',
     drop: 'Drop 2 brings the screech in chopped and turns the second half to a breakbeat; the switch-up is the wub rig, the talker and the screech fighting.', voice: 'The break is yours: over the piano and the tape-worn pad (a Sample Player on your recording).' });
 
