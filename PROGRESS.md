@@ -2,6 +2,14 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.274 Ten Wobble Bass presets retired (2026-12-03)
+His words: "these are garbage:" — centered growl chain · fowl growl sub · siund system screech · start stop drop · robot gate 1/16 · brostep
+hiccup · riddim · vowel morph · head shaker · robot 1/16 square.
+- Off every preset list (factory 34 → 24, pack 1.2.0): Centered Growl Chain, Fold Growl Wub 1/8, Sound-System Screech, Stop-Start Drop,
+  Robot Gate 1/16, Brostep Hiccup, Riddim Stair, Vowel Morph (shifted down), Head Shaker, Robot 1/16 square.
+- Not deleted: kept in packs/retired, a pack marked `"unlisted": true` (new in ContentPacks and the pack schema) — its presets load by name
+  (the songs, suites and tests that name them still play) but are on no list, and the pack is hidden from the packs list.
+- tests/p274-retired-presets.test.js 1/1; Wobble 46/46, boundary 10/10, validate 213.
 ## 3.273 The Voice tool: the made voice on the canvas (2026-12-03)
 His words: "add the voice la b" · "just the voice lab for the synthesized voice like you gave me earlier"
 - tools/music/tools/voice-and-words/voice (Voice, VT2 of the Voice Lab): vocal-tract's kernel (its source now exported with its constants,

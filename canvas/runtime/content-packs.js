@@ -27,7 +27,9 @@
   const enabled = (id) => { const pk = packs.get(id); return !!pk && (off[id] !== undefined ? !off[id] : pk.enabled !== false); };
   // presets: merged into the tool's descriptor so every preset menu, the SDK and saving work unchanged
   kinds.set('presets', {
-    add(pk, toolId, items, desc) { const d = desc || (F() && F().def(toolId)); if (!d) return; d.presets = d.presets || {}; Object.keys(items).forEach(n => { d.presets[(tagOf(pk) ? tagOf(pk) + ' · ' : '') + n] = items[n]; }); },
+    // a pack marked unlisted (retired presets): each loads by name — songs and suites that name it still find it — but no list shows it
+    add(pk, toolId, items, desc) { const d = desc || (F() && F().def(toolId)); if (!d) return; d.presets = d.presets || {}; Object.keys(items).forEach(n => { const k = (tagOf(pk) ? tagOf(pk) + ' · ' : '') + n;
+      if (pk.unlisted) Object.defineProperty(d.presets, k, { value: items[n], enumerable: false, configurable: true, writable: true }); else d.presets[k] = items[n]; }); },
     remove(pk, toolId, items) { const d = F() && F().def(toolId); if (!d || !d.presets) return; Object.keys(items).forEach(n => { delete d.presets[(tagOf(pk) ? tagOf(pk) + ' · ' : '') + n]; }); },
   });
   function apply(pk, on, onlyTool, desc) {
@@ -45,7 +47,7 @@
     enabled,
     list(f) {
       f = f || {};
-      return Array.from(packs.values()).filter(p => (!f.tool || p.for.includes(f.tool)) && (!f.tag || (p.tags || []).includes(f.tag)) && (!f.kind || p.for.some(t => p.items[t] && p.items[t][f.kind])))
+      return Array.from(packs.values()).filter(p => (f.unlisted || !p.unlisted) && (!f.tool || p.for.includes(f.tool)) && (!f.tag || (p.tags || []).includes(f.tag)) && (!f.kind || p.for.some(t => p.items[t] && p.items[t][f.kind])))
         .map(p => ({ id: p.id, label: p.label, tags: p.tags || [], for: p.for, enabled: enabled(p.id), preview: p.preview || null, author: p.author || '', user: !!p.user,
           kinds: Array.from(new Set(p.for.flatMap(t => Object.keys(p.items[t] || {})))), count: p.for.reduce((n, t) => n + Object.values(p.items[t] || {}).reduce((m, x) => m + (Array.isArray(x) ? 1 : Object.keys(x).length), 0), 0) }));
     },

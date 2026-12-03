@@ -356,3 +356,7 @@ kept), or **open** (not done yet, and what is missing). Newest at the bottom. Ad
 | N-X207 | "doesn;t sound like rumble at all" (2026-11-29) | **done** (3.270: build/reference-compare.mjs; Rumble Wall 0.71 and II 0.84 from Rumble, Chewed Glass III 1.56) · **his ear** | T-130 |
 | N-X208 | "merge and release." (2026-11-29) | **done** | release 0.2.45 |
 | N-X209 | "Like I want to be able to play the piano beautifully. Like also want elegant. Also deep bass drops." · answer: "4. And 1" (Voice Lab first, then a song: elegant piano and deep drops) · "add the voice la b" · "just the voice lab for the synthesized voice like you gave me earlier" · "i barely hhave tokens … make it effecient" (2026-12-03) | **built** (the Voice tool, shown before merge) · **open** (the elegant piano + deep drops song) | 3.273; T-119 |
+| N-X210 | "check the other branch." (2026-12-03) | **done** (3.271–3.273, PR #236) | — |
+| N-X211 | "these are garbage:" + ten Wobble Bass presets (2026-12-03) | **done** (3.274: off every list, kept unlisted) | — |
+| N-X212 | "also yeah the wobble bass would be nice cleaner. like its too electric on all presets. like the wobble bass i want to sound cleaner less electric. the ripple in glass teeth." (2026-12-03) | **open** | T-134 |
+| N-X213 | "can you make all the patterns in glass teeth for the rythm library? same with the tensnio lab 1?" (2026-12-03) | **open** | T-135 |

@@ -6,7 +6,7 @@
 
 **How to read it.** Each entry is one contribution: the exact words (checked word for word against their source by `node build/competence.mjs --check`), when, who it came from, what kind of thing it was, how it developed, what came of it, and the evidence a stranger can check. **Confidence is three separate levels, never one score**: *proposed* (an idea) · *demonstrated* (built and tested here — built by the AI coder to his direction: the idea and the call are his, the code is not claimed as his) · *independently verified* (validated outside this project — none yet). **Append-only**: an entry is never edited; a correction is a new entry that amends it. Generated from `docs/competence/register.jsonl` — do not edit this page. The record before this register (merged work since 2026-10-15, with merge times): `docs/PROOF-OF-COMPETENCY.md`.
 
-**123 entries** · his: 115 (42 proposed · 73 demonstrated · 0 independently verified) · the AI coder’s: 2 · outside: 1
+**124 entries** · his: 116 (42 proposed · 74 demonstrated · 0 independently verified) · the AI coder’s: 2 · outside: 1
 
 ## Ideas
 _what he originated, proposed or identified_
@@ -176,7 +176,7 @@ _what is shown, at its own level — an idea, a built and tested idea, and outsi
 - R-2026-11-26-118 · 2026-11-26 00:00:00 UTC · direction — “Like I contrast. The pendulum swing, highes and lows. Oscillatory. Like I want it to be cleaner. I love the synthwave ones.” → Specced next, nothing built yet. · evidence: `docs/TODO-LEDGER.md`
 - R-2026-11-27-119 · 2026-11-27 00:00:00 UTC · direction — “like the contrast is where its at. like i want a bunch of spacial tools and ui elements for components. tension, oscillations. wavelengths, emergence.” → Research, a spec with phases CS0–CS9 and a silent preview of seven elements; nothing built yet. · evidence: `docs/research/rumble-techniques.md` · `specs/eravos.contrast-space.spec` · `docs/previews/contrast-space-preview.png`
 
-**demonstrated** (73)
+**demonstrated** (74)
 
 - R-2026-11-06-01 · 2026-11-06 06:28:35 UTC · idea — “Can you when picking empty canvas have every tool empty of presets?” → 3.124 built: OrganismFactory.blankStart — 27 tools that loaded a default preset now open plain on an empty canvas. · evidence: `tests/p116-blank-start.test.js (2/2)` · `commit faaccca (branch claude/empty-canvas-blank-tools (commit ids change if squash-merged; the merge is logged as its own entry))`
 - R-2026-11-06-03 · 2026-11-06 06:56:30 UTC · direction — “Ui preview. What’s the highest leverage?” → Swarm Oscillator ranked first (6 components to build, 14.5 other tools each); its UI previewed before any code. · evidence: `docs/eco-graph.md` · `docs/previews/swarm-oscillator-preview.png` · `tools/music/planned/swarm-oscillator.ui.md`
@@ -251,6 +251,7 @@ _what is shown, at its own level — an idea, a built and tested idea, and outsi
 - R-2026-11-25-111 · 2026-11-25 00:00:00 UTC · observation — “after that can you fix the autosave? also make control s a hotkey to save.” → 3.237: tests/p237-autosave.mjs 6/6. · evidence: `canvas/runtime/workspace.js` · `tests/p237-autosave.mjs`
 - R-2026-11-27-120 · 2026-11-27 00:00:00 UTC · direction — “yes build them use the null renderer to make sure its novel in relation to the rest of eravos” → Ripple and Collision built and measured: Ripple 8 of 8 presets novel; Collision 4 novel, 2 close, 0 twin; Retro DCO, Swarm and Piano unchanged. · evidence: `docs/novelty-gate-ripple.md` · `docs/novelty-gate-collision.md` · `tools/music/tools/bass/ripple/ripple.test.js` · `tools/music/tools/effects/band-collision/band-collision.test.js`
 - R-2026-11-27-121 · 2026-11-27 00:00:00 UTC · observation — “also some of the tools wont connect and route audio. like the wub tools wire but don't route.” → Wub Rate dropped on Wub Filter reaches its Wub input and the sound swings; the guard fails on the old code. · evidence: `tests/p242-drop-to-main-input.test.js`
+- R-2026-12-03-122 · 2026-12-03 00:00:00 UTC · choice — “these are garbage:” → Factory list 34 -> 24; the ten load by name and are on no list. · evidence: `tests/p274-retired-presets.test.js` · `tools/music/tools/bass/wobble-bass/packs/retired/pack.json` · `canvas/runtime/content-packs.js`
 
 **independently verified** (0)
 
@@ -384,6 +385,7 @@ _whose each contribution is: his, the AI coder’s, or from outside_
 | R-2026-11-27-119 | 2026-11-27 00:00:00 UTC | user | James Brooks | direction |
 | R-2026-11-27-120 | 2026-11-27 00:00:00 UTC | user | James Brooks | direction |
 | R-2026-11-27-121 | 2026-11-27 00:00:00 UTC | user | James Brooks | observation |
+| R-2026-12-03-122 | 2026-12-03 00:00:00 UTC | user | James Brooks | choice |
 
 ## Outcomes
 _what came of each_
@@ -513,4 +515,5 @@ _what came of each_
 | R-2026-11-27-119 | 2026-11-27 00:00:00 UTC | “like the contrast is where its at. like i want a bunch of spacial tools and ui elements for components. tension, oscillations. wavelengths, emergence.” | direction | Contrast as meetings between things (two close notes → a ripple, a low and a mid → a collision, near and far, held and let go, apart and together), each made a UI element of a component so every tool holding it shows it; a record's methods studied as techniques only. (No per-message time kept.) | Research, a spec with phases CS0–CS9 and a silent preview of seven elements; nothing built yet. | `docs/research/rumble-techniques.md` · `specs/eravos.contrast-space.spec` · `docs/previews/contrast-space-preview.png` | proposed |
 | R-2026-11-27-120 | 2026-11-27 00:00:00 UTC | “yes build them use the null renderer to make sure its novel in relation to the rest of eravos” | direction | Each Contrast tool built as its own tool with its own engine from shared components; the components changed under other tools proved unchanged by null render; every new preset measured for novelty against all of ERAVOS and remade where it was close. (No per-message time kept.) | Ripple and Collision built and measured: Ripple 8 of 8 presets novel; Collision 4 novel, 2 close, 0 twin; Retro DCO, Swarm and Piano unchanged. | `docs/novelty-gate-ripple.md` · `docs/novelty-gate-collision.md` · `tools/music/tools/bass/ripple/ripple.test.js` · `tools/music/tools/effects/band-collision/band-collision.test.js` | demonstrated |
 | R-2026-11-27-121 | 2026-11-27 00:00:00 UTC | “also some of the tools wont connect and route audio. like the wub tools wire but don't route.” | observation | Measured instead of guessed: a wire dropped on a window body took the first matching input, which on every effect was its Mix, so a wub modulator moved the mix, never the filter. Now a tool marks its main input and the shared Mix is secondary. (No per-message time kept.) | Wub Rate dropped on Wub Filter reaches its Wub input and the sound swings; the guard fails on the old code. | `tests/p242-drop-to-main-input.test.js` | demonstrated |
+| R-2026-12-03-122 | 2026-12-03 00:00:00 UTC | “these are garbage:” | choice | Ten Wobble Bass factory presets he named taken off every preset list; rather than deleted, kept in a pack marked unlisted, so every song, suite and test that names one still loads it (Nothing is lost). A pack may now be unlisted. (No per-message time kept.) | Factory list 34 -> 24; the ten load by name and are on no list. | `tests/p274-retired-presets.test.js` · `tools/music/tools/bass/wobble-bass/packs/retired/pack.json` · `canvas/runtime/content-packs.js` | demonstrated |
 

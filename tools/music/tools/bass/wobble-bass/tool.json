@@ -68,7 +68,8 @@
       "presets"
     ],
     "shipped": [
-      "factory"
+      "factory",
+      "retired"
     ]
   },
   "works_with": [
