@@ -47,3 +47,5 @@
   > how tight the frquency is for the wavelength. the wobble. yes make the tension tool compatable but also more responsive.
   - OPEN T-136: two previews shown and not it (a song LAYERS panel; Wobble Bass's sound layers). What he means: the wobble's tightness
     (how tight its wavelength is), tension and contrast on Wobble Bass; Tension Field connecting and answering faster; Glitch connecting.
+  - his words: "can you bundle the glass teeth patterns by instrument?"
+  - BUILT 3.277: Patterns › Sections: song layer (one section per layer, song order); Songbook ✓ Its patterns, by layer ▸

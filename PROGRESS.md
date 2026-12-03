@@ -2,6 +2,11 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.277 A song's patterns bundled by instrument (2026-12-03)
+His words: "can you bundle the glass teeth patterns by instrument?"
+- Patterns › Sections: song layer — one section per layer of a song (its tool named), in the song's order; the Songbook's button on a song
+  already taken reads ✓ Its patterns, by layer ▸ and opens it filtered to that song. Search is now case-free in open().
+- tests/p276 3/3 (Glass Teeth Full Depth: ≥ 10 layer sections, Growl / Screech / Hiccups each their own, in order).
 ## 3.275 Wobble Bass cleaner, less electric (2026-12-03)
 His words: "like its too electric on all presets. like the wobble bass i want to sound cleaner less electric. the ripple in glass teeth."
 - Clean (More depth ▸ GROWL+, 0–1, 0 = as before — null render 24/24 at 0): the saws and square through two lowpasses that follow the note
