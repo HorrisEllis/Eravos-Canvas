@@ -112,6 +112,7 @@ Newest first. One line per piece; the detail is in `PROGRESS.md` and the commit.
 
 | Date | Work | Where | Proof |
 |---|---|---|---|
+| 2026-12-03 | **Wobble Bass cleaner, less electric** (3.275): Clean — the source filtered by the note, drive and grit backed off, the fizz down; every preset at 0.7 (0 = as before) | `tools/music/tools/bass/wobble-bass/` | `tests/p275` 1/1; null render 24/24 at 0; Wobble 47/47 |
 | 2026-12-03 | **Every pattern of a song into the rhythm library** (3.276): any song taken in full (every part and section, phrase by phrase, each note's shaping, the curves); Glass Teeth, its Full Depth and Tension Study No. 1 taken; ⇣ in the Songbook for any other | `tools/music/data/pattern-library.js`, `songbook.js` | `tests/p276` 2/2 |
 | 2026-12-03 | **Ten Wobble Bass presets retired** (3.274): his "these are garbage" — off every list, kept in an unlisted pack so songs that name them still load them | `tools/music/tools/bass/wobble-bass/packs/retired/`, `canvas/runtime/content-packs.js` | `tests/p274` 1/1; Wobble 46/46 |
 | 2026-11-29 | **The Voice Lab begins: vocal-tract** (3.266): a voice made from nothing — throat, breath, rasp, five-formant mouth from the one vowel table, lips, grit; it sings and screams · the screech's return glitchy and short (3.265) | `tools/music/components/vocal-tract/`, `docs/previews/scream.render.cjs` | 30 checks (vowels within 3 %, pitch within 3 cents); P262 12/12 |

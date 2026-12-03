@@ -2,6 +2,13 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.275 Wobble Bass cleaner, less electric (2026-12-03)
+His words: "like its too electric on all presets. like the wobble bass i want to sound cleaner less electric. the ripple in glass teeth."
+- Clean (More depth ▸ GROWL+, 0–1, 0 = as before — null render 24/24 at 0): the saws and square through two lowpasses that follow the note
+  (40 → 2.5 harmonics), the drive and grit backed off, the fizz rolled down (9.5 → 2.5 kHz); every factory preset at 0.7 (pack 1.3.0).
+- Measured (one phrase, each preset): the energy above 2 kHz roughly halved or less on every preset (Dancehall Yoi Stabs 5.3 → 0.3 %);
+  the vowel presets about 2 dB quieter. A/B renders made for his ear (before / clean, with Ripple's growl from Glass Teeth).
+- tests/p275-wobble-clean.test.js 1/1; Wobble 47/47 (two of its checks set Clean 0 — they measure the filter alone); P163 P199 P200 green.
 ## 3.276 Every pattern of a song into the rhythm library (2026-12-03)
 His words: "can you make all the patterns in glass teeth for the rythm library? same with the tensnio lab 1?"
 - PatternLibrary.everyPattern(song): every part, every section, phrase by phrase (up to 4 bars), every different one, with everything a note

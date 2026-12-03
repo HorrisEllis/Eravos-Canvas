@@ -8,7 +8,7 @@
 
 ## 2 — verbatim:
   > also yeah the wobble bass would be nice cleaner. like its too electric on all presets. like the wobble bass i want to sound cleaner less electric. the ripple in glass teeth.
-  - see 3.275 (PROGRESS.md).
+  - BUILT 3.275: Wobble Bass Clean (0 = as before), every factory preset at 0.7; A/B renders for his ear. tests/p275.
 
 ## 3 — verbatim:
   > can you make all the patterns in glass teeth for the rythm library? same with the tensnio lab 1?
@@ -32,3 +32,18 @@
     1/16, Brostep Hiccup, Riddim Stair, Vowel Morph (shifted down), Head Shaker, Robot 1/16 square) off every preset list; kept in an unlisted
     pack (packs/retired) so the songs, suites and tests that name them still load them. A pack may be "unlisted" (ContentPacks).
   - PROOF: tests/p274-retired-presets.test.js 1/1; Wobble 46/46, boundary 10/10, validate 213.
+
+## 5 — verbatim:
+  > not the retired presets. the rest yes
+  > like make sure they are retired
+  - DONE: merged with the ten kept retired.
+
+## 6 — verbatim:
+  > i want the pitch or octives to adjust cleaner, like make it dun dem is what im trying to replicate. like more looser, and tighter frequency, depth, change each of the layers individually?
+  > like each layer of the song. i can't think of how else to do this. also the tools don't connect will anymore. some connect but nothing happens, some cant connect to each other at all. the tension tool cant or the glitch much
+  > and give me epreview before hand
+  > wow i mean on the wobble bass not that thing
+  > nope. thats the not wobble bass. like i want to change the tighness, add tension, and contrast.
+  > how tight the frquency is for the wavelength. the wobble. yes make the tension tool compatable but also more responsive.
+  - OPEN T-136: two previews shown and not it (a song LAYERS panel; Wobble Bass's sound layers). What he means: the wobble's tightness
+    (how tight its wavelength is), tension and contrast on Wobble Bass; Tension Field connecting and answering faster; Glitch connecting.
