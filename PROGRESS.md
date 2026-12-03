@@ -2,6 +2,19 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.273 The Voice tool: the made voice on the canvas (2026-12-03)
+His words: "add the voice la b" · "just the voice lab for the synthesized voice like you gave me earlier"
+- tools/music/tools/voice-and-words/voice (Voice, VT2 of the Voice Lab): vocal-tract's kernel (its source now exported with its constants,
+  VT_SRC) in a worklet; one singer (the newest note sings, gliding from the last); MOUTH (Vowel, To vowel, Morph, Size) · THROAT (Tension,
+  Breath, Rasp, Grit) · SING (Vibrato, depth, Glide, Attack, Release) · OUT; every setting live; mod in Morph · Tension · Breath; the mouth
+  drawn from the one vowel table; 6 presets. Words (consonants, VL4) next. Shown to him before merge (window + a sung phrase).
+- Release / Attack first meant a time constant (still 2 % after 0.35 s); now the time to fade all the way (the test caught it).
+- tests: voice contract + sings A3 within 15 c, quiet before and after (27/27 with the matching suites); validate 212; tool needs 28; boundary.
+## 3.272 Settings › Look › Colours: One colour — a choice (2026-11-26, merged 2026-12-03)
+His words (2026-11-26): "I hate the mix of colors in the ui." — from branch claude/kind-planck-4uzq6p (its commit called it 3.236; that number
+was already used on main). One colour for the whole UI, offered as a choice beside today's mix; today's mix stays the default until he says.
+Previews: docs/previews/colours/mixed.png, one.png. canvas/runtime/themes.js, eravos.css.
+
 ## 3.270 Measured beside Rumble: Rumble Wall I–II; Chewed Glass III kept; songs that render the same twice (2026-11-30)
 His words: "i love the third one, the other are just the same but a little different. use the null renderer." · "doesn;t sound like
 rumble at all"

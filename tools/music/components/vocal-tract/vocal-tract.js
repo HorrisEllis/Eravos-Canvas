@@ -67,7 +67,9 @@
     reset();
     return { set, next, mouth, reset, seed, get f0() { return f0; }, get formants() { return Array.from(fC); } };
   }
+  // the kernel as text for a worklet: the factory with its constants (a stringified function loses what it closes over)
+  const VT_SRC = () => `const VT_DEFAULTS = ${JSON.stringify(VT_DEFAULTS)}, BW = ${JSON.stringify(BW)}, F45 = ${JSON.stringify(F45)}, G45 = ${JSON.stringify(G45)}, root = {};\nconst VocalTract = ${VocalTract.toString()};`;
   root.MusicParts = root.MusicParts || {};
-  Object.assign(root.MusicParts, { VocalTract, VT_DEFAULTS });
-  if (typeof module !== 'undefined' && module.exports) module.exports = { VocalTract, VT_DEFAULTS };
+  Object.assign(root.MusicParts, { VocalTract, VT_DEFAULTS, VT_SRC });
+  if (typeof module !== 'undefined' && module.exports) module.exports = { VocalTract, VT_DEFAULTS, VT_SRC };
 })(typeof window !== 'undefined' ? window : globalThis);
