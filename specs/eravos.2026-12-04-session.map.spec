@@ -32,3 +32,12 @@
   > yes, ive been waiting until looking glass is done. and emerge and the pipeline
   - DECIDED (his): the field in ERAVOS waits for Looking Glass, Emerge and the pipeline — not built in v1's JS now. T-137 waits on them.
   - OPEN, not waiting: T-136 (Tension Field and Glitch connect and respond) is a v1 fault, fixable without the field — his call.
+
+## 5 — verbatim:
+  > and you merge and release?
+  - ANSWERED: merged; no release (nothing in the app had changed since 0.2.47).
+
+## 6 — verbatim (with two screenshots: "Starting ERAVOS Update…", then "ERAVOS Update did not start"):
+  > just the updater wont run. it shows this now instead of closing after i click restart now. nothing in the background
+  - BUILT 3.279: a launch that does not start is followed by the app folder's ERAVOS Update.exe, then the Setup itself; early exits named;
+    update-launch.log. Release 0.2.48. His copy (0.2.46) still has the old updater: once, Run the installer myself (or the Setup from the release).

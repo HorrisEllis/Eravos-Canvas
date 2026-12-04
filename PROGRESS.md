@@ -2,6 +2,15 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.279 The update goes in even when ERAVOS Update does not start (2026-12-04, release 0.2.48)
+His words (two screenshots, 0.2.46 → 0.2.47): "just the updater wont run. it shows this now instead of closing after i click restart now. nothing in the background"
+- What he saw: Restart now → "Starting ERAVOS Update…" → after a minute "ERAVOS Update did not start", no reason: the copy of ERAVOS Update.exe in
+  Documents\ERAVOS\.appdata\update never wrote its start file and never said why (Windows or a virus scanner can stop an unsigned exe there;
+  not confirmed — no log came back).
+- Now: each start is a short wait (12 s; the exe says it runs before any prompt); a copy that does not start is followed by the app folder's own
+  ERAVOS Update.exe, then by the downloaded Setup opened itself (Windows' own prompt — what "Run the installer myself" did). An exe that ends
+  before it begins says so at once (its exit code). Every attempt and how it ended goes to .appdata\update\update-launch.log, written by ERAVOS.
+- desktop/test/updater.mjs all passed (section 4 rewritten for the fallback).
 ## 3.278 ERAVOS v2 with WARP 2 and adaptive .eg (2026-12-04)
 His words: "sure. like an adaptive and fluid agnostic and multidisciplanary canvas fir making canvas for making music tools."
 - docs/eravos-v2-emerge-looking-glass.md ADDENDUM 2026-12-04: WARP 2 (Nexus warp/spec/warp-2.spec) and adaptive .eg (emerge.adaptive.spec)
