@@ -58,3 +58,16 @@
   - RULE (direction): each tool's UI is fluid and held by a constraint field; the elements' edges are the field's constraints.
   - WRITTEN: specs/eravos.ui-field.spec ADDENDUM 2026-12-04 (edges as variables and constraints; hard / soft; a layout is the point the field
     narrows to; what cannot fit folds, never overlaps). OPEN: a preview on one tool first (his rule). T-139.
+
+## 10 — verbatim:
+  > should we add that to looking glass? like looking glass could use a forked version of eravos for its ui editor
+  > yes but i want each added scene? should we rename them fields.
+  > like dynamic elements that structure but not shape
+  > yes emerge already uses fields also. is that an issue?
+  > it can open all eg files. they already use kinds.
+  > i want it to open all kinds
+  - DECIDED (his): scenes renamed fields (structure, not shape); the editor opens every kind; the Field from ERAVOS is Looking Glass's
+    editor's reference, shared, not forked. WRITTEN in HorrisEllis/Looking-Glass: ADDENDUM-2026-12-04.md + LEDGER L-057 (PR #1, merged).
+  - FOUND: Looking Glass is further than its README says — scenes are .eg box files (L-052), a UI builder runs (L-053, drag L-056), every change
+    checked by the file's rules. "field" in Emerge: WARP 2's field and a UI field are one thing; a box's `fields` (box.eg) the one clash — "values"
+    proposed, his call (box.eg is in Nexus).
