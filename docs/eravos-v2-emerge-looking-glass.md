@@ -281,3 +281,51 @@ polish, users. What changes the category is not native speed — it is narrowing
 - **EL4:** tool engines as adaptive .eg files of boxes (A_D1, A_D2), one kind per box.
 - **EL8:** Looking Glass draws boxes by kind; the exploded view a layer operation.
 - **Later:** narrowing (MOD-CRF-NARROW) over the component graph — tools made from named constraints.
+
+
+## ADDENDUM 2026-12-04 (2) — the Field is ERAVOS's editor; primitive and function bundles; every pixel of every element rendered
+
+His words, 2026-12-04 (verbatim):
+> "field could be a editor for eravos. like imaging emerge as the envirement, the backend, looking glass is the canvas. each file is adaptable"
+> "like its already got kinds. yes add to the v2. also primitive and function bundles. like what if each pixel of each element was rendered."
+
+### Three layers
+- **Emerge — the environment, the backend.** Every file runs by its declared kind (adaptive .eg, A_D1); WARP 2's field admits or refuses each change, with its cause.
+- **Looking Glass — the canvas.** It draws what a file's boxes say, as layers; "same data in, same pixels out" (its SPEC).
+- **The Field — the editor.** It opens any file of any kind and edits it while it plays. It already has kinds (`tools/core/field/field.js`:
+  a kind gives layers(doc), get, set, draw, outline, actions; `Workshop.addKind` checks one), and it names no domain.
+
+| the Field today (v1) | the Field as ERAVOS's editor (v2) |
+|---|---|
+| a kind registered with Workshop.addKind | a kind bundle dropped into Emerge (schema · handler · tests, A_D2 / AD10) |
+| LAYERS, given by the kind | the file's tree of boxes, each box a layer |
+| PROPERTIES / INSPECTOR | the selected box's variables |
+| the exploded board | the box tree spread out on the canvas — a layer operation in Looking Glass |
+| HISTORY, linear undo | the field's history: admitted / refused with the cause, branches (MOD-CRF-REWIND) |
+| Apply | nothing to apply: the changed box runs again at once; the rest keeps playing |
+
+Making and playing become one act: open Wobble Bass and its file opens (engine · face · packs · tests); edit the face, Looking Glass redraws;
+edit the engine, Emerge rebuilds that box alone; the tests box judges it. The canvas, a suite, a song and a tool are all files of boxes, so the
+Field edits ERAVOS itself — the canvas for making canvases (ADDENDUM 2026-12-04).
+
+### Primitive bundles and function bundles
+- **A primitive bundle:** the smallest parts, each once, with its contract and conformance tests — Pillar (`HorrisEllis/Nexus` → `pillar/`: "one
+  kernel of primitives … each concept once, each with its contract and its conformance tests"). For sound: phase, gain, delay, one-pole,
+  sample-and-hold, noise; for the canvas: rect, text, path, colour, transform, clip.
+- **A function bundle:** pure functions over primitives, shipped as a kind (its schema, its functions, its tests). ERAVOS's components are already
+  this in v1: filter-svf, lfo, unison-stack … each a kernel + `<id>.contract.json` + its checks + its UI element.
+- **Compounding:** primitive → function bundle (component) → tool → suite → canvas, the same bundle shape at every level (F1–F5, "systems all the
+  way down"). Narrowing (MOD-CRF-NARROW) works over this graph: constraints pick bundles, not hand-written code.
+
+### What if each pixel of each element was rendered (the coder's reading; his to confirm)
+Every element drawn from its own data down to the pixel — no browser widgets, nothing pre-made: an element is a function bundle, (x, y, its
+state, the signal) → a colour, run per pixel on the GPU. What that gives:
+- **Every element can be played and can play.** A knob, a wire, a window border can be driven by the sound per pixel (reactive colour, the beat
+  colour, Tension Field's regime) — at GPU cost, not the 46 % main-thread cost measured in v1 (3.222).
+- **Every element is a visual instrument.** The pixel function is a box like any other: swapped, mutated, synthesised, narrowed — the
+  Mutation Lab works on how things look, the same as on how they sound (one mechanism).
+- **Exact, deterministic, provable.** Same data, same pixels (Looking Glass's rule): a frame can be null-tested like a render (the null render for
+  the eye); golden frames already exist in Looking Glass (`tests/golden/`).
+- **The look is data.** Themes, materials, black surfaces (his rule) become constraints over the pixel functions, not stylesheets — checked, never drifting.
+- **Cost / open:** per-pixel functions need the GPU path (LG's software renderer first, then GPU, its phase map); text stays glyph rendering, not
+  a function per pixel. Nothing here is built.
