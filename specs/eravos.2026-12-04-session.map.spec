@@ -52,3 +52,9 @@
   > like its already got kinds. yes add to the v2. also primitive and function bundles. like what if each pixel of each element was rendered.
   - WRITTEN: docs/eravos-v2-emerge-looking-glass.md ADDENDUM 2026-12-04 (2) — the Field as ERAVOS's editor (Emerge the backend, Looking Glass the
     canvas), primitive and function bundles (Pillar; components), every pixel of every element rendered (the coder's reading, his to confirm).
+
+## 9 — verbatim:
+  > i am trying to make each ui for each tool fluid and constrained in a constraint field. like the ui elements edges are constrains of the contraint field.
+  - RULE (direction): each tool's UI is fluid and held by a constraint field; the elements' edges are the field's constraints.
+  - WRITTEN: specs/eravos.ui-field.spec ADDENDUM 2026-12-04 (edges as variables and constraints; hard / soft; a layout is the point the field
+    narrows to; what cannot fit folds, never overlaps). OPEN: a preview on one tool first (his rule). T-139.
