@@ -112,6 +112,7 @@ Newest first. One line per piece; the detail is in `PROGRESS.md` and the commit.
 
 | Date | Work | Where | Proof |
 |---|---|---|---|
+| 2026-12-04 | **ERAVOS v2 with WARP 2 and adaptive .eg** (3.278): a canvas for making canvases for making music tools — WARP 2 and adaptive .eg mapped in, the comparison, downstream, EL3a / EL3b proposed | `docs/eravos-v2-emerge-looking-glass.md` ADDENDUM 2026-12-04 | — (a plan) |
 | 2026-12-03 | **A song's patterns bundled by instrument** (3.277): Patterns › Sections: song layer, a section per layer in song order; Songbook ✓ Its patterns, by layer ▸ | `tools/music/data/pattern-library.js`, `songbook.js` | `tests/p276` 3/3 |
 | 2026-12-03 | **Wobble Bass cleaner, less electric** (3.275): Clean — the source filtered by the note, drive and grit backed off, the fizz down; every preset at 0.7 (0 = as before) | `tools/music/tools/bass/wobble-bass/` | `tests/p275` 1/1; null render 24/24 at 0; Wobble 47/47 |
 | 2026-12-03 | **Every pattern of a song into the rhythm library** (3.276): any song taken in full (every part and section, phrase by phrase, each note's shaping, the curves); Glass Teeth, its Full Depth and Tension Study No. 1 taken; ⇣ in the Songbook for any other | `tools/music/data/pattern-library.js`, `songbook.js` | `tests/p276` 2/2 |
