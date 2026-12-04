@@ -73,14 +73,19 @@ ok(U.newer('0.2.16-beta.4', '0.2.15') && U.newer('0.2.16-beta.4', '0.2.16-beta.3
   const told = [], app = fakeApp('0.2.0'), opened = []; const sh = { openExternal() {}, openPath: async (f) => { opened.push(f); return ''; } };
   const u = U.create({ app, net: setupNet, shell: sh, appDir: dir, workDir: work, startWaitMs: 4000, send: (m) => told.push(m) });
   await u.check(false); ok(await u.download(), 'the Setup is downloaded and ready');
+  // 3.279 an ERAVOS Update.exe that cannot start (his 0.2.47: "the updater wont run"): the copy, then the app folder's own, then the Setup itself
   const t0 = Date.now(); const r = await u.apply(), took = Date.now() - t0;
-  ok(r === false && told.some(m => m.state === 'error' && /ERAVOS Update\.exe/.test(m.message)), 'an ERAVOS Update.exe that cannot start: told why — ' + (told.filter(m => m.state === 'error').pop() || {}).message);
-  ok(took < 3000, `… at once (${took} ms), not after the wait`); ok(told[told.length - 1].state === 'ready' && quits === 0, '… ERAVOS stays open, the update still ready');
+  const log = fs.readFileSync(path.join(work, 'update-launch.log'), 'utf8');
+  ok((log.match(/starting .*ERAVOS Update\.exe/g) || []).length === 2 && /did not start: ERAVOS Update\.exe/.test(log), 'both copies of ERAVOS Update.exe tried, each told why, in the launch log');
+  ok(r === true && opened[0] && /ERAVOS-Setup-0\.3\.0\.exe$/.test(opened[0]), '… then the downloaded Setup is opened itself, so the update still goes in');
+  ok(took < 3000, `… at once (${took} ms), not after a minute`);
+  await new Promise(res => setTimeout(res, 1700)); ok(quits === 1, '… and then ERAVOS closes (the installer replaces its files)');
+  ok(await u.download(), 'ready again');
   fs.rmSync(path.join(dir, 'ERAVOS Update.exe'));   // no exe: the PowerShell path (it cannot start here either), then Cancel
   const p2 = u.apply(); await new Promise(res => setTimeout(res, 300)); u.cancel(); const r2 = await p2;
   ok(r2 === false && told[told.length - 1].state === 'ready', 'Cancel ends the wait; the update is still ready');
-  const m = await u.manual(); ok(m === true && opened[0] && /ERAVOS-Setup-0\.3\.0\.exe$/.test(opened[0]), 'Run the installer myself opens the downloaded Setup');
-  await new Promise(res => setTimeout(res, 1700)); ok(quits === 1, '… and then ERAVOS closes (the installer replaces its files)'); }
+  const m = await u.manual(); ok(m === true && opened.length === 2, 'Run the installer myself opens the downloaded Setup');
+  await new Promise(res => setTimeout(res, 1700)); ok(quits === 2, '… and then ERAVOS closes'); }
 
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(fails ? `${fails} failed` : 'all passed'); process.exit(fails ? 1 : 0);

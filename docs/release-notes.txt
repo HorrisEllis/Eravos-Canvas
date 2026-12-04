@@ -1,3 +1,12 @@
+ERAVOS v0.2.48 (2026-12-04)
+
+Install: ERAVOS-Setup-0.2.48.exe from the release. Coming from 0.2.47 or older: if Restart now hangs on "Starting ERAVOS Update…", wait for
+Run the installer myself and press it (once — from 0.2.48 on, ERAVOS does that by itself).
+
+- Fixed: Restart now could wait a minute and give up ("ERAVOS Update did not start") when the updater was stopped before it began. Now it
+  tries the updater in the app folder, then opens the downloaded installer itself, so the update still goes in. Each try is written to
+  Documents\ERAVOS\.appdata\update\update-launch.log.
+
 ERAVOS v0.2.47 (2026-12-03)
 
 Install: ERAVOS-Setup-0.2.47.exe from the release, or ERAVOS offers it by itself.

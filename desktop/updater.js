@@ -109,7 +109,10 @@ function create(o) {
   }
 
   // ERAVOS Update, its own process; Windows asks for admin once where ERAVOS cannot write its own folder (Program Files)
-  function launch(st) {
+  // 3.279 every launch attempt and how it ended, written by ERAVOS itself (ERAVOS can always write here; the helper may not have run at all)
+  const LAUNCH_LOG = path.join(work, 'update-launch.log');
+  const note = (m) => { try { fs.mkdirSync(work, { recursive: true }); fs.appendFileSync(LAUNCH_LOG, new Date().toISOString() + '  ' + m + '\r\n'); } catch (e) {} };
+  function launch(st, from) {
     const script = path.join(__dirname, 'apply-update.ps1'); if (!fs.existsSync(script)) { tell({ state: 'error', message: 'ERAVOS Update (apply-update.ps1) is missing from this build' }); return null; }
     try { fs.rmSync(RESULT, { force: true }); } catch (e) {}
     // 3.123 the helper writes this file the moment it really runs; ERAVOS closes only then ("I hit restart and it closes eravos and does
@@ -124,9 +127,15 @@ function create(o) {
     let exe = path.join(appDir, 'ERAVOS Update.exe');
     if (st.setup && fs.existsSync(exe)) {
       // 3.215 run a copy from the work folder: the one in the app folder stays free for the Setup to replace (his: "EBUSY … ERAVOS Update.exe")
-      try { const copy = path.join(work, 'ERAVOS Update.exe'); fs.copyFileSync(exe, copy); exe = copy; } catch (e) {}
+      // 3.279 his 0.2.47 screenshot ("the updater wont run … nothing in the background"): the copy never said it ran, and nothing said why —
+      // so a copy that does not start is followed by the one in the app folder, then by the Setup itself (apply)
+      if (from !== 'app') { try { const copy = path.join(work, 'ERAVOS Update.exe'); fs.copyFileSync(exe, copy); exe = copy; } catch (e) { note('copy of ERAVOS Update.exe failed: ' + e.message); } }
+      note('starting ' + exe);
       const a = [['SETUP', st.setup], ['DEST', appDir], ['VERSION', st.version], ['WORK', work], ['STARTED', started]].map(([k, v]) => `/${k}="${v}"`).join(' ') + (o.noStart ? ' /NOSTART' : '');   // noStart: the release check only
-      try { p = spawn(exe, [a], { argv0: `"${exe}"`, detached: true, stdio: 'ignore', windowsVerbatimArguments: true, shell: false }); p.on('error', (e) => { try { fs.writeFileSync(failed, 'ERAVOS Update.exe: ' + e.message); } catch (er) {} }); p.unref(); }
+      try { p = spawn(exe, [a], { argv0: `"${exe}"`, detached: true, stdio: 'ignore', windowsVerbatimArguments: true, shell: false }); p.on('error', (e) => { try { fs.writeFileSync(failed, 'ERAVOS Update.exe: ' + e.message); } catch (er) {} });
+        // it ended without saying it ran (Windows or a virus scanner stopped it): say so now, not after a minute
+        p.on('exit', (c) => { if (!fs.existsSync(started) && !fs.existsSync(failed)) { try { fs.writeFileSync(failed, `ERAVOS Update.exe ended (code ${c}) before it began — it may have been blocked`); } catch (er) {} } });
+        p.unref(); }
       catch (e) { try { fs.writeFileSync(failed, 'ERAVOS Update.exe: ' + e.message); } catch (er) {} }
       return { started, failed, exe: true };
     }
@@ -153,11 +162,21 @@ function create(o) {
   // prompt declined, PowerShell blocked — ERAVOS stays open and says so, with the update still ready.
   let waiting = null;   // the launch being waited for (Cancel / Run the installer myself end the wait)
   async function apply() {
-    if (!staged) return false; const st = staged, L = launch(st); if (!L) return false;
+    if (!staged) return false; const st = staged;
+    const exeHere = !!st.setup && fs.existsSync(path.join(appDir, 'ERAVOS Update.exe'));
     tell({ state: 'starting', version: st.version, admin: !!(st.setup || !canWrite()), manual: !!st.setup });
-    const me = waiting = {}; const r = await Promise.race([waitStarted(L, o.startWaitMs || 60000), new Promise(res => { me.stop = () => res({ ok: false, stopped: true }); })]);
-    if (waiting === me) waiting = null;
-    if (r.stopped) return false;
+    // 3.279 the exe writes its start file the moment it runs (before any prompt): a short wait each, the copy then the app folder's own
+    let r = { ok: false }, whys = [];
+    for (const from of exeHere ? ['copy', 'app'] : [null]) {
+      const L = launch(st, from); if (!L) return false;
+      const me = waiting = {}; r = await Promise.race([waitStarted(L, L.exe ? (o.exeWaitMs || 12000) : (o.startWaitMs || 60000)), new Promise(res => { me.stop = () => res({ ok: false, stopped: true }); })]);
+      if (waiting === me) waiting = null;
+      if (r.stopped) { note('cancelled'); return false; }
+      note(r.ok ? 'it started' : 'it did not start' + (r.why ? ': ' + r.why : ' (no word from it)'));
+      if (r.ok) break; if (r.why) whys.push(r.why);
+    }
+    // 3.279 neither started: open the downloaded Setup itself, the way a double-click does (Windows' own prompt, in front) — the update still goes in
+    if (!r.ok && exeHere) { note('opening the Setup itself'); return manual(); }
     if (!r.ok) { tell({ state: 'error', message: 'ERAVOS Update did not start' + (r.why ? ': ' + r.why : (st.setup || !canWrite() ? ' — Windows asks for permission to update ERAVOS in Program Files; if the prompt was declined or did not show, use Run the installer myself' : '')) + '. ERAVOS stays open; the update is still ready.' }); tell(Object.assign({ state: 'ready' }, latest || { version: st.version })); return false; }
     staged = null; applyOnQuit = false;
     tell({ state: 'restarting', version: st.version });
