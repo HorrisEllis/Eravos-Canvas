@@ -19,3 +19,16 @@
   - CORRECTED: the coder first answered with SISO; WARP 2 replaces SISO (his Group 14 amendment) — the addendum uses WARP 2.
   - RULE (direction): v2 is "an adaptive and fluid agnostic and multidisciplanary canvas fir making canvas for making music tools".
   - OPEN: "canvas fir making canvas" read as "a canvas for making canvases" (his to confirm); EL3a / EL3b placement (his call). T-137.
+
+## 3 — verbatim:
+  > look at field
+  > in the eravos
+  - ANSWERED: ERAVOS's Field (tools/core/field) is a surface, not yet a field: nothing judges an edit; the live wires never call Compat.fit (only
+    compat.js itself names it), so a wire that cannot carry anything is made anyway. WARP 2's field is built in Nexus (emerge/emerge/field: field,
+    causal, warp, wave, synth, translate; compiled to JS in eg-build/). Proposed: every wire, Field edit and mutation proposed to it, compat as its
+    constraints; Tension Field measured by wave.eg; the ui-field layout the same field; brought in as Emerge's compiled output.
+
+## 4 — verbatim:
+  > yes, ive been waiting until looking glass is done. and emerge and the pipeline
+  - DECIDED (his): the field in ERAVOS waits for Looking Glass, Emerge and the pipeline — not built in v1's JS now. T-137 waits on them.
+  - OPEN, not waiting: T-136 (Tension Field and Glitch connect and respond) is a v1 fault, fixable without the field — his call.

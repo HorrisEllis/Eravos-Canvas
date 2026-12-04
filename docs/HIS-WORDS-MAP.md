@@ -365,3 +365,4 @@ kept), or **open** (not done yet, and what is missing). Newest at the bottom. Ad
 | N-X216 | "can you bundle the glass teeth patterns by instrument?" (2026-12-03) | **done** 3.277 (Patterns › Sections: song layer) | T-135 |
 | N-X217 | "imagine looking glass being the ui. eravos v2 written in emerge. since its adaptive. what that would do." · "all of the leverage you can think of use my framework." · "look at warp 2." (2026-12-04) | **answered** (v2 plan ADDENDUM 2026-12-04) | T-137 |
 | N-X218 | "sure. like an adaptive and fluid agnostic and multidisciplanary canvas fir making canvas for making music tools." (2026-12-04) | **rule** (what v2 is) · open: the reading, EL3a / EL3b | T-137 |
+| N-X219 | "look at field" · "in the eravos" · "yes, ive been waiting until looking glass is done. and emerge and the pipeline" (2026-12-04) | **rule** (the field waits for Looking Glass, Emerge and the pipeline) | T-137 |
