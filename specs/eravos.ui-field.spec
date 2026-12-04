@@ -125,3 +125,20 @@ open: the face size N per window size; whether IN PLAY reorders while playing or
 #     only after his yes.
 #   phases: ES1 Piano separated + the synthesiser + the guard + the preview (2026-11-13) · ES2 Retro DCO, Swarm, Tape Memory separated · ES3 his
 #     call: the synthesised face as a choice (a tool page tab, or a window option) · ES4 every tool (CG1's contracts give the component side).
+
+## ADDENDUM 2026-12-04 — the elements' edges are the field's constraints (his words; nothing above is changed; nothing built)
+# his words (2026-12-04, verbatim): "i am trying to make each ui for each tool fluid and constrained in a constraint field. like the ui elements edges are constrains of the contraint field."
+#   - EDGES ARE THE VARIABLES: every element (knob, display, keyboard, lane, section) has four edges — left, right, top, bottom — as variables of
+#     the tool's field; its size is right − left, bottom − top.
+#   - RELATIONS ARE THE CONSTRAINTS: hard (never broken) — inside the window; no two elements overlap; an element no smaller than it can be used
+#     (its minimum from its element's contract); the hand never moves (the element under the pointer keeps its edges while it is held).
+#     soft (weighted, his weights as data, CRF-008) — signal order (the DAG: what plays it → source → shape → out, left to right / top to down);
+#     a preferred size; a group's members aligned on a shared edge; what is in play larger than what rests (UF1 when / why).
+#   - THE LAYOUT IS THE POINT THE FIELD NARROWS TO (WARP 2 MOD-CRF-NARROW): resize the window, add a wire, open More depth — each is a transition
+#     the field admits; the elements move to the new solution (motion as data, FLIP in v1).
+#   - NOTHING IS LOST, NOTHING OVERLAPS: when the hard constraints cannot all hold, the least-weighted element folds (into More depth, a tab, a
+#     smaller form of itself) and the fold is named with its cause — a gap, never an overlap and never a hidden control.
+#   - v1: a small edge solver in the kit (opt-in per tool, today's layout the default and complete — ADDENDUM 2026-11-10); v2: WARP 2's field
+#     in Emerge, drawn by Looking Glass (docs/eravos-v2-emerge-looking-glass.md ADDENDUM 2026-12-04 (2)).
+#   phases: UE0 this addendum · UE1 a preview on one tool, shown to him (fluid as the window and wires change) · UE2 the solver in the kit,
+#     opt-in, after his yes · UE3 every tool, a guard (an element without a minimum size is listed).
