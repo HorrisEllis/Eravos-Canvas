@@ -208,3 +208,76 @@ Every merge: the merged tool reproduces each old tool's presets to the null floo
 | the stores (specs + elements + null proofs) | packages with provenance |
 | friction (sigma · gap · tension) at test time | checked at compile time where it can be |
 | a mutant's gate (plays, peak, noise, novelty) | the compiler's check plus the same listening gate |
+
+
+## ADDENDUM 2026-12-04 — WARP 2 in the plan; adaptive .eg; what v2 would be, beside Ableton and the rest
+
+His words, 2026-12-04 (verbatim, in order):
+> "imagine looking glass being the ui. eravos v2 written in emerge. since its adaptive. what that would do."
+> "all of the leverage you can think of use my framework."
+> "look at warp 2."
+> "ima saying what would it look like? like how would it compare to ableton or any other. checj"
+> "like what would it improve and what would that do downstrema"
+> "sure. like an adaptive and fluid agnostic and multidisciplanary canvas fir making canvas for making music tools."
+
+**What v2 is, in his words:** an adaptive and fluid, agnostic and multidisciplinary canvas for making canvases — for making music tools.
+Not a DAW with a canvas: a canvas whose output is canvases (a tool is a canvas of parts; a suite a canvas of tools), music the first domain.
+"canvas fir making canvas" is read as "a canvas for making canvases" (the coder's reading; his to confirm).
+
+### The gap this fills
+This plan (v0.1, 2026-11-04 … 11-15) names Emerge, Looking Glass and CIE-EG, but not **WARP 2** — `HorrisEllis/Nexus` →
+`warp/spec/warp-2.spec` (the constrained relational field, 0.1.0, specced 2026-11-06; it replaces WARP and SISO, his Group 14 amendment).
+Nor **adaptive .eg** (`emerge/emerge/spec/emerge.adaptive.spec`, pinned 2026-12-02; AD10 and AD13 built). Both read at Nexus bdbd2c57.
+
+### Each piece, in ERAVOS
+| Piece (Nexus) | In ERAVOS v2 |
+|---|---|
+| adaptive .eg — a file declares its kind; a tree of boxes, each its own kind, layer and gate | a tool = one file of boxes (engine · face as a Looking Glass scene · packs · tests · contract); a song = one file of tools; a box with no kind is refused (A_D1), never guessed |
+| kinds registered, not hard-coded (A_D2) | domains are kinds dropped in — the canvas cannot name one (his "agnostic") |
+| WARP 2: every change a transition the field admits or refuses, with its cause (CRF-001, CRF-003) | a wire that cannot work is refused when made, with the reason; what no constraint can judge is a gap, not a pass — "some connect but nothing happens" cannot occur |
+| observation never changes state (CRF-001) | analysis (tension, loudness, Song Import) is evidence; settings are state |
+| causes declared, never guessed (CRF-002) | every value answers "why": this cutoff is 800 because LFO 2 through Tension Field |
+| rewind by refold; branch; the old line stays (CRF-004, MOD-CRF-REWIND) | history branches instead of undo: ten mutations, ten lines, nothing lost |
+| the failure region (his D4) | "why is it silent / why did it clip" is a question with an answer |
+| narrowing — code as the point the field narrows to (MOD-CRF-NARROW) | constraints he names ("tight, tense, contrast") narrow to a tool or preset: ERAVOS makes it |
+| one engine, a field per layer (CRF-007) | component · tool · suite · song · canvas each its own field; a fix reaches every layer (F1–F5) |
+| signal inside, noise set aside with its cause, never deleted (CRF-009) | what was not asked for is kept aside, not lost |
+| CIE-EG field: coherence, friction, resonance, entropy; regimes stable · resonant · turbulent · chaotic | read over the music: a verse stable, a build turbulent, a drop resonant; liminal = one signal accepted and refused (an unresolved chord). Tension Field, lyric-shape and Contrast Space become readings of one field; read over ERAVOS's own ledger it balances load |
+| the hash-chained ledger; Ed25519 node certificates | a remix carries its lineage; credit by construction; a store that can pay along it; the competence register provable from the ledger |
+| Looking Glass — UI as typed data, layers at run time, motion as data, GPU | the exploded view is a layer operation; UIs merge when wired; reactive colour without blocking (measured 46 % blocked with 10 tools, 3.222) |
+
+### Beside the others (the coder's comparison, general knowledge — not measured)
+| | Ableton Live | Bitwig | Max / VCV Rack | ERAVOS v2 |
+|---|---|---|---|---|
+| tools | fixed devices; build in Max for Live | fixed devices + The Grid | patch everything by hand | made from components, mutated, or narrowed from a description |
+| a wrong wire | silent or not allowed | silent | silent | refused, with the reason |
+| history | linear undo | linear undo | little | branches; nothing lost |
+| "why does it sound like this" | guess | guess | trace the patch | ask; the cause chain |
+| domain | music | music | music (+ video in Max) | any, one canvas |
+| provenance | none | none | none | hash-chained; remix keeps credit |
+
+They stay ahead, and long: audio warping (Ableton's, unrelated to WARP), hosting VST / AU plugins, hardware (Push), decades of DSP
+polish, users. What changes the category is not native speed — it is narrowing + refused-with-reason + branching history.
+
+### Downstream (what each improvement leads to)
+1. Refused wires with reasons → the canvas is trusted → more is connected → more made tools; cross-domain stops being a gamble.
+2. Branching history → mutation without fear → the Mutation Lab used → novel tools accumulate → the store fills itself.
+3. Narrowing → describing builds an instrument → people who do not patch make tools → beyond producers ("connect with people").
+4. A deterministic core → play together by sending transitions, not audio; every machine renders the same sound.
+5. Hash-chained lineage → remix with credit → a store that pays along the chain (§AX-14) → the competence register proven, not written.
+6. Native Looking Glass, no Chromium → the lag gone, a small exe → playable live.
+7. The failure region → a bug reports its own cause → building compounds.
+8. One agnostic engine → not "a DAW against Ableton": a canvas for making canvases, music first.
+
+### Where it does not hold (open, first-priority data)
+- The audio thread: admitting a transition is control-rate; the audio plays an already-admitted graph, allocation-free. Never a check per sample.
+- Looking Glass's Emerge code has not run (its README); WARP 2 is a spec; Emerge has no Windows target or audio device yet (E2, E3, EL5, EL7).
+- Every port passes the null render: the sound does not change.
+
+### Where WARP 2 sits in the phases (proposed; his call)
+- **EL3a (new, after EL3):** the canvas's wires and the kernel bus as a field — admit / refuse with cause, residue / gaps shown. Can start in v1's JS
+  as data and a checker (as the compatibility graph did, ADDENDUM 2026-11-13), taken over by WARP 2's engine when it exists in .eg.
+- **EL3b:** history as refold + branch (MOD-CRF-REWIND) behind undo; .erv as a cross-section of the ledger.
+- **EL4:** tool engines as adaptive .eg files of boxes (A_D1, A_D2), one kind per box.
+- **EL8:** Looking Glass draws boxes by kind; the exploded view a layer operation.
+- **Later:** narrowing (MOD-CRF-NARROW) over the component graph — tools made from named constraints.

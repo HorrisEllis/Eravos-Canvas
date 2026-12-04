@@ -2,6 +2,10 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.278 ERAVOS v2 with WARP 2 and adaptive .eg (2026-12-04)
+His words: "sure. like an adaptive and fluid agnostic and multidisciplanary canvas fir making canvas for making music tools."
+- docs/eravos-v2-emerge-looking-glass.md ADDENDUM 2026-12-04: WARP 2 (Nexus warp/spec/warp-2.spec) and adaptive .eg (emerge.adaptive.spec)
+  mapped piece by piece into ERAVOS; beside Ableton / Bitwig / Max / VCV; downstream; where it does not hold; EL3a / EL3b proposed. A spec only.
 ## 3.277 A song's patterns bundled by instrument (2026-12-03)
 His words: "can you bundle the glass teeth patterns by instrument?"
 - Patterns › Sections: song layer — one section per layer of a song (its tool named), in the song's order; the Songbook's button on a song

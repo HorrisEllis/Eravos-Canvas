@@ -363,3 +363,5 @@ kept), or **open** (not done yet, and what is missing). Newest at the bottom. Ad
 | N-X214 | "not the retired presets. the rest yes" · "like make sure they are retired" (2026-12-03) | **done** (merged: the ten stay retired) | — |
 | N-X215 | "how tight the frquency is for the wavelength. the wobble. yes make the tension tool compatable but also more responsive." (2026-12-03) | **open** (wobble tightness, tension, contrast on Wobble Bass; Tension Field connects and answers faster; Glitch connecting) | T-136 |
 | N-X216 | "can you bundle the glass teeth patterns by instrument?" (2026-12-03) | **done** 3.277 (Patterns › Sections: song layer) | T-135 |
+| N-X217 | "imagine looking glass being the ui. eravos v2 written in emerge. since its adaptive. what that would do." · "all of the leverage you can think of use my framework." · "look at warp 2." (2026-12-04) | **answered** (v2 plan ADDENDUM 2026-12-04) | T-137 |
+| N-X218 | "sure. like an adaptive and fluid agnostic and multidisciplanary canvas fir making canvas for making music tools." (2026-12-04) | **rule** (what v2 is) · open: the reading, EL3a / EL3b | T-137 |
