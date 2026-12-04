@@ -41,3 +41,14 @@
   > just the updater wont run. it shows this now instead of closing after i click restart now. nothing in the background
   - BUILT 3.279: a launch that does not start is followed by the app folder's ERAVOS Update.exe, then the Setup itself; early exits named;
     update-launch.log. Release 0.2.48. His copy (0.2.46) still has the old updater: once, Run the installer myself (or the Setup from the release).
+
+## 7 — verbatim:
+  > also they need better catagories. I love the bassline tool but i want to be able to adjust it mode it.
+  - OPEN: categories — a proposal (16 categories in signal order, every one of 79 tools once; two "Xenharmonic" and two "Voice & samples" today)
+    and a preview were stopped by him ("stop."); not merged, not shown. Bassline "adjust it mode it": what to adjust, his words to come. T-138.
+
+## 8 — verbatim:
+  > field could be a editor for eravos. like imaging emerge as the envirement, the backend, looking glass is the canvas. each file is adaptable
+  > like its already got kinds. yes add to the v2. also primitive and function bundles. like what if each pixel of each element was rendered.
+  - WRITTEN: docs/eravos-v2-emerge-looking-glass.md ADDENDUM 2026-12-04 (2) — the Field as ERAVOS's editor (Emerge the backend, Looking Glass the
+    canvas), primitive and function bundles (Pillar; components), every pixel of every element rendered (the coder's reading, his to confirm).
