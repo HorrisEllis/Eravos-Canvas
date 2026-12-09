@@ -32,3 +32,10 @@
   > yes think how much that would improve eravos. make me a demo/ previww
   - DONE (a preview): docs/previews/v2/synth-adapt.mp4 — a synthesized tool's face from its parents' layers; the face following the track.
   - WRITTEN: docs/eravos-v2-emerge-looking-glass.md ADDENDUM 2026-12-09 (the order UE1 → FL1–FL4 → EGX under DB32). OPEN: his call. T-140.
+
+## 7 — verbatim:
+  > thats really basic for what wobble bass can do
+  - DONE (a preview): docs/previews/v2/wobble-adapts.mp4 — the real Wobble Bass window (all 10 cards of its face and 8 from More depth),
+    rearranged by a track's sections (build: wub seq, rate, LFO 2, shape, envelope; drop: pad, filter + vowels, mouth, growl, growl+, amp,
+    wavetable, pitch, output, on the beat; breakdown: tone, envelope, filter+, shape, pad); Wobble Rate pinned; the rest folded, never lost.
+  - RULE: a preview of a tool shows the tool's full depth, not a stand-in.
