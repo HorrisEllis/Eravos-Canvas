@@ -39,3 +39,12 @@
     rearranged by a track's sections (build: wub seq, rate, LFO 2, shape, envelope; drop: pad, filter + vowels, mouth, growl, growl+, amp,
     wavetable, pitch, output, on the beat; breakdown: tone, envelope, filter+, shape, pad); Wobble Rate pinned; the rest folded, never lost.
   - RULE: a preview of a tool shows the tool's full depth, not a stand-in.
+
+## 8 — verbatim:
+  > thats just rearranging. not changing shape
+  - DONE (a preview): docs/previews/v2/wobble-shapes.mp4 (wobble-shapes.html) — each Wobble Bass control keeps its settings and changes its
+    form with the music: Wobble Rate chips → a dial; Wub Seq grid → a ring that bursts on the drop; Shape curve → a turning wheel; Perform pad
+    → a mouth pulled open; Filter + Vowels menus → the vowel's peaks; Growl's four knobs → one wave to bend; Pitch knobs → a dive curve; Tone's
+    knobs → the envelope and its layers; Output pinned, unchanged.
+  - RULE: adapting means a control can change its form (kind), not only its place and size. Each form is bound to the same settings.
+  - OPEN: each control's forms as data (a component's UI element offers several kinds), FL1–FL2 (T-140).
