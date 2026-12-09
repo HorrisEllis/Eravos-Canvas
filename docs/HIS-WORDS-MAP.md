@@ -375,3 +375,4 @@ kept), or **open** (not done yet, and what is missing). Newest at the bottom. Ad
 | N-X226 | "make the canvas out of emerge' core. like what would this look like" · "no it would look eravos." (2026-12-09) | **rule** (it looks like ERAVOS) + preview | T-140 |
 | N-X227 | "okay but imaging the tools, the ui would adapt, change, each layer its own scene can be anything. morph" · "okay. looks nice. how do you control it?" (2026-12-09) | **open** (preview tool-morph.mp4; control answered) | T-140 |
 | N-X228 | "okay but think of synesizing new tools. adapting to the kind of music playing with the morph. looking glass for the ui shaping." · "yes think how much that would improve eravos. make me a demo/ previww" (2026-12-09) | **open** (preview synth-adapt.mp4; v2 ADDENDUM 2026-12-09) | T-140 |
+| N-X229 | "thats really basic for what wobble bass can do" (2026-12-09) | **rule** (previews show a tool's full depth) + preview wobble-adapts.mp4 on the real window | T-140 |
