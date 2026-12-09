@@ -48,3 +48,17 @@
     knobs → the envelope and its layers; Output pinned, unchanged.
   - RULE: adapting means a control can change its form (kind), not only its place and size. Each form is bound to the same settings.
   - OPEN: each control's forms as data (a component's UI element offers several kinds), FL1–FL2 (T-140).
+
+## 9 — verbatim:
+  > what about the field tool. like i want it fluid and morphing. like cleanly. the audio engine.  like i want all of it like that. like field. the timeline. all of it could change from the relationship between two or more tools.
+  - DONE (a preview): docs/previews/v2/relationship.mp4 (relationship.html) — Wobble Bass and Drum Machine through apart → follows →
+    collide → answer → apart; the Field, the timeline and the audio engine each change shape from the relationship:
+    follows (a wire, the kick drives the bass): the windows meet, a PUMP strip is born, the bass notes duck, a SIDECHAIN node appears;
+    collide (both in the low end): one window while they collide, the clash shown, SPLIT born, the engine splits the band (SPLIT, SUB);
+    answer (call and response): the Field opens on THE RELATIONSHIP with parts from both and ANSWER and TENSION new, call and answer on
+    the timeline, an ANSWER node in the engine. Unwired, each goes back.
+  - RULE: a relationship between two or more tools is a thing of its own; it may change the shape of the Field, the timeline and the
+    engine, never the sound unless he wires it; unwire and each goes back (nothing lost). The morph is clean (eased, one at a time).
+  - STANDS ON: masking-analyzer (Collision), Tension Field, envelope-follower, the ui-field ADDENDUM 2026-11-13 (UIs merge when wired),
+    the planned relationship-graph component, WARP 2 relationship.eg in v2.
+  - OPEN: relationship kinds as data (follows, collide, answer, …), each naming the controls, lanes and engine nodes it brings — T-141.
