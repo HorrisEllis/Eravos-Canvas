@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Canvas Exploded</title>
+<style>
+:root{--mono:"JetBrains Mono",Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#000;width:1800px;height:1080px;color:#D8F6FF;font-family:var(--mono);overflow:hidden;
+ background-image:radial-gradient(#0d1620 1px,transparent 1px);background-size:24px 24px}
+.top{position:absolute;left:30px;top:18px;right:30px;display:flex;align-items:baseline;gap:22px;border-bottom:1px solid #0f1a24;padding-bottom:12px}
+.logo{font:400 20px var(--mono);letter-spacing:6px;color:#00D4FF}
+.top .t{font-size:11px;letter-spacing:2px;color:#4E6A80}
+.top .path{margin-left:auto;font-size:11px;letter-spacing:1px;color:#4E6A80}.path b{color:#FF2266;font-weight:500}
+.gate{position:absolute;padding:8px 10px;border:1px dashed color-mix(in srgb,var(--c) 55%,transparent);background:#04070C}
+.gate.built{border-style:solid;border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--c) 15%,transparent)}
+.lab{position:absolute;left:0;top:-20px;font-size:10px;letter-spacing:1px;white-space:nowrap;color:var(--c)}
+.lab i{font-style:normal;color:#4E6A80}
+.h{font-size:9px;letter-spacing:2px;color:#7F93A8;margin-bottom:6px}.h:before{content:"● ";color:#00D4FF}
+.row{display:flex;gap:12px;align-items:flex-end}
+.k{text-align:center;font-size:9px;color:#7F93A8;letter-spacing:1px}
+.k .d{width:24px;height:24px;border-radius:50%;margin:0 auto 3px;background:#0b1520;border:2px solid #00D4FF;border-right-color:#0b1520;transform:rotate(30deg)}
+.k b{display:block;color:#D8F6FF;font-weight:500;font-size:11px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{padding:3px 8px;border:2px solid #00D4FF;border-radius:6px;font-size:10px;color:#D8F6FF}
+.chip.on{background:#00D4FF;color:#04070C}
+.core{position:absolute;left:690px;top:410px;width:420px;padding:22px 24px;border:2px solid #FF2266;background:#04070C;box-shadow:0 0 40px #ff226633}
+.core h1{margin:0;font:400 30px var(--mono);letter-spacing:7px}
+.core .f{color:#FF2266;font-size:11px;margin:12px 0 8px}
+.core p{margin:0;font-size:11px;line-height:1.6;color:#B8CFE0}
+.lock{display:inline-block;margin-top:10px;padding:2px 8px;border:1px solid #FF2266;color:#FF2266;font-size:10px;letter-spacing:1px}
+svg{position:absolute;inset:0;pointer-events:none}
+.why{position:absolute;padding:6px 10px;background:#04070CF2;border:1px solid #FF3355;font:11px/1.4 system-ui,sans-serif;color:#D6E4F0;max-width:230px}
+.why b{color:#FF3355;font:600 10px var(--mono);letter-spacing:1px;display:block}
+.win{position:absolute;background:#070a0e;border:1px solid #1B2A3A;border-radius:8px;overflow:hidden;box-shadow:0 12px 30px #000a}
+.win .bar{display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid #1B2A3A;font-size:10px;letter-spacing:2px;color:#D8F6FF}
+.win .bar span{color:#4E6A80;margin-left:auto}
+.win .body{padding:10px}
+.steps{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}.steps i{height:16px;background:#0e1822;border-radius:2px}.steps i.on{background:#00D4FF}
+.foot{position:absolute;right:24px;bottom:18px;padding:8px 14px;border:1px solid #1B2A3A;border-left:2px solid #00D4FF;background:#04070C;font:12px system-ui,sans-serif;color:#B8CFE0}
+.note{position:absolute;left:30px;bottom:18px;font:12px system-ui,sans-serif;color:#4E6A80;max-width:900px}
+</style></head><body>
+<div class="top"><span class="logo">FIELD</span><span class="t">THE CANVAS · EXPLODED · every part of the canvas apart, wired to Emerge's core · opened on itself</span>
+<span class="path">primitive → component → tool → suite / toolbox → miniworld → <b>canvas</b></span></div>
+
+<svg width="1800" height="1080">
+ <defs><filter id="gl"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+ <g fill="none" stroke-width="1.6">
+  <path d="M300 198 C 420 280, 560 380, 690 450" stroke="#2BD9A0"/>
+  <path d="M650 170 C 690 260, 760 330, 820 410" stroke="#2BD9A0"/>
+  <path d="M1080 138 C 1040 240, 980 330, 960 410" stroke="#2BD9A0"/>
+  <path d="M1480 198 C 1380 300, 1200 380, 1110 450" stroke="#b066ff"/>
+  <path d="M330 560 C 480 560, 560 540, 690 520" stroke="#2BD9A0"/>
+  <path d="M1110 520 C 1260 530, 1360 540, 1460 540" stroke="#b066ff"/>
+  <path d="M330 780 C 480 720, 600 660, 740 600" stroke="#00b4ff" stroke-dasharray="5 5"/>
+  <path d="M760 860 C 780 760, 820 680, 860 600" stroke="#00b4ff" stroke-dasharray="5 5"/>
+  <path d="M1110 590 C 1150 700, 1180 780, 1210 860" stroke="#00b4ff" stroke-dasharray="5 5"/>
+  <path d="M1110 570 C 1180 640, 1200 700, 1250 722" stroke="#FF2266"/>
+ </g>
+ <g fill="none" stroke-width="2.5">
+  <path d="M1370 724 C 1410 724, 1420 765, 1460 765" stroke="#2BD9A0"/>
+  <path d="M1570 765 C 1610 765, 1620 724, 1660 724" stroke="#FF3355" stroke-dasharray="1 0"/>
+ </g>
+</svg>
+
+<!-- built parts (EGX, field, kinds) -->
+<div class="gate built" style="--c:#2BD9A0;left:60px;top:110px;width:300px"><div class="lab">egx/hooks · input · pan · zoom <i>✓ built</i></div>
+ <div class="h">MOVE</div><div class="row"><div class="k"><div class="d"></div><b>1.00</b>ZOOM</div><div class="k"><div class="d"></div><b>0</b>PAN X</div><div class="k"><div class="d"></div><b>0</b>PAN Y</div>
+ <div class="chips"><span class="chip on">drag</span><span class="chip">grab</span></div></div></div>
+
+<div class="gate built" style="--c:#2BD9A0;left:430px;top:80px;width:300px"><div class="lab">egx/core · layers · motion <i>✓ built</i></div>
+ <div class="h">MORPH TO THE REQUEST</div><div class="row"><div class="k"><div class="d"></div><b>240ms</b>MORPH</div><div class="k"><div class="d"></div><b>0.6</b>EASE</div>
+ <div class="chips"><span class="chip on">kind → kind</span></div></div></div>
+
+<div class="gate built" style="--c:#2BD9A0;left:900px;top:80px;width:330px"><div class="lab">field/warp · propose <i>✓ built · WARP 2</i></div>
+ <div class="h">EVERY WIRE JUDGED</div><div class="chips"><span class="chip on">admitted</span><span class="chip">refused + why</span><span class="chip">gap</span></div></div>
+
+<div class="gate built" style="--c:#b066ff;left:1340px;top:110px;width:330px"><div class="lab">field/causal · history <i>✓ built</i></div>
+ <div class="h">REFOLD · BRANCHES</div><div class="row"><div class="k"><div class="d"></div><b>12</b>STEPS</div><div class="chips"><span class="chip on">main</span><span class="chip">what if 1</span><span class="chip">what if 2</span></div></div></div>
+
+<div class="gate built" style="--c:#2BD9A0;left:60px;top:480px;width:270px"><div class="lab">emerge/kinds · the kind contract <i>✓ built</i></div>
+ <div class="h">WHAT A NODE IS</div><div class="chips"><span class="chip on">tool</span><span class="chip">component</span><span class="chip">scene</span><span class="chip">pipeline</span><span class="chip">test</span><span class="chip">idea</span></div></div>
+
+<div class="gate built" style="--c:#b066ff;left:1460px;top:500px;width:280px"><div class="lab">pillar · primitives <i>✓ built</i></div>
+ <div class="h">WHAT AN EXPLODE OPENS INTO</div><div class="chips"><span class="chip">phase</span><span class="chip">sin</span><span class="chip">curve</span><span class="chip">mix</span><span class="chip">clamp</span></div></div>
+
+<!-- planned (DB32) -->
+<div class="gate" style="--c:#00b4ff;left:60px;top:740px;width:270px"><div class="lab">ui-field · edges are constraints <i>○ planned</i></div>
+ <div class="h">THE LAYOUT</div><div class="row"><div class="k"><div class="d"></div><b>hard</b>EDGES</div><div class="k"><div class="d"></div><b>0.4</b>GIVE</div><div class="chips"><span class="chip on">refold</span></div></div></div>
+
+<div class="gate" style="--c:#00b4ff;left:620px;top:860px;width:290px"><div class="lab">explode · combine <i>○ planned · from tools/core/field</i></div>
+ <div class="h">APART / TOGETHER</div><div class="chips"><span class="chip on">⚄ MUTATE</span><span class="chip">◆ SYNTHESIZE</span><span class="chip">put back</span></div></div>
+
+<div class="gate" style="--c:#00b4ff;left:1000px;top:860px;width:290px"><div class="lab">the map file · .eg <i>○ planned</i></div>
+ <div class="h">THE CANVAS AS A FILE</div><div class="chips"><span class="chip on">nodes</span><span class="chip">wires</span><span class="chip">layers on / off</span></div></div>
+
+<div class="core"><h1>THE CANVAS</h1><h1>· CORE</h1>
+ <div class="f">emerge · field · pillar · the core is Emerge's own</div>
+ <p>keeps only what is its own: nothing. Every part around it is a node, a .eg file of a kind, wired in. Open it on itself to change it; the core refuses changes that aren't its own.</p>
+ <span class="lock">🔒 OFF-LIMITS</span></div>
+
+<!-- a domain on the canvas: ERAVOS windows as nodes -->
+<div class="win" style="left:1250px;top:700px;width:120px"><div class="bar">BASSLINE</div><div class="body" style="font-size:9px;color:#7F93A8">kind · tool<br>bassline.eg</div></div>
+<div class="win" style="left:1460px;top:740px;width:110px"><div class="bar">WOBBLE</div><div class="body" style="font-size:9px;color:#7F93A8">kind · tool</div></div>
+<div class="win" style="left:1660px;top:700px;width:100px;border-color:#FF3355"><div class="bar">SEAL</div><div class="body" style="font-size:9px;color:#7F93A8">kind · scene</div></div>
+<div class="why" style="left:1540px;top:810px"><b>REFUSED · WARP 2</b>a sound has no place in a scene's colour. Try: tension → glow.</div>
+<div class="lab" style="position:absolute;left:1250px;top:676px;color:#2BD9A0;font-size:10px;letter-spacing:1px">eravos · a domain on the canvas</div>
+
+<div class="note">A mock, in ERAVOS's own Field look. Solid gates are built in your repos today; dashed are DB32's slices, planned. Not checked against EmergentGraphics/canvas.spec (not pushed). Nothing built.</div>
+<div class="foot">Esc or right-click — put it back together</div>
+</body></html>

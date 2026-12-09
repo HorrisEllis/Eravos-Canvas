@@ -329,3 +329,58 @@ state, the signal) → a colour, run per pixel on the GPU. What that gives:
 - **The look is data.** Themes, materials, black surfaces (his rule) become constraints over the pixel functions, not stylesheets — checked, never drifting.
 - **Cost / open:** per-pixel functions need the GPU path (LG's software renderer first, then GPU, its phase map); text stays glyph rendering, not
   a function per pixel. Nothing here is built.
+
+## ADDENDUM 2026-12-09 — the canvas made of Emerge's core looks like ERAVOS; tools whose faces morph; synthesized faces; the face follows the music
+
+His words, 2026-12-09 (verbatim, in order; the whole list in `specs/eravos.2026-12-09-session.map.spec`):
+> "should we make the canvas? like a node based canvas build using the emerge core. then everything else builds from it. like eravos tools."
+> "make the canvas out of emerge' core. like what would this look like" · "no it would look eravos."
+> "okay but imaging the tools, the ui would adapt, change, each layer its own scene can be anything. morph"
+> "okay but think of synesizing new tools. adapting to the kind of music playing with the morph. looking glass for the ui shaping."
+> "yes think how much that would improve eravos. make me a demo/ previww"
+
+**Found on his GitHub (read 2026-12-09):** Looking Glass was renamed **EmergentGraphics (EGX)** on 2026-12-02 (Nexus CLAUDE.md). The canvas
+he describes is already specced: **EmergentGraphics/canvas.spec, DB32 (a)–(j)** (Nexus 0.60.819, his words that day: "i want the canvas to
+morph to the request. looking glass. like fluidly adapt. i also want to be able to edit the canvas using the canvas. the core would be
+offlimits. then we build from it."), and ERAVOS is named the final canvas (Nexus pipeline-canvas map, ADDENDUM 2026-12-04; OC_D2). The spec
+file itself is on his PC, not pushed; this addendum is checked against it when it is. No second spec is written here: what ERAVOS adds goes
+in as inputs to DB32's slices.
+
+**The look (his correction: "no it would look eravos"):** the canvas made of Emerge's core is ERAVOS as it looks now — the Field, the dark
+ground, the dashed gates, the wires — with Emerge under it instead of JS. The canvas opened on itself is a Field board: the core (Emerge ·
+field · Pillar) in the middle, off-limits; around it its parts, each a node: input / pan / zoom (egx/hooks), layers and motion (egx/core),
+every wire judged (field/warp), history as branches (field/causal), the kind contract (emerge/kinds), primitives (pillar) — built; the
+constraint layout, explode / combine, the canvas as a file — planned. Preview: `docs/previews/v2/emerge-canvas-eravos.png`.
+
+**A tool's face as layers, each a scene of any kind, morphing** (`docs/previews/v2/tool-morph.mp4`): a tool's window is a stack — surface,
+display, controls, light — each its own scene (a field, EGX's renamed scene); any layer can become another kind (a wave → a mouth → a
+nebula; knobs → a pad); the window adapts to what is asked ("wobble faster, more mouth": the pad takes the room, the rest folds). The engine
+underneath is one thing: the face changes, the sound does not.
+
+**How it is controlled** (answered 2026-12-09): everything that shows a setting sets it (the knob, the pad, the mouth's lips, the nebula's
+spin); asking (what will move is shown first, kept or undone; refused with the reason); right-click a layer › Replace with (one layer at a
+time); pin (a hard edge: never folded, never moved); Bind / automation / MIDI target the setting, not the face, so they survive every morph;
+explode it to edit the layers. Rule: nothing is lost — a folded control is one click away; adapting may move it, never remove it.
+
+**Synthesized faces** (`docs/previews/v2/synth-adapt.mp4`, first half): ◆ SYNTHESIZE makes the new tool's face from its parents' layers, the
+way it already makes the sound (assembled-tool.js: each part from the tool it is most itself in) — Wobble Bass × Retro DCO → the sky from
+Retro DCO, the mouth from Wobble Bass, a pad of its own; the character tool-blend already names picks the look; a twin face refused like a
+twin sound; the face a file of its own, deleted with the tool. ERAVOS makes it (capability first), extending ES1 (element synthesis).
+
+**The face follows the music** (second half): the signals ERAVOS already has — tempo, beat, key (Song Import SI1: beat-tracker, key-detector),
+loudness / brightness / density / motion (spectral-features), tension and release (tension-meter, energy-curve), the beat (Beat colour) —
+choose each layer's kind and the layout: intro open and calm (the pad), build closes in (the grid faster, two big knobs, the rest folds),
+drop morphs (the mouth jagged, the wave torn, every knob back, on the beat), breakdown opens out (a slow nebula, the pad). Rules: nothing
+under the hand moves; a pinned control stays; looks only (the sound changes only if wired); a choice, today's look the default.
+
+**Looking Glass / EGX shapes it:** ERAVOS decides what (kinds, values, what the music is doing); EGX decides how it is drawn (the constraint
+layout, kind → kind morphs, motion as data, every pixel). The same face file opens in both.
+
+**What it would improve** (the coder's reading, for him to weigh): a made tool gets a face of its own instead of a generic one (today's made
+tools show their parents' controls in boxes); a tool shows what matters now instead of everything always (his axiom 7, power without
+overwhelm); the screen plays with the track, so ERAVOS feels like an instrument on a stage, not a form; one control model across every face,
+so learning one tool is learning all; nothing like it in Ableton / Bitwig / Max / VCV, whose faces are fixed per device.
+
+**Order (proposed, his call), joined to existing phases:** UE1 the constraint layout on one tool (v1, JS, a preview first) → FL1 a tool's
+face as layers (surface / display / controls / light) → FL2 Replace with per layer, pin → FL3 synthesized faces (ES + the synthesis) → FL4
+the face listening to the music → on EGX under DB32, after Emerge and the pipeline (his order). T-140. Nothing built.

@@ -2,6 +2,12 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.280 The canvas looks like ERAVOS; tool faces that morph; synthesized faces that follow the music — previews (2026-12-09)
+His words: "no it would look eravos." · "okay but think of synesizing new tools. adapting to the kind of music playing with the morph. looking glass for the ui shaping."
+- Found on his GitHub: Looking Glass = EmergentGraphics (EGX); the canvas already specced as EmergentGraphics/canvas.spec, DB32 (not pushed).
+- Previews (docs/previews/v2/): the canvas exploded on itself in ERAVOS's look; a tool's face as layers morphing (tool-morph.mp4); Wobble Bass ×
+  Retro DCO synthesized, its face from its parents' layers, then following a track intro → build → drop → breakdown (synth-adapt.mp4).
+- docs/eravos-v2-emerge-looking-glass.md ADDENDUM 2026-12-09 (how it is controlled, what it would improve, the order UE1 → FL1–FL4 → EGX). T-140. Nothing built.
 ## 3.279 The update goes in even when ERAVOS Update does not start (2026-12-04, release 0.2.48)
 His words (two screenshots, 0.2.46 → 0.2.47): "just the updater wont run. it shows this now instead of closing after i click restart now. nothing in the background"
 - What he saw: Restart now → "Starting ERAVOS Update…" → after a minute "ERAVOS Update did not start", no reason: the copy of ERAVOS Update.exe in
