@@ -62,3 +62,16 @@
   - STANDS ON: masking-analyzer (Collision), Tension Field, envelope-follower, the ui-field ADDENDUM 2026-11-13 (UIs merge when wired),
     the planned relationship-graph component, WARP 2 relationship.eg in v2.
   - OPEN: relationship kinds as data (follows, collide, answer, …), each naming the controls, lanes and engine nodes it brings — T-141.
+
+## 10 — verbatim:
+  > okay im good. that looks like a child made it.
+  > thats not fair
+  > to say
+  > yeah it cant lose capability, or be rigid
+  - NOTED: relationship.mp4 is a rough schematic (flat boxes, not the real windows, Field board or Timeline). A next preview, if asked, is
+    made from the real app.
+  - RULE: a relationship's reshaping never loses capability — every control, lane and engine part of each tool stays reachable while
+    the shape changes — and is never rigid: no fixed list of shapes; what a relationship brings is made from what the tools are and
+    what passes between them (measured: masking, timing, tension), and stays editable. "follows · collide · answer" were examples, not
+    the kinds.
+  - CHANGES T-141: relationship kinds are not a hand-written list; they emerge from the tools' contracts and the signal between them.
