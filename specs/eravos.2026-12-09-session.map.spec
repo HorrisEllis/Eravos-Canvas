@@ -1,0 +1,34 @@
+# spec_id: eravos.2026-12-09-session · status: mapped (each line: built / rule / open / answered) · author: James Brooks
+# His words, verbatim, 2026-12-09 (no per-message time recorded). The same list: docs/HIS-WORDS-MAP.md (N-X225 …) · the evidence
+# register: docs/competence/ (R-2026-12-09-*) · still to do: docs/TODO-LEDGER.md (T-140).
+
+## 1 — verbatim:
+  > what will this do? like have looking glass/emergent graphics updated also. then i want the ui builder. should we make the canvas? like a node based canvas build using the emerge core. then everything else builds from it. like eravos tools. like i want to code using the new canvas thats not static. like adaptive and fluid ui using egx. domains using kinds. block by block. explode components on the canvas to see their primitives and core, combine them into something new. expand the canvas using the canvas. it would be emerge in every single sense of the word. from the bottom up. code in emerge the simplest way. then it could pave the way for eravos 2. could also be the ui editor. like the ui is completely fluid and adaptive. meges
+  - ANSWERED: what it would do (one canvas = the UI builder, the Field, ERAVOS 2's base; nodes are .eg files of kinds; wires judged by WARP 2;
+    explode to primitives; combine; constraint layout; the canvas's own parts as nodes). A plan N0–N7 was proposed, then withdrawn (see 2).
+
+## 2 — verbatim:
+  > look on my github
+  - ANSWERED: Looking Glass = EmergentGraphics (EGX, renamed 2026-12-02); the canvas is already specced as EmergentGraphics/canvas.spec,
+    DB32 (a)–(j) (Nexus 0.60.819); ERAVOS named the final canvas (OC_D2). canvas.spec is not pushed (on his PC). No second spec written.
+  - OPEN: push EmergentGraphics so the spec can be read; ERAVOS's Field, mutation and ui-field go in as inputs to DB32's slices.
+
+## 3 — verbatim:
+  > make the canvas out of emerge' core. like what would this look like
+  > no it would look eravos.
+  - RULE: the canvas made of Emerge's core looks like ERAVOS (the Field's look), Emerge under it.
+  - DONE (a preview): docs/previews/v2/emerge-canvas-eravos.png — the canvas exploded on itself, its core off-limits.
+
+## 4 — verbatim:
+  > okay but imaging the tools, the ui would adapt, change, each layer its own scene can be anything. morph
+  - DONE (a preview): docs/previews/v2/tool-morph.mp4 — a tool's face as layers, each a scene of any kind, morphing; adapting to an ask.
+
+## 5 — verbatim:
+  > okay. looks nice. how do you control it?
+  - ANSWERED: what shows a setting sets it; ask; Replace with per layer; pin; Bind / automation / MIDI on the setting; explode. Nothing lost.
+
+## 6 — verbatim:
+  > okay but think of synesizing new tools. adapting to the kind of music playing with the morph. looking glass for the ui shaping.
+  > yes think how much that would improve eravos. make me a demo/ previww
+  - DONE (a preview): docs/previews/v2/synth-adapt.mp4 — a synthesized tool's face from its parents' layers; the face following the track.
+  - WRITTEN: docs/eravos-v2-emerge-looking-glass.md ADDENDUM 2026-12-09 (the order UE1 → FL1–FL4 → EGX under DB32). OPEN: his call. T-140.
