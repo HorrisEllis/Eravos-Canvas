@@ -86,3 +86,19 @@
     window (surface_open) is Windows only, so frames here are headless.
   - FOUND missing for a canvas: EGX draws rect, text, button, list, input. It has no line or curve, so there are no wires yet.
   - OPEN, his: start the canvas now or after Emerge and the pipeline; push canvas.spec; push access to looking-glass for this session.
+
+## 12 — verbatim (2026-12-10):
+  > we could hook what ifs into the synthesis. compartments as tools to import or domains.
+  > yes egx needs to use morph, any shape since its a field. no static shape, not boxes, nor circles, any shaoe, no shape, images, videos, sound, anything can also effect the ui. interaction can change the shape. sound can change the shape. knobgs can change the shape, the field can change the shape.
+  > yes, then we can make the audio engine. imagine how powerful that would be now with emerge.
+  > its like this was basically built for eravos.
+  > nodes as a fluid shapes, like water?
+  > like it should be able to be one thing, than imagine taking over the whole screen as a new ui page.
+  > like i want only the canvas. empty. build on the entire code. can be updated using the compiler. can be built upon from the core.
+  - DONE (in Looking Glass, branch claude/sweet-sagan-6snfbt, L-103): egx/core/shape.eg — a shape is a field: point, curve (a wire), lobes
+    (a knob or a sound's band bends it), image (a video is its frames); pulls (interaction bend space); fields overlap and flow into one,
+    their colours adding. tests/shape.eg 22 checks. apps/shape_film.eg — a film drawn by Emerge from a .wav it reads: sound, a knob, a hand
+    and the field each reshape the nodes; like water; then one shape floods the screen and becomes a page. Built and run here on Linux.
+  - RULE: no static shape in EGX: every shape a field, changed by anything (sound, knobs, interaction, images, the field).
+  - OPEN: what-ifs hooked into synthesis (Emerge's whatif) · compartments imported as tools or domains · the empty canvas: only the core,
+    built upon from it, updated by the compiler (DB32; canvas.spec not pushed) · then the audio engine in Emerge (EN0–EN6). T-142.
