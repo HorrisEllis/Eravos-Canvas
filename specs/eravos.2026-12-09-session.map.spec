@@ -102,3 +102,13 @@
   - RULE: no static shape in EGX: every shape a field, changed by anything (sound, knobs, interaction, images, the field).
   - OPEN: what-ifs hooked into synthesis (Emerge's whatif) · compartments imported as tools or domains · the empty canvas: only the core,
     built upon from it, updated by the compiler (DB32; canvas.spec not pushed) · then the audio engine in Emerge (EN0–EN6). T-142.
+
+## 13 — verbatim (2026-12-10):
+  > primitives define shape, fields define the content with the boundaries are the constraint field edges.
+  > like the core is either the engine, kernal or runtime., the field, the kernal would be the constraints i feel like. can you pull the actuall repo for nexus
+  > its drastically different
+  - DONE (Looking Glass, egx/core/shape.eg): his model in the code — primitives (point, curve, lobes, image) define the shape; the boundary is
+    the constraint field's edge; a content field is drawn only inside it, cut at the edge (tests/shape.eg SH-09; 25 checks).
+  - READ: Nexus at GitHub's main (09fe84e8, pushed 2026-12-10 01:52 UTC) is the newest pushed. If his machine's copy differs, it is not
+    pushed; his folders on Idonotcare (Emergence, COS, cos) are listed but not offered to cloud sessions.
+  - OPEN, his: the core named as engine / kernel / runtime with the field, the kernel the constraints; what is different on his machine.
