@@ -112,3 +112,19 @@
   - READ: Nexus at GitHub's main (09fe84e8, pushed 2026-12-10 01:52 UTC) is the newest pushed. If his machine's copy differs, it is not
     pushed; his folders on Idonotcare (Emergence, COS, cos) are listed but not offered to cloud sessions.
   - OPEN, his: the core named as engine / kernel / runtime with the field, the kernel the constraints; what is different on his machine.
+
+## 14 — verbatim (2026-12-10):
+  > like can we get the canvas building. contract driven. can add new kinds from the constract. kinds could be domains. like we could expand the canvas, while expanding emerge, while adding tools to a domain, while adding a new domain. using schemas and templates for adding them. so anyone can.
+  > yes the canvas is completely empty
+  > then everything can be dragged and dropped in from a zip. with a dag and contract for new kinds and domains. new tools for the catolog. l
+  > like the canvas can build itself from the imported zips. and add domains and tools, mods, and packs. anything we want to the canvas. it isn't static. we can creativitely add anything but the core is the core.
+  > domain independance. agnostic.
+  > like hooking into the say. like this would make emerge extremely easy to code with and we can use exploding on the canvas to synthesize new code. tools. anything. a playground. hook in what ifs for the syntehsis
+  - DONE (Looking Glass L-104, commit cb2a337): the canvas is empty (its contract and schemas only); domain, tool, mod and pack are schemas in
+    data and a folder or zip may bring a schema of its own (a "lens" in the test zip), so the canvas grows from what is brought; kinds
+    settle in the order of their needs (a DAG; a loop or a missing need refused by name); tools placed and wired in world.eg (the kernel's
+    constraints and ledger); new domains and tools from templates (`canvas new`); a zip read in Emerge (egx/host/zip.eg, inflate written
+    there) with a manifest (version, brings, needs); Emerge's own 24 kinds come on unchanged. tests/canvas.eg 34 checks.
+  - OPEN: the core still says "domain" and "tool" where it checks ports, places and draws (move into schemas: fully agnostic); drag and drop
+    needs the window (Windows); the catalog page; exploding on the canvas to synthesize code with what-ifs (world.whatif_branch) — a
+    playground; "hooking into the say" (unclear: Emerge's `say`? asked). T-143.
