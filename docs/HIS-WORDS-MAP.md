@@ -391,3 +391,11 @@ kept), or **open** (not done yet, and what is missing). Newest at the bottom. Ad
 | N-X242 | "like the canvas can build itself from the imported zips. and add domains and tools, mods, and packs. anything we want to the canvas. it isn't static. we can creativitely add anything but the core is the core." (2026-12-10) | **done** (domains, tools, mods, packs, and new schemas from a zip); **rule**: the core is the core | T-143 |
 | N-X243 | "domain independance. agnostic." (2026-12-10) | **rule**; partly done (the core still names domain / tool in three places) | T-143 |
 | N-X244 | "like hooking into the say. like this would make emerge extremely easy to code with and we can use exploding on the canvas to synthesize new code. tools. anything. a playground. hook in what ifs for the syntehsis" (2026-12-10) | **open** (synthesis from exploding with what-ifs; a playground) | T-143 |
+| N-X245 | "Okay. It needs to be a new repo. Eravos canvas v2" (2026-12-10) | superseded (the canvas went to Emergence) | T-144 |
+| N-X246 | "Okay the repo is built. It's Eravos-v2" (2026-12-10) | **done** (Eravos-v2 = ERAVOS 2) | T-144 |
+| N-X247 | "Okay and say a new shape is build somewhere else and we want to import it with a new domain and tools for the domain" (2026-12-10) | **done** (tide.zip + water.zip; Emergence) | T-144 |
+| N-X248 | "I told you that. It needs to be agnostic and the canvas needs to be able to expand from the zip." (2026-12-10) | **rule**; **done** (the core names nothing; zips expand it, code included) | T-144 |
+| N-X249 | "No the canvas moves to the canvas repo. This is Eravos 2" (2026-12-10) | **done** (the canvas is Emergence's) | T-144 |
+| N-X250 | "the canvas contains the entire core of emerge." (2026-12-10) | **done** (core/ = Emerge's core) | T-144 |
+| N-X251 | "no call it emergence." (2026-12-10) | **done** (Emergence) | T-144 |
+| N-X252 | "i literally said this. like how do i see the canvas you made? it needs to be an exe for windows for now" (2026-12-10) | **done**, untested on Windows (Emergence-windows.zip) | T-144 |

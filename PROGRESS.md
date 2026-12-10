@@ -13,6 +13,8 @@ His words: "no it would look eravos." · "okay but think of synesizing new tools
   reshape the Field, the timeline and the engine; unwire and each goes back). T-141.
 Then (2026-12-10, Looking Glass L-104): the canvas in Emerge is empty and contract-driven — domain, tool, mod and pack are schemas in data, a zip (read in Emerge, egx/host/zip.eg) may bring kinds and a schema of its own, everything settles by a DAG of needs and is placed in world.eg; tests/canvas.eg 34 checks. Next: the core names no domain or tool; drag and drop; the catalog; synthesis by exploding, with what-ifs (T-143).
 
+Then (2026-12-10): the canvas moved to its own repo, **Emergence** (HorrisEllis/Emergence PR #1): Emerge's whole core inside, empty at start, every rule from schemas in zips, code from a zip compiled in by its own compiler; a Windows exe (not yet run on Windows). T-144.
+
 ## 3.279 The update goes in even when ERAVOS Update does not start (2026-12-04, release 0.2.48)
 His words (two screenshots, 0.2.46 → 0.2.47): "just the updater wont run. it shows this now instead of closing after i click restart now. nothing in the background"
 - What he saw: Restart now → "Starting ERAVOS Update…" → after a minute "ERAVOS Update did not start", no reason: the copy of ERAVOS Update.exe in

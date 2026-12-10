@@ -128,3 +128,23 @@
   - OPEN: the core still says "domain" and "tool" where it checks ports, places and draws (move into schemas: fully agnostic); drag and drop
     needs the window (Windows); the catalog page; exploding on the canvas to synthesize code with what-ifs (world.whatif_branch) — a
     playground; "hooking into the say" (unclear: Emerge's `say`? asked). T-143.
+
+## 15 — verbatim (2026-12-10):
+  > Okay. It needs to be a new repo. Eravos canvas v2
+  > Okay the repo is built. It's Eravos-v2
+  > Okay and say a new shape is build somewhere else and we want to import it with a new domain and tools for the domain
+  > I told you that. It needs to be agnostic and the canvas needs to be able to expand from the zip.
+  > No the canvas moves to the canvas repo. This is Eravos 2
+  > the canvas contains the entire core of emerge.
+  > no call it emergence.
+  > i literally said this. like how do i see the canvas you made? it needs to be an exe for windows for now
+  > (asked where the canvas lives) https://github.com/HorrisEllis/Emergence
+  - CORRECTED: I first put shapes into the canvas's core (not agnostic). Withdrawn, never pushed.
+  - DONE (HorrisEllis/Emergence, PR #1, d9c3004): Emergence — the canvas in Emerge with Emerge's whole core inside (core/, Nexus 09fe84e8,
+    unchanged; its compiler rebuilds itself byte for byte there). Empty at start; the core names no domain, tool, mod, pack or shape — every
+    rule comes from schemas in zips (required, refers, within, inherit, placed); a zip that brings code makes Emergence rebuild itself
+    with core/'s compiler. His case answered: tide.zip (a shape made elsewhere, with its own field code) and water.zip (a new domain and
+    tools drawn as tide; refused until tide is there). Windows: dist/Emergence-windows.zip (Emergence.exe, zips folder watched). Tests 26 + 25.
+  - Eravos-v2 is ERAVOS 2 (empty but its README; nothing pushed there).
+  - OPEN: Emergence.exe not yet run on Windows (built from Linux); drop a zip on the window (Emerge's window has no file drop yet);
+    wires by hand; redraw speed (2–3 s a frame); synthesis by exploding, with what-ifs; say. T-144.
