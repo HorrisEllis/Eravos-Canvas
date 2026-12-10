@@ -75,3 +75,14 @@
     what passes between them (measured: masking, timing, tension), and stays editable. "follows · collide · answer" were examples, not
     the kinds.
   - CHANGES T-141: relationship kinds are not a hand-written list; they emerge from the tools' contracts and the signal between them.
+
+## 11 — verbatim (2026-12-10):
+  > look at nexus. emerge and looking glass repo. egx.
+  > can we get the canvas built in emerge code? looking glass is extremely high leverage. each layer of emerge can interact with each other
+  - READ (looking-glass 32ca4e1, L-102; Nexus 09fe84e8, 0.60.837): the canvas is DB32 (Nexus drawbridge phasemap), built in Looking Glass
+    (EmergentGraphics), specced as EmergentGraphics/canvas.spec (not pushed, not read), his order "finish emerge. then i want the
+    pipeline working end to end. bottom up."
+  - MEASURED here (Linux): Emerge's native compiler builds EGX's renderer in 0.7 s; its frames equal the goldens byte for byte. The
+    window (surface_open) is Windows only, so frames here are headless.
+  - FOUND missing for a canvas: EGX draws rect, text, button, list, input. It has no line or curve, so there are no wires yet.
+  - OPEN, his: start the canvas now or after Emerge and the pipeline; push canvas.spec; push access to looking-glass for this session.
