@@ -4,6 +4,12 @@ Read this first, then `PROGRESS.md` (the detailed log, newest first) and the spe
 
 ## Direction
 
+**Now (2026-12-11): Emergence is what ERAVOS was.** His words: "okay make the eravos canvas, by replacing it with emergence" · "just the
+canvas gets replaced. then the tools one by one" · "emergence is meant to be what eravos was." Emergence (HorrisEllis/Emergence, its code
+in Looking-Glass `apps/emergence/`, written in Emerge) keeps its own name. This repository's canvas (`canvas/`, `desktop/`, the installer)
+takes no new work; its tools move into Emergence one by one, each proved against v1. Wobble Bass and Drums are over already. Map:
+Looking-Glass `apps/emergence/spec/emergence.map.spec` ADDENDUM 2026-12-11 (l), EMG44–EMG46. The direction below is kept as it was.
+
 **Now (2026-11-05): build ERAVOS v1 — a creative canvas to create creatively, and to connect with people.**
 > "i feel like we should build this. then keep note for eravos v2. i want to cotinue and build something that i can connect with
 > people with. thats the point of it also. creative canvas to create creatively"
