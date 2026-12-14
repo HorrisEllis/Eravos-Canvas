@@ -2,6 +2,13 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.274 Wall II back to the version he loves (2026-12-14)
+His words: "love the sounds at :29, and ends around :59" · "stop. Rumble-Wall-II-contrast.mp3 of love the sounds at :29, and ends around :59"
+- 0:29–0:59 of that render (3.272) is drop 1 (bars 17–32: the wall turning into its opposite every half-beat — gaps and 1/32 stutters —
+  over the sub, no screech) and the break's first bars. 3.273 had replaced exactly that with colour-only states: taken back (the 3.272
+  song and its test restored; 3.273's ERV2 spec and sample stay). Measured against the mp3 he heard, 0:29–0:59: distance 0.01 (the same
+  sound); the null render −7.5 dB (per-note settings still land at slightly different moments render to render — T-132).
+
 ## 3.273 Wall II without a chop; the song file that plays like an mp3, specced and sampled (2026-12-14)
 His words: "still uses." · "emerge keeps each file as a field to keep the layers seperate." · "check this the fuck out. still choppy. like
 imagine a file that you can open in the canvas and edit. but also play like a mp3." — with his Emergence 0.0.2, the listening room with

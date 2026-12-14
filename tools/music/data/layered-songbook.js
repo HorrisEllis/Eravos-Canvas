@@ -509,10 +509,7 @@
   const lift = (r) => r < 29 ? r + 12 : r;
   // 3.272 Rumble Wall II's states, one per half-beat, never the same twice running: solid and bright · stuttering dark on 1/32 · gone ·
   // an octave up, glitched on 1/16 (each note carries its own settings)
-  // 3.273 his words (2026-12-14): "still choppy." — the gap and the 1/32 stutter were the chops: now every state SOUNDS, held through its
-  // half-beat (Chop off), and the contrast is colour: bright and driven · dark and wavering · an octave up · a hard FM growl
-  const CONTRAST = [{ p: { chop: 'off', cutoff: 1600, drive: 22, modAmt: 0.3 } }, { p: { chop: 'off', cutoff: 260, drive: 10, waver: 90, modAmt: 0.2 } },
-    { up: 12, p: { chop: 'off', cutoff: 1100, drive: 16, modAmt: 0.4 } }, { p: { chop: 'off', cutoff: 2400, drive: 20, modAmt: 2.5 } }];
+  const CONTRAST = [{ p: { chop: 'off', cutoff: 1400, drive: 22 } }, { p: { chop: '1/32', cutoff: 300, chopGlitch: 0.3 } }, null, { up: 12, p: { chop: '1/16', cutoff: 900, chopGlitch: 0.8 } }];
   const contrastStates = (b) => { const out = []; let last = -1; for (let i = 0; i < 8; i++) { let k = ((b * 8 + i) * 2654435761 >>> 0) % 4; if (k === last) k = (k + 1 + (b % 3)) % 4; last = k; out.push(k); } return out; };
   // 3.271 measured (his "a blown speaker"): the fast compressor (1 ms / 50 ms) pumped the whole mix on the sub, ten times Rumble's energy under
   // 20 Hz. Low cut 30 Hz before it (Master 2.2), and a little slower (5 ms / 120 ms)
@@ -564,10 +561,10 @@
       tagline: 'A wall of sub: Ripple an octave down, its voices beating and colliding, every note diving in; the growl under it; the screech thin on top, chopped and wavering; the master squashed',
       kick: (odd) => odd ? 'X.....X...X.....' : 'X.........X.....',
       wallBar: (N, at, deg, kind, b, sec, phraseEnd) => { const r = lift(at(deg, 1)); if (kind === 'intro' || kind === 'break') { if (b % 2 === 0) N(0, 30, r, 0.9); return; } beatRise(N, r, phraseEnd); } }),
-    wallGenre('layerstep-wall-chop', 'Layered dubstep (the sub wall chopped and glitched)', '🪓', { roots: [4], progs: [[1, 7, 6, 7], [1, 1, 2, 7]], chopWall: false, screechChop: '1/16', pace: 'off', subUnder: true, lfoDiv: '1/8', lfoDepth: 0.4,
+    wallGenre('layerstep-wall-chop', 'Layered dubstep (the sub wall chopped and glitched)', '🪓', { roots: [4], progs: [[1, 7, 6, 7], [1, 1, 2, 7]], chopWall: true, screechChop: '1/32', pace: 'off', subUnder: true, lfoDiv: '1/32', lfoDepth: 0.7,
       lv: { pulse: 0.12, mid: 0.08, growl: 0.1, screech: 0.34, wall: 0.85, floor: 0.38 }, hat: 'x.x.x.x.x.x.x.x.',
-      wall: { chop: 'off', chopLen: 0.6, chopGlitch: 0, waver: 25, waverRate: 7 },
-      tagline: 'Rapid contrast without a chop: every half-beat the wall changes colour — bright and driven, dark and wavering, an octave up, a hard FM growl — held over a sub floor that never stops; the screech as in Rumble; the master squashed',
+      wall: { chop: '1/32', chopLen: 0.6, chopGlitch: 0.45, waver: 25, waverRate: 7 },
+      tagline: 'Rapid contrast: every half-beat the wall turns into its opposite — solid and bright, stuttering dark on 1/32, gone, an octave up and glitched — over a sub floor that never stops; the screech chopped on 1/32; the master squashed',
       kick: (odd) => odd ? 'X..X......X..X..' : 'X.........X.....',
       // 3.272 his words (2026-12-14): "still choppy but i almost like the glitchy. maybe more rapid contrast?" · "also it is still choppy in the
       // second one. at its peaks" — measured: from one eighth to the next it changed 4.4 dB (Chewed Glass III, the one he loves, 9.1), and in
@@ -577,7 +574,8 @@
       // the floor follows it: when the wall is gone, the whole low end is — for that half-beat only (a gap, not a stutter)
       wallBar: (N, at, deg, kind, b) => { const r = lift(at(deg, 1)); if (kind === 'intro' || kind === 'break') { N(0, 16, r, 0.9); return; }
         contrastStates(b).forEach((k, i) => { const st = CONTRAST[k]; if (st) N(i * 2, 2, r + (st.up || 0), 0.95, { p: st.p }); }); },
-      floorBar: (N, at, deg, kind, b) => { beatRise(N, lift(at(deg, 1)), false); } }),   // 3.273: the floor never stops
+      floorBar: (N, at, deg, kind, b) => { const r = lift(at(deg, 1)); if (kind !== 'drop') { beatRise(N, r, false); return; }
+        contrastStates(b).forEach((k, i) => { if (CONTRAST[k]) N(i * 2, 2, r, 0.9); }); } }),
   ];
   WALLS.forEach(g => { SE.addGenre(g); GENRES.push(g.id); });
   [{ id: 'ls-wall', title: 'Rumble Wall', genre: 'layerstep-wall', seed: 3272 }, { id: 'ls-wall-2', title: 'Rumble Wall II', genre: 'layerstep-wall-chop', seed: 3273 }].forEach(x => SONGS.push(Object.assign({ mood: ['edm', 'heavy'],

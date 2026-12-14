@@ -78,8 +78,8 @@
   },
   "eravos.ripple": {
    "file": "ripple.json",
-   "rhythms": 24,
-   "lines": 126,
+   "rhythms": 25,
+   "lines": 129,
    "bars": 1349
   },
   "eravos.sub-engine": {
