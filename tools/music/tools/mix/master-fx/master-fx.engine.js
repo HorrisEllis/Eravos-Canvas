@@ -7,7 +7,7 @@
   const S = OrganismSDK.STD;
   const DDIVS = ['1/4', '1/8', '1/8.', '1/16', '3/16', '1/4t'];
   OrganismFactory.define({
-    id: 'eravos.master-fx', tempo: false, domain: 'music', version: '2.1.0', label: 'Master', icon: '✦', accent: '#aa44ff', phase: 'P3', singleton: 'readonly',
+    id: 'eravos.master-fx', tempo: false, domain: 'music', version: '2.2.0', label: 'Master', icon: '✦', accent: '#aa44ff', phase: 'P3', singleton: 'readonly',
     category: 'Mix', blurb: 'Reverb, echo, glue compressor, limiter, DJ filter — and a loudness meter that says “too quiet / on target”.',
     size: { w: 640, h: 440 }, minSize: { w: 520, h: 360 },
     permissions: ['audio_out', 'audio_in', 'bus_publish', 'bus_subscribe'],
@@ -38,6 +38,8 @@
       { key: 'makeup', type: 'number', default: 0, min: 0, max: 12, step: 0.1, unit: 'dB', label: 'Makeup', group: 'GLUE' },
       { key: 'ceiling', type: 'number', default: -1, min: -6, max: 0, step: 0.1, unit: 'dB', label: 'Ceiling', group: 'OUT' },
       { key: 'djFilter', type: 'number', default: 0, min: -1, max: 1, step: 0.001, label: 'DJ FILTER', group: 'OUT', hint: 'left = low-pass (muffled), right = high-pass (thin)' },
+      // 3.271 Low cut: what a speaker cannot play (under ~30 Hz a cone flaps — "a blown speaker") cut before the compressor. 0 = off (as before)
+      { key: 'lowCut', type: 'number', default: 0, min: 0, max: 80, step: 1, unit: 'Hz', label: 'Low cut', group: 'GLUE', hint: '0 = off · cuts what is too low to hear (under it a speaker flaps, the compressor pumps on it) — 25–35 Hz for a heavy sub' },
       { key: 'outGain', type: 'number', default: 0, min: -24, max: 6, step: 0.1, unit: 'dB', label: 'Out', group: 'OUT' },
       { key: 'target', type: 'enum', options: ['-14', '-8', 'custom'], default: '-14', label: 'Target', group: 'OUT', hint: '−14 LUFS = streaming · −8 = club' },
       { key: 'customTarget', type: 'number', default: -10, min: -30, max: -4, step: 0.5, unit: 'LUFS', label: 'Custom', group: 'OUT' },
@@ -73,6 +75,7 @@
         if (!k || k === 'ceiling') A.setLimiter({ ceiling: g('ceiling') });
         if (!k || k === 'djFilter') A.setDJFilter({ value: g('djFilter') });
         if (!k || k === 'outGain') A.setOutGain(g('outGain'));
+        if ((!k || k === 'lowCut') && A.setLowCut) A.setLowCut(g('lowCut'));
       }
       ctx.apply = apply;
       apply();

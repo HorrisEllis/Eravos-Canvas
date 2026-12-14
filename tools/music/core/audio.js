@@ -174,6 +174,16 @@
       if (o.width !== undefined) { smooth(chain.dWidthL.pan, -s.width); smooth(chain.dWidthR.pan, s.width); }
     };
     audio.setCompressor = (o) => chain && applyComp(chain, o || {}, false);
+    // 3.271 Low cut (his words, 2026-12-14: "first one sounds great other than it sounds like a blown speaker. why is that?") — measured: the
+    // song's strongest low part at 18.6 Hz, ten times Rumble's energy under 20 Hz (a speaker cone shoved, not a tone). A 24 dB/oct high-pass
+    // (Butterworth: two biquads, Q 0.541 and 1.307) at the master's input, before the compressor (so it no longer pumps on what no one hears).
+    // 0 = off: the filters are not in the chain at all (the chain exactly as before).
+    audio.setLowCut = function (hz) {
+      if (!chain) return; hz = Math.max(0, Math.min(120, +hz || 0)); const c = chain;
+      if (!c.lc) { c.lc = [0.5412, 1.3066].map(q => { const f = audio.ctx.createBiquadFilter(); f.type = 'highpass'; f.Q.value = q; f.frequency.value = 30; return f; }); c.lc[0].connect(c.lc[1]); c.lcOn = false; }
+      if (hz > 0) { c.lc.forEach(f => smooth(f.frequency, hz)); if (!c.lcOn) { try { c.masterIn.disconnect(c.djHpf); } catch (e) {} c.lc.forEach(f => f.frequency.setValueAtTime(hz, audio.ctx.currentTime)); c.masterIn.connect(c.lc[0]); c.lc[1].connect(c.djHpf); c.lcOn = true; } }
+      else if (c.lcOn) { try { c.masterIn.disconnect(c.lc[0]); c.lc[1].disconnect(c.djHpf); } catch (e) {} c.masterIn.connect(c.djHpf); c.lcOn = false; }
+    };
     audio.setLimiter = function (o) { if (chain && o && o.ceiling !== undefined) smooth(chain.limiter.threshold, o.ceiling); };
     audio.setOutGain = function (db) { if (chain) smooth(chain.out.gain, Math.pow(10, db / 20)); };
     audio.djMap = function (v) {

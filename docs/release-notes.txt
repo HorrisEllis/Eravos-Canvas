@@ -12,6 +12,8 @@ Install: ERAVOS-Setup-0.2.46.exe from the release, or ERAVOS offers it by itself
   through each drop; the screech comes in chopped as in Rumble.
 - Rumble Wall and Rumble Wall II (Dubstep shelf), written toward Rumble as measured: a wall of sub rising in on every beat, the whole drop
   chopped on 1/16 (II: 1/32), the mids and top held down, the master squashed, the screech thin on top.
+- Master: Low cut (in GLUE). It cuts what is too low for a speaker to play — under it a speaker flaps and sounds blown, and the compressor
+  pumps on it. 0 is off (as before). Rumble Wall and Rumble Wall II use it, and no longer sound like a blown speaker.
 - Glitch, the Drum Machine and Ripple's Waver vary the same way every time a song plays (each hit still varies) — a song made twice
   sounds the same twice.
 - Saved projects (.erv) go into Documents\ERAVOS\projects.

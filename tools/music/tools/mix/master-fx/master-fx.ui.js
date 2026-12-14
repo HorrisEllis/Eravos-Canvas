@@ -39,7 +39,7 @@ OrganismFactory.reg('eravos.master-fx', function (view) {
     h('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
       col('SPACE — reverb', ['reverbMix', 'size', 'decay', 'predelay', 'damping', 'shimmer', 'freeze']),
       col('ECHO — delay', ['delayMix', 'feedback', 'tone', 'width'], echoDiv.el),
-      col('GLUE — comp', ['compThresh', 'compRatio', 'compAttack', 'compRelease', 'makeup'], grNeedle),
+      col('GLUE — comp', ['compThresh', 'compRatio', 'compAttack', 'compRelease', 'makeup', 'lowCut'], grNeedle),
       h('div', { class: 'uk-group', style: { minWidth: '150px' } }, [h('div', { class: 'uk-group-title', text: 'OUT' }), h('div', { class: 'org-row', style: { justifyContent: 'center' } }, [dj.el]), h('div', { class: 'uk-row' }, ['ceiling', 'outGain'].map(k => UI.paramControl(view, cfg(k), { size: 30 }).el)), UI.paramControl(view, cfg('target'), { segMax: 3 }).el]),
     ]),
     h('div', { style: { height: '6px' } }), bridge, h('div', { class: 'org-row', style: { justifyContent: 'space-between' } }, [nums, reset.el]),

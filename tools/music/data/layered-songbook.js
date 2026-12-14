@@ -504,7 +504,12 @@
     // and Rumble's whole drop — the sub too — pulses on 1/16 (every band's loudness strongest at 9.3 Hz, 77–96 % deep): Chop 1/16
     chop: '1/16', chopLen: 0.5, chopGlitch: 0.1 };
   const beatRise = (N, r, last) => { for (let q = 0; q < 16; q += 4) if (!(last && q === 12)) N(q, 4, r, 0.95); };   // a note a beat, each rising in; a gap at the phrase end
-  const SQUASH = { compThresh: -32, compRatio: 14, compAttack: 0.001, compRelease: 0.05, makeup: 5, ceiling: -1, reverbMix: 0.03, delayMix: 0 };
+  // 3.271 (his: "sounds like a blown speaker") — the progression took the wall to B♭0 (29 Hz), each note rising in from ~22 Hz: under what a
+  // speaker plays. Rumble's sub lands near F♯1 (~47 Hz) from D1 (~37 Hz): a wall note landing under F1 goes up an octave
+  const lift = (r) => r < 29 ? r + 12 : r;
+  // 3.271 measured (his "a blown speaker"): the fast compressor (1 ms / 50 ms) pumped the whole mix on the sub, ten times Rumble's energy under
+  // 20 Hz. Low cut 30 Hz before it (Master 2.2), and a little slower (5 ms / 120 ms)
+  const SQUASH = { compThresh: -32, compRatio: 14, compAttack: 0.005, compRelease: 0.12, makeup: 5, ceiling: -1, reverbMix: 0.03, delayMix: 0, lowCut: 30 };
   const wallParts = (o) => { const P = PARTS(Object.assign({ drums: 0.6, pulse: 0.35, mid: 0.18, growl: 0.22, screech: 0.22 }, o.lv || {})), pace = o.pace || '1/16';   // pace: the whole song's pulse
     if (o.subUnder) P.floor = { role: 'bass', organism: 'eravos.ripple', preset: 'Clean Pressure', name: '0b · The floor (sub only, rising each beat under the chops)', configure: Object.assign({}, WALL, { grind: 0, sub: 1, collideFrom: 0, chop: pace, level: 0.55 }) };
     P.wall = { role: 'bass', organism: 'eravos.ripple', preset: 'Tremor Hit', name: '0 · The wall (sub, fighting)', configure: Object.assign({}, WALL, o.wall || {}, { level: 0.6 }) };
@@ -523,7 +528,7 @@
           if (kind === 'break') return n;
           kit(N, { kick: o.kick(odd), snare: '........X.......', hat: o.hat || 'x.x.x.x.x.x.x.x.', perc: phraseEnd ? '............rrrr' : '' }, { roll: 4, hum: 3 }); return n; }
         if (p === 'wall') return o.wallBar(N, at, deg, kind, b, sec, phraseEnd, odd) || n;
-        if (p === 'floor') { beatRise(N, at(deg, 1), phraseEnd); return n; }   // under the chopped wall, rising each beat
+        if (p === 'floor') { beatRise(N, lift(at(deg, 1)), phraseEnd); return n; }   // under the chopped wall, rising each beat
         if (p === 'growl') { if (kind === 'build') { if (b % 2 === 0) growlBar(N, at, deg, [[0, 28, 0, 1.5]]); return n; }
           growlBar(N, at, deg, phraseEnd ? [[0, 4, 0, 3], [4, 4, 1, 4], [8, 8, 0, 4]] : [[0, 6, 0, 2.5], [8, 6, 0, 3]]); return n; }
         if (p === 'mid') { [[6, 1], [14, 2]].forEach(([s, l]) => N(s, l, at(deg, 2), 0.8, { p: { collideFrom: 50 } })); return n; }
@@ -551,13 +556,13 @@
     wallGenre('layerstep-wall', 'Layered dubstep (a sub wall that fights itself)', '🧱', { roots: [2], progs: [[1, 1, 6, 7], [1, 6, 7, 1]],
       tagline: 'A wall of sub: Ripple an octave down, its voices beating and colliding, every note diving in; the growl under it; the screech thin on top, chopped and wavering; the master squashed',
       kick: (odd) => odd ? 'X.....X...X.....' : 'X.........X.....',
-      wallBar: (N, at, deg, kind, b, sec, phraseEnd) => { const r = at(deg, 1); if (kind === 'intro' || kind === 'break') { if (b % 2 === 0) N(0, 30, r, 0.9); return; } beatRise(N, r, phraseEnd); } }),
+      wallBar: (N, at, deg, kind, b, sec, phraseEnd) => { const r = lift(at(deg, 1)); if (kind === 'intro' || kind === 'break') { if (b % 2 === 0) N(0, 30, r, 0.9); return; } beatRise(N, r, phraseEnd); } }),
     wallGenre('layerstep-wall-chop', 'Layered dubstep (the sub wall chopped and glitched)', '🪓', { roots: [4], progs: [[1, 7, 6, 7], [1, 1, 2, 7]], chopWall: true, screechChop: '1/32', pace: '1/32', subUnder: true, lfoDiv: '1/32', lfoDepth: 0.7,
       lv: { pulse: 0.3, mid: 0.12, growl: 0.18, screech: 0.34 }, hat: 'xxxxxxxxxxxxxxxx',
       wall: { chop: '1/32', chopLen: 0.6, chopGlitch: 0.45, waver: 25, waverRate: 7 },
       tagline: 'Rumble at double speed: the sub wall, its floor and the growl chopped on 1/32 — stuttering, dropping out and holding on more through each drop, its pitch wavering — under a growl and a screech chopped on 1/32; the master squashed',
       kick: (odd) => odd ? 'X..X......X..X..' : 'X.........X.....',
-      wallBar: (N, at, deg, kind, b) => { const r = at(deg, 1); if (kind === 'intro' || kind === 'break') { N(0, 16, r, 0.9); return; } N(0, 16, r + (b % 4 === 3 ? 12 : 0), 0.95, { c: { modAmt: [[0, 0.3], [1, 2.5]] } }); } }),
+      wallBar: (N, at, deg, kind, b) => { const r = lift(at(deg, 1)); if (kind === 'intro' || kind === 'break') { N(0, 16, r, 0.9); return; } N(0, 16, r + (b % 4 === 3 ? 12 : 0), 0.95, { c: { modAmt: [[0, 0.3], [1, 2.5]] } }); } }),
   ];
   WALLS.forEach(g => { SE.addGenre(g); GENRES.push(g.id); });
   [{ id: 'ls-wall', title: 'Rumble Wall', genre: 'layerstep-wall', seed: 3272 }, { id: 'ls-wall-2', title: 'Rumble Wall II', genre: 'layerstep-wall-chop', seed: 3273 }].forEach(x => SONGS.push(Object.assign({ mood: ['edm', 'heavy'],

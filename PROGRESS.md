@@ -2,6 +2,18 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.271 Why Rumble Wall sounded like a blown speaker, and the Master's Low cut (2026-12-14)
+His words: "first one sounds great other than it sounds like a blown speaker. why is that?"
+- Measured (renders of Rumble Wall: as it is, the compressor eased, no compressor, the wall alone, the wall unchopped, undived): its
+  strongest low part at 18.6 Hz, −8.8 dB of its energy under 20 Hz (Rumble's drop −18.9: ten times less). A speaker cannot play that as
+  a tone; its cone is shoved. Three causes: the master compressor at 1 ms / 50 ms / ratio 14 pumping on the sub (~3–4 dB of it), the sub
+  chopped (slammed on and off), and the progression taking the wall to B♭0 (29 Hz), each note rising in from ~22 Hz.
+  Not the cause (measured, then put back): Chop's 2 ms edges — an Edge knob was tried, changed nothing, removed.
+- Master 2.2 (audio.js setLowCut): Low cut, a 24 dB/oct Butterworth high-pass at the master's input, before the compressor; 0 = off and
+  out of the chain (P271: off is the chain to the sample; 30 Hz: 15 Hz −20 dB, 60 Hz under 1 dB). Master-FX GLUE shows it.
+- The walls: Low cut 30 Hz, the compressor 5 ms / 120 ms, a wall note landing under F1 goes up an octave. Now: under 20 Hz −25.1 dB, 20–30
+  Hz −17.1, the strongest low tone 46.9 Hz (Rumble 37.1). To Rumble 0.74 / 0.85; walls 0.58 apart.
+
 ## 3.270 Measured beside Rumble: Rumble Wall I–II; Chewed Glass III kept; songs that render the same twice (2026-11-30)
 His words: "i love the third one, the other are just the same but a little different. use the null renderer." · "doesn;t sound like
 rumble at all"
