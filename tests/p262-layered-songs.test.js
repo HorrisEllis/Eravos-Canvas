@@ -73,7 +73,12 @@ describe('P262 layered songs: the breakdown’s layers as songs, the screech com
   it('Rumble Wall I and II: the sub rising in every beat, the whole drop chopped (I on 1/16 as Rumble, II on 1/32), the master squashed', () => {
     const W = (id) => SongEngine.genres().find(g => g.id === id), a = W('layerstep-wall'), b = W('layerstep-wall-chop');
     assert.equal(a.parts.wall.configure.chop, '1/16'); assert.ok(a.parts.wall.configure.dive < 0, 'each wall note rises in'); assert.equal(a.parts.growl.configure.chop, '1/16');
-    assert.equal(b.parts.wall.configure.chop, '1/32'); assert.equal(b.parts.floor.configure.chop, '1/32'); assert.equal(b.parts.growl.configure.chop, '1/32');
+    // 3.272 his words: "still choppy but i almost like the glitchy. maybe more rapid contrast?" · "still choppy in the second one. at its peaks" —
+    // II's floor and growl no longer chop; its wall turns into its opposite every half-beat (contrast 4.4 → 6.8 dB, eighth to eighth)
+    assert.equal(b.parts.floor.configure.chop, 'off'); assert.equal(b.parts.growl.configure.chop, 'off');
+    const st2 = SongEngine.generate('layerstep-wall-chop', 3273), w2 = st2.filter(x => x.op === 'event' && x.topic === 'clip_add' && x.payload.target === '@wall' && /drop/.test(x.payload.name)).map(x => x.payload.notes || [])[0];
+    const states = new Set(w2.filter(q => q.s < 16).map(q => (q.p && q.p.chop) + (q.n % 12)));
+    assert.ok(w2.every(q => q.l === 2), 'half-beat notes'); assert.ok(states.size >= 2, states.size + ' states in a bar'); assert.ok(w2.filter(q => q.s < 16).length < 8, 'a gap in the bar');
     assert.ok(a.master.compRatio >= 10 && a.master.compThresh <= -30, 'the master squashed');
     const st = SongEngine.generate('layerstep-wall', 3272), wall = [].concat(...st.filter(x => x.op === 'event' && x.topic === 'clip_add' && x.payload.target === '@wall').map(x => x.payload.notes || []));
     assert.gt(wall.filter(q => q.l === 4).length, 100, 'a wall note on every beat (' + wall.filter(q => q.l === 4).length + ')');

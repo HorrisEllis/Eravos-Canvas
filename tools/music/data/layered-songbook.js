@@ -507,12 +507,16 @@
   // 3.271 (his: "sounds like a blown speaker") — the progression took the wall to B♭0 (29 Hz), each note rising in from ~22 Hz: under what a
   // speaker plays. Rumble's sub lands near F♯1 (~47 Hz) from D1 (~37 Hz): a wall note landing under F1 goes up an octave
   const lift = (r) => r < 29 ? r + 12 : r;
+  // 3.272 Rumble Wall II's states, one per half-beat, never the same twice running: solid and bright · stuttering dark on 1/32 · gone ·
+  // an octave up, glitched on 1/16 (each note carries its own settings)
+  const CONTRAST = [{ p: { chop: 'off', cutoff: 1400, drive: 22 } }, { p: { chop: '1/32', cutoff: 300, chopGlitch: 0.3 } }, null, { up: 12, p: { chop: '1/16', cutoff: 900, chopGlitch: 0.8 } }];
+  const contrastStates = (b) => { const out = []; let last = -1; for (let i = 0; i < 8; i++) { let k = ((b * 8 + i) * 2654435761 >>> 0) % 4; if (k === last) k = (k + 1 + (b % 3)) % 4; last = k; out.push(k); } return out; };
   // 3.271 measured (his "a blown speaker"): the fast compressor (1 ms / 50 ms) pumped the whole mix on the sub, ten times Rumble's energy under
   // 20 Hz. Low cut 30 Hz before it (Master 2.2), and a little slower (5 ms / 120 ms)
   const SQUASH = { compThresh: -32, compRatio: 14, compAttack: 0.005, compRelease: 0.12, makeup: 5, ceiling: -1, reverbMix: 0.03, delayMix: 0, lowCut: 30 };
   const wallParts = (o) => { const P = PARTS(Object.assign({ drums: 0.6, pulse: 0.35, mid: 0.18, growl: 0.22, screech: 0.22 }, o.lv || {})), pace = o.pace || '1/16';   // pace: the whole song's pulse
-    if (o.subUnder) P.floor = { role: 'bass', organism: 'eravos.ripple', preset: 'Clean Pressure', name: '0b · The floor (sub only, rising each beat under the chops)', configure: Object.assign({}, WALL, { grind: 0, sub: 1, collideFrom: 0, chop: pace, level: 0.55 }) };
-    P.wall = { role: 'bass', organism: 'eravos.ripple', preset: 'Tremor Hit', name: '0 · The wall (sub, fighting)', configure: Object.assign({}, WALL, o.wall || {}, { level: 0.6 }) };
+    if (o.subUnder) P.floor = { role: 'bass', organism: 'eravos.ripple', preset: 'Clean Pressure', name: '0b · The floor (sub only, rising each beat under the chops)', configure: Object.assign({}, WALL, { grind: 0, sub: 1, collideFrom: 0, chop: pace, level: o.lv && o.lv.floor || 0.55 }) };
+    P.wall = { role: 'bass', organism: 'eravos.ripple', preset: 'Tremor Hit', name: '0 · The wall (sub, fighting)', configure: Object.assign({}, WALL, o.wall || {}, { level: o.lv && o.lv.wall || 0.6 }) };
     Object.assign(P.growl.configure, { cutoff: 900, waver: 18, waverRate: 2.5, chop: pace, chopLen: 0.5 });
     Object.assign(P.screech.configure, { aA: 0.004, cutoff: 3200, chop: o.screechChop || '1/16', chopLen: 0.35, chopGlitch: 0.6, waver: 80, waverRate: 5 });
     return P; };
@@ -528,7 +532,7 @@
           if (kind === 'break') return n;
           kit(N, { kick: o.kick(odd), snare: '........X.......', hat: o.hat || 'x.x.x.x.x.x.x.x.', perc: phraseEnd ? '............rrrr' : '' }, { roll: 4, hum: 3 }); return n; }
         if (p === 'wall') return o.wallBar(N, at, deg, kind, b, sec, phraseEnd, odd) || n;
-        if (p === 'floor') { beatRise(N, lift(at(deg, 1)), phraseEnd); return n; }   // under the chopped wall, rising each beat
+        if (p === 'floor') { if (o.floorBar) { o.floorBar(N, at, deg, kind, b); return n; } beatRise(N, lift(at(deg, 1)), phraseEnd); return n; }   // under the chopped wall, rising each beat
         if (p === 'growl') { if (kind === 'build') { if (b % 2 === 0) growlBar(N, at, deg, [[0, 28, 0, 1.5]]); return n; }
           growlBar(N, at, deg, phraseEnd ? [[0, 4, 0, 3], [4, 4, 1, 4], [8, 8, 0, 4]] : [[0, 6, 0, 2.5], [8, 6, 0, 3]]); return n; }
         if (p === 'mid') { [[6, 1], [14, 2]].forEach(([s, l]) => N(s, l, at(deg, 2), 0.8, { p: { collideFrom: 50 } })); return n; }
@@ -550,19 +554,28 @@
         return L.done(); },
       fx: [{ organism: 'eravos.fx-glitch', preset: 'Build Roll', on: 'drums' }, { organism: 'eravos.spatial-organism', preset: 'Wide Horizon', on: 'screech' }, { organism: 'eravos.fx-glitch', preset: 'Build Roll', on: 'wall' }],
       // the movement Rumble measures (its spectrum changes twice as much, frame to frame): the wall's cutoff stepping at random on 1/16 (mod2)
-      mods: SCREECH_MODS.concat([{ organism: 'eravos.lfo', configure: { shape: 'sh', sync: true, div: o.lfoDiv || '1/16', depth: o.lfoDepth || 0.6 }, to: 'wall', key: 'cutoff' }]), master: SQUASH };
+      mods: SCREECH_MODS.concat([{ organism: 'eravos.lfo', configure: { shape: 'sh', sync: true, div: o.lfoDiv || '1/16', depth: o.lfoDepth || 0.6 }, to: 'wall', key: 'cutoff' }]), master: Object.assign({}, SQUASH, o.master || {}) };
   }
   const WALLS = [
     wallGenre('layerstep-wall', 'Layered dubstep (a sub wall that fights itself)', '🧱', { roots: [2], progs: [[1, 1, 6, 7], [1, 6, 7, 1]],
       tagline: 'A wall of sub: Ripple an octave down, its voices beating and colliding, every note diving in; the growl under it; the screech thin on top, chopped and wavering; the master squashed',
       kick: (odd) => odd ? 'X.....X...X.....' : 'X.........X.....',
       wallBar: (N, at, deg, kind, b, sec, phraseEnd) => { const r = lift(at(deg, 1)); if (kind === 'intro' || kind === 'break') { if (b % 2 === 0) N(0, 30, r, 0.9); return; } beatRise(N, r, phraseEnd); } }),
-    wallGenre('layerstep-wall-chop', 'Layered dubstep (the sub wall chopped and glitched)', '🪓', { roots: [4], progs: [[1, 7, 6, 7], [1, 1, 2, 7]], chopWall: true, screechChop: '1/32', pace: '1/32', subUnder: true, lfoDiv: '1/32', lfoDepth: 0.7,
-      lv: { pulse: 0.3, mid: 0.12, growl: 0.18, screech: 0.34 }, hat: 'xxxxxxxxxxxxxxxx',
+    wallGenre('layerstep-wall-chop', 'Layered dubstep (the sub wall chopped and glitched)', '🪓', { roots: [4], progs: [[1, 7, 6, 7], [1, 1, 2, 7]], chopWall: true, screechChop: '1/32', pace: 'off', subUnder: true, lfoDiv: '1/32', lfoDepth: 0.7,
+      lv: { pulse: 0.12, mid: 0.08, growl: 0.1, screech: 0.34, wall: 0.85, floor: 0.38 }, hat: 'x.x.x.x.x.x.x.x.',
       wall: { chop: '1/32', chopLen: 0.6, chopGlitch: 0.45, waver: 25, waverRate: 7 },
-      tagline: 'Rumble at double speed: the sub wall, its floor and the growl chopped on 1/32 — stuttering, dropping out and holding on more through each drop, its pitch wavering — under a growl and a screech chopped on 1/32; the master squashed',
+      tagline: 'Rapid contrast: every half-beat the wall turns into its opposite — solid and bright, stuttering dark on 1/32, gone, an octave up and glitched — over a sub floor that never stops; the screech chopped on 1/32; the master squashed',
       kick: (odd) => odd ? 'X..X......X..X..' : 'X.........X.....',
-      wallBar: (N, at, deg, kind, b) => { const r = lift(at(deg, 1)); if (kind === 'intro' || kind === 'break') { N(0, 16, r, 0.9); return; } N(0, 16, r + (b % 4 === 3 ? 12 : 0), 0.95, { c: { modAmt: [[0, 0.3], [1, 2.5]] } }); } }),
+      // 3.272 his words (2026-12-14): "still choppy but i almost like the glitchy. maybe more rapid contrast?" · "also it is still choppy in the
+      // second one. at its peaks" — measured: from one eighth to the next it changed 4.4 dB (Chewed Glass III, the one he loves, 9.1), and in
+      // the drops the wall, its floor and the growl all stuttered on 1/32 together. Now the floor holds and the growl does not chop; the WALL
+      // changes state every half-beat (never the same twice running), each note carrying its own settings: solid and bright · stuttering dark
+      // on 1/32 · gone · an octave up, glitched on 1/16
+      // the floor follows it: when the wall is gone, the whole low end is — for that half-beat only (a gap, not a stutter)
+      wallBar: (N, at, deg, kind, b) => { const r = lift(at(deg, 1)); if (kind === 'intro' || kind === 'break') { N(0, 16, r, 0.9); return; }
+        contrastStates(b).forEach((k, i) => { const st = CONTRAST[k]; if (st) N(i * 2, 2, r + (st.up || 0), 0.95, { p: st.p }); }); },
+      floorBar: (N, at, deg, kind, b) => { const r = lift(at(deg, 1)); if (kind !== 'drop') { beatRise(N, r, false); return; }
+        contrastStates(b).forEach((k, i) => { if (CONTRAST[k]) N(i * 2, 2, r, 0.9); }); } }),
   ];
   WALLS.forEach(g => { SE.addGenre(g); GENRES.push(g.id); });
   [{ id: 'ls-wall', title: 'Rumble Wall', genre: 'layerstep-wall', seed: 3272 }, { id: 'ls-wall-2', title: 'Rumble Wall II', genre: 'layerstep-wall-chop', seed: 3273 }].forEach(x => SONGS.push(Object.assign({ mood: ['edm', 'heavy'],

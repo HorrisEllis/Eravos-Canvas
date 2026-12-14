@@ -2,6 +2,16 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.272 Rumble Wall II: rapid contrast, no longer choppy at its peaks (2026-12-14)
+His words: "Rumble-Wall-II-fixed.mp3 is still choppy but i almost like the glitchy. maybe more rapid contrast?" · "also it is still choppy in
+the second one. at its peaks"
+- Measured, eighth note to eighth note (the change across five bands): Rumble 3.6 dB, Wall II 4.4, Chewed Glass III (his favourite) 9.1.
+  In II's drops the wall, its floor and the growl all stuttered on 1/32 together: the whole mix chopped where it was loudest.
+- Now: the floor and the growl do not chop; the wall changes state every half-beat (never the same twice running), each note carrying its
+  own settings — solid and bright · stuttering dark on 1/32 · gone · an octave up glitched on 1/16; when it is gone the floor is too (a
+  half-beat gap, not a stutter); hats on eighths. Contrast 6.8 dB; the drop's strongest pulse the half-bar, not 1/32; under 20 Hz −27.8 dB.
+  Tried and taken back (measured): the wall louder alone (4.5) and a lighter master (4.8, clipping 0.5 %). Farther from Rumble (1.20).
+
 ## 3.271 Why Rumble Wall sounded like a blown speaker, and the Master's Low cut (2026-12-14)
 His words: "first one sounds great other than it sounds like a blown speaker. why is that?"
 - Measured (renders of Rumble Wall: as it is, the compressor eased, no compressor, the wall alone, the wall unchopped, undived): its
