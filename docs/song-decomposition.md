@@ -3,7 +3,7 @@
 His words (2026-11-13): "also songs decomposed one by one." · "rhythmes and notes per tool." — specs/eravos.song-decomposition.spec.
 
 268 songs taken apart (267 from the Song Engine, 1 from recipes); none failed.
-72527 part-bars → 3264 distinct rhythms and 3752 distinct lines across 20 tools (the same content kept once; each names the songs it came from).
+72527 part-bars → 3263 distinct rhythms and 3749 distinct lines across 20 tools (the same content kept once; each names the songs it came from).
 
 | tool | rhythms | lines | bars played |
 |---|---:|---:|---:|
@@ -17,7 +17,7 @@ His words (2026-11-13): "also songs decomposed one by one." · "rhythmes and not
 | eravos.retro-dco | 21 | 125 | 1668 |
 | eravos.reese-bass | 13 | 82 | 1624 |
 | eravos.coven | 22 | 324 | 1600 |
-| eravos.ripple | 25 | 129 | 1349 |
+| eravos.ripple | 24 | 126 | 1349 |
 | eravos.syn-partials | 16 | 78 | 1336 |
 | eravos.wub-osc | 15 | 80 | 1224 |
 | eravos.syn-osc | 12 | 93 | 1160 |

@@ -2,6 +2,18 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.273 Wall II without a chop; the song file that plays like an mp3, specced and sampled (2026-12-14)
+His words: "still uses." · "emerge keeps each file as a field to keep the layers seperate." · "check this the fuck out. still choppy. like
+imagine a file that you can open in the canvas and edit. but also play like a mp3." — with his Emergence 0.0.2, the listening room with
+EMG33, the Emerge benchmarks of 2026-12-12 (a .eg: a recipe in fields that plays back the exact samples its fingerprint names).
+- Wall II: the gap and the 1/32 stutter were the chops. Every half-beat now sounds, held (Chop off), the contrast its colour (bright and
+  driven · dark and wavering · an octave up · a hard FM growl); the floor never stops; Glitch lighter, the screech on 1/16 (as in Rumble),
+  the cutoff's random steps on 1/8. Contrast 6.9 dB (as 3.272) with the dips halved (0.51 → 0.25); under 20 Hz −31.8 dB. P262 17/17.
+- ERV2 (specs/eravos.erv-format.spec ADDENDUM 2026-12-14, his yes first): each layer a field of its own (as Emerge keeps each file); the
+  song saved as <name>.erv.wav — a plain WAV that plays anywhere, its project in an `erv ` chunk, opened on the canvas as the project;
+  the samples' sha256 inside (the null render's proof). A sample of Rumble Wall II made and checked (exact round trip, ffmpeg plays it);
+  sent to him, kept out of the repo (no-toys).
+
 ## 3.272 Rumble Wall II: rapid contrast, no longer choppy at its peaks (2026-12-14)
 His words: "Rumble-Wall-II-fixed.mp3 is still choppy but i almost like the glitchy. maybe more rapid contrast?" · "also it is still choppy in
 the second one. at its peaks"
