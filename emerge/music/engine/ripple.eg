@@ -1,0 +1,242 @@
+// engine/ripple.eg — Ripple (Eravos-Canvas tools/music/tools/bass/ripple, eravos.ripple 1.4.0) as an Emerge core: a clean sub under a
+// grind of 2..7 voices a few hertz apart (they swell Beat times a second on every note), driven through a tube, low-passed with an
+// envelope, falling or rising into each note (Dive, its curve), the voices sliding together (Collide), bent by a modulator (Mod, FM),
+// chopped on the song's grid (Chop, its Glitch) and wavering (Waver). The same knobs and defaults as v1 (ripple.engine.js), so a song's
+// settings play here unchanged.
+// James Brooks, 2026-12-19: "Tell me if this was built with emerges core instead. Each tool a core." · "yes look at the way it integrates.
+// like it could reuse any code across cores". So this core writes no part of its own that another core already has: its parts are
+// shared files — osc.eg (saw, square, sine), biquad.eg (Web Audio's filter), waveshaper.eg (Web Audio's curve: the headroom), math.eg,
+// and ERAVOS's own components in Emerge, each checked equal to its JavaScript kernel: unison-stack.eg (the voices), saturator-tube.eg
+// (the drive), random-source.eg (Waver's path, Chop's rolls). Only the wiring is Ripple's.
+// Not the same samples as v1: Web Audio's oscillators are wavetables (these are polyBLEP), its parameters glide on its own clock.
+// The same sound is measured (a render beside v1's, build/reference-compare.mjs in Eravos-Canvas).
+// API: settings() · render(notes, settings, bpm, sr, seconds) → [left, right]   notes: [{ at (s), dur (s), midi, vel }]
+use "./math.eg" as M
+use "./osc.eg" as O
+use "./biquad.eg" as F
+use "./waveshaper.eg" as WS
+use "./unison-stack.eg" as US
+use "./saturator-tube.eg" as TUBE
+use "./random-source.eg" as RS
+
+/** v1's knobs and defaults (ripple.engine.js config) */
+fn settings() = { wave: "saw", voices: 3, beat: 1.6, detune: 0.0, width: 0.6, midOct: "+1", drive: 14.0, bias: 0.4, grind: 0.7, sub: 0.8,
+  cutoff: 1400.0, res: 2.0, fEnv: 1.5, fDec: 0.35, dive: 0.0, diveTime: 0.12, diveCurve: 0.0, collideFrom: 0.0, collideTime: 0.6,
+  modAmt: 0.0, modRatio: 4.0, modWave: "square", chop: "off", chopLen: 0.5, chopGlitch: 0.0, waver: 0.0, waverRate: 5.0,
+  aA: 0.004, aD: 0.3, aS: 0.85, aR: 0.18, octave: -1, level: 0.7 }
+
+let EVERY = 16          // the filter's coefficients again every 16 samples (its cutoff glides slowly next to the rate)
+let WCR = 200.0         // Waver's path: points a second (v1's WCR)
+let CHOPDIV = { "1/8": 2.0, "1/16": 1.0, "1/32": 0.5 }
+
+fn oct_of(s) {
+  if s == "+2" { return 2.0 }
+  if s == "+1" { return 1.0 }
+  return 0.0
+}
+
+/** v1's headroom (sdk-music.js dsp.headroom): ±2 read through a soft knee above 0.708, top 0.98 — the curve made once */
+fn headroom_curve() {
+  let n = 4097
+  var c = range(0, n)
+  let T = 0.708
+  let top = 0.98
+  for i in 0..n {
+    let x = (i / (n - 1.0)) * 4.0 - 2.0
+    var a = x
+    if a < 0.0 { a = 0.0 - a }
+    var y = a
+    if a > T { y = T + (top - T) * M.tanh((a - T) / (top - T)) }
+    if x < 0.0 { y = 0.0 - y }
+    c[i] = y
+  }
+  return c
+}
+let HEAD = headroom_curve()
+
+/** a wave by name from a phase (dt: one sample's phase, for the band-limited jumps) */
+fn wave_at(w, ph, dt) {
+  if w == "saw" { return O.saw(ph, dt) }
+  if w == "square" { return O.square(ph, dt) }
+  if w == "sine" { return O.sine(ph) }
+  // triangle: osc.eg has none yet — the plain line (its partials fall as 1/n², so it barely aliases)
+  var t = ph * 4.0
+  if t < 1.0 { return t }
+  if t < 3.0 { return 2.0 - t }
+  return t - 4.0
+}
+
+/** v1's divePath, its value at time u seconds into the note: a straight glide or along its curve (Dive curve) */
+fn dive_at(from, to, u, dT, dc) {
+  if u >= dT { return to }
+  var x = u / dT
+  if x < 0.0 { x = 0.0 }
+  if dc == 0.0 { return from + (to - from) * x }
+  var e = dc
+  if e < 0.0 { e = 0.0 - e }
+  e = 1.0 + 3.0 * e
+  var y = 0.0
+  if dc > 0.0 { y = M.pow(max(x, 0.0000001), e) } else { y = 1.0 - M.pow(max(1.0 - x, 0.0000001), e) }
+  return from + (to - from) * y
+}
+
+/** the note's amp envelope at time u after its start (release from rel, -1 = held): v1's linear ramps, then setTargetAtTime to 0 */
+fn env_at(s, peak, u, rel_u, held_at) {
+  if rel_u >= 0.0 and u >= rel_u {
+    let tau = s.aR / 4.0
+    return held_at * M.exp(0.0 - (u - rel_u) / tau)
+  }
+  if u < s.aA { return peak * u / s.aA }
+  if u < s.aA + s.aD { return peak + (peak * s.aS - peak) * (u - s.aA) / s.aD }
+  return peak * s.aS
+}
+
+/** Chop's gate for a note: v1's chopFrom — each step's roll its own (the note, its start, the step's place on the grid) */
+fn chop_gate(s, nt, t, bpm) {
+  if s.chop == "off" { return 1.0 }
+  let st = 60.0 / bpm / 4.0 * CHOPDIV[s.chop]
+  let k = floor(t / st)
+  let a = k * st
+  let seed = RS.u((nt.midi * 7919) ^ floor(nt.at * 1000.0 + 0.5))
+  var sd = RS.u(seed + RS.mul32(k + 1, 2654435761))
+  if sd == 0 { sd = 1 }
+  let r = RS.next(RS.rng(sd))
+  let gl = s.chopGlitch
+  let e = 0.002
+  var segs = []
+  if r < gl * 0.3 { segs = [[a, st / 2.0 * s.chopLen], [a + st / 2.0, st / 2.0 * s.chopLen]] }
+  else if r < gl * 0.45 { segs = [] }
+  else if r < gl * 0.55 { segs = [[a, st * 0.98]] }
+  else { segs = [[a, st * s.chopLen]] }
+  for sg in segs {
+    let L = max(2.0 * e, sg[1])
+    if t >= sg[0] and t < sg[0] + L {
+      let u = t - sg[0]
+      if u < e { return u / e }
+      if u > L - e { return (L - u) / e }
+      return 1.0
+    }
+  }
+  return 0.0
+}
+
+/** a note's Waver path (cents per unit), drawn by random-source's kernel as v1 draws it (seed: the note and its start; + 17) */
+fn waver_path(s, nt, sec) {
+  if s.waver <= 0.0 { return null }
+  let k = RS.fresh(WCR, 1)
+  let seed = RS.u(RS.u((nt.midi * 7919) ^ floor(nt.at * 1000.0 + 0.5)) + 17)
+  var p = RS.defaults()
+  p.rate = s.waverRate
+  p.smooth = 1.0
+  p.seed = seed
+  return RS.process(k, max(2, floor(sec * WCR + 0.999999)), p)[0]
+}
+fn path_at(path, u, sec) {
+  if path == null { return 0.0 }
+  let n = len(path)
+  let x = u / sec * (n - 1)
+  if x <= 0.0 { return path[0] }
+  if x >= n - 1.0 { return path[n - 1] }
+  let i = floor(x)
+  return path[i] + (path[i + 1] - path[i]) * (x - i)
+}
+
+/** a sounding note: everything worked out once (v1's makeVoice), what changes per sample kept in its state */
+fn voice(s, nt, sr) {
+  let f = M.hz(nt.midi + 12 * s.octave)
+  let fm = f * M.pow2(oct_of(s.midOct))
+  let L = US.layout(s.voices, s.detune, 2, s.width, 0.5, 2, 7, s.beat)
+  let peak = 0.35 + 0.65 * nt.vel
+  let rel = nt.dur
+  let sec = nt.dur + s.aR * 2.0 + 0.1
+  let fk = min(18000.0, s.cutoff * M.pow2(s.fEnv))
+  var phs = range(0, L.count)
+  var mph = range(0, L.count)
+  for i in 0..L.count {
+    phs[i] = 0.0
+    mph[i] = 0.0
+  }
+  return { nt: nt, f: f, fm: fm, L: L, peak: peak, rel: rel, sec: sec, end: nt.at + rel + s.aR * 1.6 + 0.05, fk: fk, phs: phs, mph: mph,
+    sph: 0.0, st: F.fresh(), stR: F.fresh(), c: F.lowpass(fk, F.q_of(s.res), sr), held: 0.0, path: waver_path(s, nt, sec) }
+}
+
+/** the whole render: every note's grind (summed, then the one tube) and sub, through level and headroom, in stereo */
+fn render(notes, s, bpm, sr, seconds) {
+  let n = floor(seconds * sr)
+  var gl = range(0, n)
+  var gr = range(0, n)
+  var sb = range(0, n)
+  for i in 0..n {
+    gl[i] = 0.0
+    gr[i] = 0.0
+    sb[i] = 0.0
+  }
+  let dive = s.dive * 100.0
+  let mods = s.modAmt > 0.0
+  for nt in notes {
+    let v = voice(s, nt, sr)
+    let i0 = max(0, floor(nt.at * sr))
+    let i1 = min(n, floor(v.end * sr) + 1)
+    var c = v.c
+    for i in i0..i1 {
+      let t = i / sr
+      let u = t - nt.at
+      if u >= 0.0 {
+        // the envelope (held where the release starts), the chop, the waver, the dive
+        var e = env_at(s, v.peak, u, -1.0, 0.0)
+        if u >= v.rel {
+          if v.held == 0.0 { v.held = env_at(s, v.peak, v.rel, -1.0, 0.0) }
+          e = env_at(s, v.peak, u, v.rel, v.held)
+        }
+        let g = e * chop_gate(s, nt, t, bpm)
+        let wv = path_at(v.path, u, v.sec) * s.waver
+        // the filter's cutoff: from fk toward the cutoff (setTargetAtTime, tau fDec / 3, from 2 ms in), every EVERY samples
+        if (i - i0) % EVERY == 0 {
+          var fc = v.fk
+          if u > 0.002 { fc = s.cutoff + (v.fk - s.cutoff) * M.exp(0.0 - (u - 0.002) / (s.fDec / 3.0)) }
+          c = F.lowpass(fc, F.q_of(s.res), sr)
+        }
+        // the grind: each voice at its place, its pitch bent by the dive, the waver and the modulator; left and right by its pans
+        var xl = 0.0
+        var xr = 0.0
+        for k in 0..v.L.count {
+          var base = v.fm + v.L.offset_hz[k]
+          if s.collideFrom > 0.0 and u < s.collideTime { base = (v.fm + v.L.pos[k] * s.collideFrom / 2.0) + (v.L.offset_hz[k] - v.L.pos[k] * s.collideFrom / 2.0) * (u / s.collideTime) }
+          let cents = dive_at(v.L.cents[k] + dive, v.L.cents[k], u, s.diveTime, s.diveCurve) + wv
+          var fq = base
+          if mods {
+            let mf = base * s.modRatio * M.pow2(cents / 1200.0)
+            let mdt = mf / sr
+            fq = base + s.modAmt * v.fm * s.modRatio * wave_at(s.modWave, v.mph[k], mdt)
+            v.mph[k] = O.step(v.mph[k], mf, sr)
+          }
+          let hz = fq * M.pow2(cents / 1200.0)
+          let x = wave_at(s.wave, v.phs[k], hz / sr)
+          v.phs[k] = O.step(v.phs[k], hz, sr)
+          xl = xl + x * v.L.gain_l[k]
+          xr = xr + x * v.L.gain_r[k]
+        }
+        gl[i] = gl[i] + F.run(v.st, c, xl) * g * s.grind
+        gr[i] = gr[i] + F.run(v.stR, c, xr) * g * s.grind
+        // the sub: a sine on the note, diving with it, never filtered, never driven
+        let shz = v.f * M.pow2(dive_at(dive, 0.0, u, s.diveTime, s.diveCurve) / 1200.0)
+        sb[i] = sb[i] + O.sine(v.sph) * g
+        v.sph = O.step(v.sph, shz, sr)
+      }
+    }
+  }
+  // the one tube after every note (their sums and differences made here), then level, the sub beside it, and the headroom
+  let t = TUBE.fresh(sr)
+  var tp = TUBE.defaults()
+  tp.drive = s.drive
+  tp.bias = s.bias
+  let ground = TUBE.process(t, [gl, gr], n, tp)
+  var outl = range(0, n)
+  var outr = range(0, n)
+  let lv = s.level * 0.5
+  for i in 0..n {
+    outl[i] = WS.at(HEAD, ((ground[0][i] + sb[i] * s.sub) * lv) * 0.5)
+    outr[i] = WS.at(HEAD, ((ground[1][i] + sb[i] * s.sub) * lv) * 0.5)
+  }
+  return [outl, outr]
+}

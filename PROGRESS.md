@@ -2,6 +2,18 @@
 
 Where things stand, so work can be picked up in any session. Newest first.
 
+## 3.275 Each tool a core: Ripple's core in Emerge, built from shared parts (2026-12-19)
+His words: "Tell me if this was built with emerges core instead. Each tool a core. What that would do for this?" · "yes look at the way it
+integrates. like it could reuse any code across cores"
+- His Emerge compiler (from Emergence 0.0.2's core) runs here. Read: a zip brings code and `uses` shared files; music.zip's engine/ has
+  Web Audio's nodes in Emerge and two ERAVOS kernels (filter-svf, delay-line), ported line for line.
+- Built beside them (music.zip 1.2.0; copies in emerge/): random-source.eg (mulberry32 from 16-bit halves — Emerge has no imul or >>>),
+  unison-stack.eg (its seeded phases reuse random-source's words), saturator-tube.eg — each against its JS kernel: identical where no
+  trig is involved (generator, steps, gates, seeded phases 34/34), trig within 1.7e-8, the tube −111 dB.
+- engine/ripple.eg: Ripple 1.4 as a core, only its wiring — osc, biquad, waveshaper (the headroom), math, and the three components.
+  Beside v1, the same notes: defaults distance 0.15 (pitches identical, levels within 0.4 dB, the swell 1.55 Hz in both); everything on
+  0.38 (chop 9.30 Hz in both; +5.6 dB above 2 kHz — polyBLEP and FM alias, Web Audio's wavetables do not). 1.9–3× faster than real time.
+
 ## 3.274 Wall II back to the version he loves (2026-12-14)
 His words: "love the sounds at :29, and ends around :59" · "stop. Rumble-Wall-II-contrast.mp3 of love the sounds at :29, and ends around :59"
 - 0:29–0:59 of that render (3.272) is drop 1 (bars 17–32: the wall turning into its opposite every half-beat — gaps and 1/32 stutters —

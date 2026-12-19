@@ -1,0 +1,86 @@
+// engine/unison-stack.eg — ERAVOS's unison layout (Eravos-Canvas tools/music/components/unison-stack, eravos.component.unison-stack 1.1.0)
+// in Emerge, line for line: per voice, how far to detune (cents, by a curve), how far apart in hertz (the ripple: the outer two `hz`
+// apart), where to pan (equal power), how loud (centre against sides, ÷ √n) and where its phase starts (free · reset · seeded). It owns no
+// oscillator: any source is played once per voice with these numbers. A kernel of the specced engine (eravos.engine.spec EN3).
+// Its seeded phase is v1's hash, exact: the 32-bit words come from random-source.eg (one place for that arithmetic, used by both).
+// Ripple stands on it (its RIPPLE: voices Beat Hz apart), as Supersaw and 11 planned tools will.
+// James Brooks, 2026-12-19: "yes look at the way it integrates. like it could reuse any code across cores".
+// API: layout(n, detune, curve, spread, blend, phase_mode, seed, hz) → { count, cents, offset_hz, pan, gain, gain_l, gain_r, phase, pos }
+//      curve_at(curve, x) · MAX
+use "./math.eg" as M
+use "./random-source.eg" as RS
+
+let MAX = 16
+
+/** the detune curve: 0 linear · 1 exp · 2 supersaw (JP-8000-style) */
+fn curve_at(curve, x) {
+  if curve == 0 { return x }
+  if curve == 1 {
+    var a = x
+    if a < 0.0 { a = 0.0 - a }
+    let v = (M.pow2(3.0 * a) - 1.0) / 7.0
+    if x < 0.0 { return 0.0 - v }
+    return v
+  }
+  return x * (0.25 + 0.75 * x * x)
+}
+
+/** v1's hash(seed, i): mulberry32 of seed + voice, in 0..1 */
+fn hash(seed, i) {
+  var t = RS.u(RS.u(floor(seed)) + RS.mul32(i + 1, 2654435769))       // (seed | 0) + Math.imul(i + 1, 0x9E3779B9), as a 32-bit word
+  t = RS.mul32(t ^ RS.shr(t, 15), t | 1)
+  t = RS.u(t ^ RS.u(t + RS.mul32(t ^ RS.shr(t, 7), t | 61)))
+  return RS.u(t ^ RS.shr(t, 14)) / 4294967296
+}
+
+fn clamp(x, lo, hi) = min(hi, max(lo, x))
+fn round_of(x) = floor(x + 0.5)
+
+fn layout(n0, detune, curve0, spread, blend, phase_mode, seed, hz) {
+  var nn = 1
+  if n0 != null { nn = n0 }
+  let n = max(1, min(MAX, round_of(nn)))
+  let det = clamp(detune ?? 0.0, 0.0, 1.0) * 100.0
+  let sp = clamp(spread ?? 0.0, 0.0, 1.0)
+  let mix = clamp(blend ?? 0.5, 0.0, 1.0)
+  let c = max(0, min(2, round_of(curve0 ?? 2)))
+  let root2 = sqrt(n * 1.0)
+  let hz_w = max(0.0, hz ?? 0.0)
+  var cents = range(0, MAX)
+  var offset_hz = range(0, MAX)
+  var pan = range(0, MAX)
+  var gain = range(0, MAX)
+  var gain_l = range(0, MAX)
+  var gain_r = range(0, MAX)
+  var phase = range(0, MAX)
+  var pos = range(0, MAX)
+  for i in 0..MAX {
+    cents[i] = 0.0
+    offset_hz[i] = 0.0
+    pan[i] = 0.0
+    gain[i] = 0.0
+    gain_l[i] = 0.0
+    gain_r[i] = 0.0
+    phase[i] = 0.0
+    pos[i] = 0.0
+  }
+  for i in 0..n {
+    var x = 0.0
+    if n > 1 { x = (i / (n - 1.0)) * 2.0 - 1.0 }
+    var ax = x
+    if ax < 0.0 { ax = 0.0 - ax }
+    let centre = n == 1 or ax < 0.000001
+    pos[i] = x
+    cents[i] = curve_at(c, x) * det
+    offset_hz[i] = x * hz_w / 2.0
+    let th = (x * sp + 1.0) * M.PI / 4.0
+    pan[i] = x * sp
+    var g = mix / root2
+    if centre { g = (1.0 - mix * 0.4) / root2 }
+    gain[i] = g
+    gain_l[i] = g * M.cos(th)
+    gain_r[i] = g * M.sin(th)
+    if phase_mode == 2 { phase[i] = hash(seed ?? 0, i) } else if phase_mode == 1 { phase[i] = 0.0 } else { phase[i] = -1.0 }
+  }
+  return { count: n, cents: cents, offset_hz: offset_hz, pan: pan, gain: gain, gain_l: gain_l, gain_r: gain_r, phase: phase, pos: pos }
+}

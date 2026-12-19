@@ -1,0 +1,16 @@
+use "../music/engine/random-source.eg" as R
+fn main() {
+  let which = num(args()[0])
+  let cases = [{ rate: 37.0, smooth: 0.0, dist: 0.0, seed: 7.0, density: 30.0 }, { rate: 5.0, smooth: 1.0, dist: 0.0, seed: 99.0 },
+    { rate: 50.0, smooth: 0.5, dist: 1.0, seed: 3.0 }, { rate: 80.0, smooth: 0.0, dist: 2.0, a: 0.6, b: 3.0, seed: 12.0 },
+    { rate: 20.0, smooth: 0.3, dist: 0.0, seed: 5.0, unipolar: 1.0, depth: 0.7, offset: 0.1, density: 200.0, eventLen: 0.001 }]
+  let c = cases[which]
+  var p = R.defaults()
+  for key in keys(c) { p[key] = c[key] }
+  let k = R.fresh(8000.0, 1)
+  let o = R.process(k, 3000, p)
+  var lines = []
+  for j in 0..3000 { lines = push(lines, str(o[0][j]) + " " + str(o[1][j])) }
+  write_file(args()[1], join(lines, "\n") + "\n")
+}
+main()

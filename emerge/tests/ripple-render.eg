@@ -1,0 +1,44 @@
+// renders the Ripple core: two setups, the same notes as ripple-render.mjs does through v1
+use "../music/engine/ripple.eg" as RP
+fn le(v, k) {
+  var out = []
+  var x = v
+  for i in 0..k {
+    out = push(out, x % 256)
+    x = idiv(x, 256)
+  }
+  return out
+}
+fn wav(l, r, sr) {
+  let n = len(l)
+  var b = range(0, n * 4)
+  for i in 0..n {
+    var a = floor(max(-1.0, min(1.0, l[i])) * 32767.0)
+    var c = floor(max(-1.0, min(1.0, r[i])) * 32767.0)
+    if a < 0 { a = a + 65536 }
+    if c < 0 { c = c + 65536 }
+    b[i * 4] = a % 256
+    b[i * 4 + 1] = idiv(a, 256)
+    b[i * 4 + 2] = c % 256
+    b[i * 4 + 3] = idiv(c, 256)
+  }
+  let h = [82, 73, 70, 70] + le(36 + n * 4, 4) + [87, 65, 86, 69, 102, 109, 116, 32] + le(16, 4) + le(1, 2) + le(2, 2) + le(sr, 4) + le(sr * 4, 4) + le(4, 2) + le(16, 2) + [100, 97, 116, 97] + le(n * 4, 4)
+  return bytes([bytes(h), bytes(b)])
+}
+fn main() {
+  let a = args()
+  let sr = 22050
+  var notes = []
+  let mids = [38, 38, 41, 36]
+  for i in 0..4 { notes = push(notes, { at: 0.05 + i * 0.6, dur: 0.5, midi: mids[i], vel: 0.85 }) }
+  var s = RP.settings()
+  if a[0] == "B" {
+    let w = { wave: "saw", voices: 3, beat: 6.0, width: 0.3, sub: 1.0, grind: 0.45, midOct: "+1", octave: 0, drive: 18.0, bias: 0.4, cutoff: 420.0, res: 2.0,
+      fEnv: 1.2, fDec: 0.12, aA: 0.004, aD: 0.25, aS: 0.9, aR: 0.05, dive: -5.0, diveTime: 0.36, diveCurve: 0.4, collideFrom: 30.0, collideTime: 0.35,
+      modAmt: 0.5, modRatio: 1.5, modWave: "sine", chop: "1/16", chopLen: 0.5, chopGlitch: 0.1, waver: 25.0, waverRate: 7.0, level: 0.6 }
+    for k in keys(w) { s[k] = w[k] }
+  }
+  let o = RP.render(notes, s, 140.0, sr * 1.0, 2.6)
+  write_bytes(a[1], wav(o[0], o[1], sr))
+}
+main()

@@ -1,0 +1,225 @@
+// engine/random-source.eg — ERAVOS's seeded randomness (Eravos-Canvas tools/music/components/random-source, eravos.component.random-source
+// 1.0.0) in Emerge, line for line: a random value (steps, or a cosine glide to the next; uniform · gaussian · beta · histogram) and an
+// event gate (Poisson). The same seed gives the same values as v1's JavaScript, number for number: its generator (mulberry32) is exact
+// 32-bit integer arithmetic, done here in whole numbers (Emerge's & | ^ work on 32-bit words; it has no imul and no >>>, so a 32-bit
+// multiply is made from 16-bit halves and a shift is an exact division). A kernel of the specced engine (eravos.engine.spec EN3).
+// Ripple's Waver stands on it (a path drawn per note, Eravos-Canvas 3.270); Tape Memory and others too.
+// James Brooks, 2026-12-19: "yes look at the way it integrates. like it could reuse any code across cores".
+//   knobs   rate · smooth · dist · a · b · seed · depth · offset · unipolar · density · eventLen — each a list (one a sample) or one number
+// API: rng(seed) → { a } and next(r) → 0..1 · fresh(sr, seed) · reset(k, seed) · process(k, n, p) → [values, gate] · draw(k, dist, a, b)
+use "./math.eg" as M
+
+let P32 = 4294967296
+let P16 = 65536
+
+let PARAMS = [
+  { name: "rate", default: 4.0, min: 0.01, max: 200.0 }, { name: "smooth", default: 0.0, min: 0.0, max: 1.0 },
+  { name: "dist", default: 0.0, min: 0.0, max: 3.0 }, { name: "a", default: 2.0, min: 0.1, max: 20.0 }, { name: "b", default: 2.0, min: 0.1, max: 20.0 },
+  { name: "seed", default: 1.0, min: 1.0, max: 2147483647.0 }, { name: "depth", default: 1.0, min: 0.0, max: 1.0 },
+  { name: "offset", default: 0.0, min: -1.0, max: 1.0 }, { name: "unipolar", default: 0.0, min: 0.0, max: 1.0 },
+  { name: "density", default: 0.0, min: 0.0, max: 200.0 }, { name: "eventLen", default: 0.002, min: 0.0005, max: 2.0 }]
+
+fn defaults() {
+  var p = {}
+  for d in PARAMS { p[d.name] = d.default }
+  return p
+}
+
+// ── 32-bit words as whole numbers in [0, 2^32) ──────────
+fn u(x) {
+  var v = x % P32
+  if v < 0 { v = v + P32 }
+  return v
+}
+/** Math.imul(a, b) >>> 0, from 16-bit halves (each product under 2^32, so exact) */
+fn mul32(a0, b0) {
+  let a = u(a0)
+  let b = u(b0)
+  let al = a % P16
+  let ah = idiv(a, P16)
+  let bl = b % P16
+  let bh = idiv(b, P16)
+  let mid = (ah * bl + al * bh) % P16
+  return (al * bl + mid * P16) % P32
+}
+fn pow2_table() {
+  var t = []
+  var v = 1
+  for i in 0..33 {
+    t = push(t, v)
+    v = v * 2
+  }
+  return t
+}
+let PW = pow2_table()
+fn shr(a, k) = idiv(u(a), PW[k])   // a >>> k
+
+/** v1's rng(seed): mulberry32 — a = (seed >>> 0) || 1 */
+fn rng(seed) {
+  var a = u(floor(seed))
+  if a == 0 { a = 1 }
+  return { a: a }
+}
+fn next(r) {
+  r.a = (r.a + 1831565813) % P32                        // 0x6D2B79F5
+  var t = r.a
+  t = mul32(t ^ shr(t, 15), t | 1)
+  t = (t ^ u(t + mul32(t ^ shr(t, 7), t | 61))) % P32
+  return u(t ^ shr(t, 14)) / P32
+}
+
+/** v1's Random(): its state */
+fn fresh(sr, seed) {
+  var k = { sr: sr, r: rng(1), seed: 1, ph: 1.0, prev: 0.0, nxt: 0.0, held: 0.0, gate: 0.0, cnt: 0, spare: null, hist: [], hist_total: 0.0 }
+  reset(k, seed)
+  return k
+}
+fn reset(k, s) {
+  var sd = u(floor(s))
+  if sd == 0 { sd = 1 }
+  k.seed = sd
+  k.r = rng(sd)
+  k.ph = 1.0
+  k.prev = 0.0
+  k.nxt = 0.0
+  k.held = 0.0
+  k.gate = 0.0
+  k.cnt = 0
+  k.spare = null
+  return k
+}
+fn set_histogram(k, w) {
+  var h = []
+  var tot = 0.0
+  for i in 0..min(32, len(w)) {
+    let v = max(0.0, w[i] * 1.0)
+    h = push(h, v)
+    tot = tot + v
+  }
+  k.hist = h
+  k.hist_total = tot
+  return k
+}
+
+/** a value in -1..1 from the chosen distribution (v1's gauss, gamma, draw — the same draws in the same order) */
+fn gauss(k) {
+  if k.spare != null {
+    let g = k.spare
+    k.spare = null
+    return g
+  }
+  var x = 0.0
+  var y = 0.0
+  var s = 0.0
+  while true {
+    x = next(k.r) * 2.0 - 1.0
+    y = next(k.r) * 2.0 - 1.0
+    s = x * x + y * y
+    if not (s >= 1.0 or s == 0.0) { break }
+  }
+  let m = sqrt(-2.0 * M.ln(s) / s)
+  k.spare = y * m
+  return x * m
+}
+fn gamma(k, a) {
+  if a < 1.0 {
+    var w = next(k.r)
+    if w == 0.0 { w = 0.000000000001 }
+    return gamma(k, 1.0 + a) * M.pow(w, 1.0 / a)
+  }
+  let d = a - 1.0 / 3.0
+  let c = 1.0 / sqrt(9.0 * d)
+  while true {
+    var x = 0.0
+    var v = 0.0
+    while true {
+      x = gauss(k)
+      v = 1.0 + c * x
+      if v > 0.0 { break }
+    }
+    v = v * v * v
+    let w = next(k.r)
+    var lw = w
+    if lw == 0.0 { lw = 0.000000000001 }
+    if w < 1.0 - 0.0331 * x * x * x * x or M.ln(lw) < 0.5 * x * x + d * (1.0 - v + M.ln(v)) { return d * v }
+  }
+  return 0.0
+}
+fn draw(k, dist, a, b) {
+  if dist == 1 {
+    let g = gauss(k) / 3.0
+    if g > 1.0 { return 1.0 }
+    if g < -1.0 { return -1.0 }
+    return g
+  }
+  if dist == 2 {
+    let x = gamma(k, a)
+    let y = gamma(k, b)
+    return (x / (x + y)) * 2.0 - 1.0
+  }
+  let hn = len(k.hist)
+  if dist == 3 and hn > 0 and k.hist_total > 0.0 {
+    var w = next(k.r) * k.hist_total
+    var i = 0
+    while i < hn - 1 {
+      w = w - k.hist[i]
+      if w < 0.0 { break }
+      i += 1
+    }
+    return ((i + next(k.r)) / hn) * 2.0 - 1.0
+  }
+  return next(k.r) * 2.0 - 1.0
+}
+
+fn at(a, j) {
+  if type_of(a) == "list" {
+    if len(a) > 1 { return a[j] }
+    return a[0]
+  }
+  return a
+}
+
+/** n samples: [values (offset + depth · v), gate (0 or 1)] — as v1's process */
+fn process(k, n, p) {
+  let s = u(floor(at(p.seed, 0) + 0.5))
+  if s != k.seed { reset(k, s) }
+  let dist = floor(at(p.dist, 0) + 0.5)
+  let a = max(0.1, at(p.a, 0))
+  let b = max(0.1, at(p.b, 0))
+  let uni = at(p.unipolar, 0) >= 0.5
+  var o0 = range(0, n)
+  var o1 = range(0, n)
+  let sr = k.sr
+  for j in 0..n {
+    let rate = max(0.01, at(p.rate, j))
+    let sm = max(0.0, min(1.0, at(p.smooth, j)))
+    k.ph = k.ph + rate / sr
+    if k.ph >= 1.0 {
+      k.ph = k.ph - floor(k.ph)
+      k.prev = k.nxt
+      k.nxt = draw(k, dist, a, b)
+      k.held = k.nxt
+    }
+    var lin = k.held
+    var x = k.held
+    if sm > 0.0 {
+      lin = k.prev + (k.nxt - k.prev) * (0.5 - 0.5 * M.cos(M.PI * k.ph))
+      x = k.held * (1.0 - sm) + lin * sm
+    }
+    var val = x
+    if uni { val = (x + 1.0) / 2.0 }
+    o0[j] = at(p.offset, j) + at(p.depth, j) * val
+    if k.cnt > 0 {
+      k.cnt = k.cnt - 1
+      k.gate = 0.0
+      if k.cnt > 0 { k.gate = 1.0 }
+    } else if next(k.r) < max(0.0, at(p.density, j)) / sr {
+      k.cnt = max(1, floor(max(0.0005, at(p.eventLen, j)) * sr + 0.5))
+      k.gate = 1.0
+    } else {
+      k.gate = 0.0
+    }
+    o1[j] = k.gate
+  }
+  return [o0, o1]
+}

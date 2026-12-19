@@ -1,0 +1,28 @@
+// the same input as tube-eq.mjs: a saw plus seeded noise, two channels, through the tube at three settings
+use "../music/engine/saturator-tube.eg" as T
+fn signal(n, ch) {
+  var s = range(0, n)
+  var seed = 11 + ch
+  for i in 0..n {
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    let saw = ((i * (3 + ch)) % 200) / 100.0 - 1.0
+    s[i] = 1.2 * saw * 0.8 + (idiv(seed, 65536) % 2001 - 1000) / 4000.0
+  }
+  return s
+}
+fn main() {
+  let n = 2048
+  let ins = [signal(n, 0), signal(n, 1)]
+  var sweep = range(0, n)
+  for i in 0..n { sweep[i] = 24.0 * i / n }
+  let cases = [{ drive: sweep, bias: 0.4, tone: 0.0, out: 0.0, mix: 1.0 }, { drive: 9.0, bias: 1.0, tone: 0.5, out: -3.0, mix: 0.7 },
+    { drive: 3.0, bias: 0.0, tone: -0.8, out: 2.0, mix: 1.0 }]
+  var text = ""
+  for c in cases {
+    let t = T.fresh(48000.0)
+    let o = T.process(t, ins, n, c)
+    for ch in 0..2 { for j in 0..n { text = text + str(o[ch][j]) + "\n" } }
+  }
+  write_file(args()[0], text)
+}
+main()

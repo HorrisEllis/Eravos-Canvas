@@ -112,3 +112,15 @@ its own PR, measured before and after, the null render green (no change in what 
 Order: EN1.1 → EN1.5 → EN1.2 → EN1.3 → EN1.4 → EN1.6 (measure first; then what he can feel — latency and device; then the savings).
 Carried into the engine: EN1.1's measures become the scheduler's measured cost; EN1.2–1.3's contract fields (`tail`, `floor`) are the
 engine's audibility rules; EN1.4's dither its output stage; EN1.5's settings its Settings › Audio; EN1.6's checks its kernels' checks.
+
+# ADDENDUM 2026-12-19 — EN3 begun from this side: three kernels and the first tool core, in his Emergence music.zip
+#   His words: "Tell me if this was built with emerges core instead. Each tool a core. What that would do for this?" · "yes look at the way it
+#   integrates. like it could reuse any code across cores".
+#   The integration read from his Emergence 0.0.2: a zip brings code (manifest: version, brings, code, uses, needs); its cores `use` shared
+#   files; music.zip's engine/ already holds Web Audio's nodes in Emerge (gain, pan, constant, waveshaper, biquad, param — the AudioParam
+#   timeline) and two ERAVOS kernels ported line for line (filter-svf, delay-line). Built here, beside them (music.zip 1.2.0):
+#     random-source.eg · unison-stack.eg (reusing random-source's 32-bit words) · saturator-tube.eg — each checked against its JavaScript
+#     kernel (identical where no trig: the generator, steps, gates, seeded phases; trig within 1.7e-8; the tube −111 dB);
+#     ripple.eg — Ripple as a core: only its wiring, every part a shared file. Measured beside v1 (build/reference-compare.mjs): defaults
+#     0.15, everything on 0.38; the same pitches, swell and chop rate; +5.6 dB above 2 kHz with FM (polyBLEP aliasing — oversample next);
+#     1.9–3× faster than real time at 22.05 kHz. Copies: emerge/ (README, tests). Next: the top end; Ripple placed and played in Emergence.

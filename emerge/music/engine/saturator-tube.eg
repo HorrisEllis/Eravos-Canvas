@@ -1,0 +1,143 @@
+// engine/saturator-tube.eg — ERAVOS's tube (Eravos-Canvas tools/music/components/saturator-tube, eravos.component.saturator-tube 1.0.0)
+// in Emerge, line for line: a triode-like curve (tanh up, a harder tanh down by 1 + 3·bias), level kept (a full-scale peak stays full
+// scale), its added part DC-blocked (5 Hz), a gentle tilt about 1 kHz, out and mix. A kernel of the specced engine (eravos.engine.spec
+// EN3: "each component's kernel written in Emerge against its contract; checked equal (bit-close) to today's JavaScript kernel").
+// Ripple (Eravos-Canvas tools/music/tools/bass/ripple) stands on it, so the Ripple core does too.
+// James Brooks, 2026-12-19: "yes look at the way it integrates. like it could reuse any code across cores" — a core uses this file; any
+// other core that wants a tube uses the same one.
+//   knobs   drive 0..24 dB · bias 0..1 · tone -1..1 (k-rate) · out -24..6 dB · mix 0..1 — each a list (one a sample) or one number
+// API: fresh(sr) · process(t, ins, n, p) → outs (a list per channel) · defaults() · PARAMS
+use "./math.eg" as M
+
+let MAX_CH = 2
+let TINY = 0.00000000000000000001
+let LN10 = 2.302585092994046
+let SQRT2 = 1.4142135623730951
+
+let PARAMS = [
+  { name: "drive", default: 6.0, min: 0.0, max: 24.0 }, { name: "bias", default: 0.3, min: 0.0, max: 1.0 },
+  { name: "tone", default: 0.0, min: -1.0, max: 1.0 }, { name: "out", default: 0.0, min: -24.0, max: 6.0 },
+  { name: "mix", default: 1.0, min: 0.0, max: 1.0 }]
+
+/** every knob at its default */
+fn defaults() {
+  var p = {}
+  for d in PARAMS { p[d.name] = d.default }
+  return p
+}
+
+fn zeros(n) {
+  var out = []
+  var block = [0.0]
+  var m = n
+  while m > 0 {
+    if (m & 1) == 1 { out = out + block }
+    m = m >> 1
+    if m > 0 { block = block + block }
+  }
+  return out
+}
+
+fn at(a, j) {
+  if type_of(a) == "list" {
+    if len(a) > 1 { return a[j] }
+    return a[0]
+  }
+  return a
+}
+fn clamp(x, lo, hi) = min(hi, max(lo, x))
+fn pow10(x) = M.exp(x * LN10)
+
+/** a tube at rate sr (v1's setRate + reset): the tilt's cache, its states, the DC blocker's */
+fn fresh(sr) = { sr: sr, key_t: -1000000.0, tone_on: false, tone_g: 1.0, dc_r: M.exp(0.0 - 2.0 * M.PI * 5.0 / sr), tc: zeros(5),
+  zt: zeros(MAX_CH * 2), dcx: zeros(MAX_CH), dcy: zeros(MAX_CH) }
+
+/** the high shelf (Robert Bristow-Johnson's cookbook, S = 1), as v1's shelf(o, f, gDb) */
+fn shelf(t, f, g_db) {
+  let A = pow10(g_db / 40.0)
+  let w = 2.0 * M.PI * f / t.sr
+  let cw = M.cos(w)
+  let al = M.sin(w) / 2.0 * SQRT2
+  let sA = 2.0 * sqrt(A) * al
+  let b0 = A * ((A + 1.0) + (A - 1.0) * cw + sA)
+  let b1 = -2.0 * A * ((A - 1.0) + (A + 1.0) * cw)
+  let b2 = A * ((A + 1.0) + (A - 1.0) * cw - sA)
+  let a0 = (A + 1.0) - (A - 1.0) * cw + sA
+  let a1 = 2.0 * ((A - 1.0) - (A + 1.0) * cw)
+  let a2 = (A + 1.0) - (A - 1.0) * cw - sA
+  t.tc[0] = b0 / a0
+  t.tc[1] = b1 / a0
+  t.tc[2] = b2 / a0
+  t.tc[3] = a1 / a0
+  t.tc[4] = a2 / a0
+  return 0
+}
+
+/** one biquad tick (transposed direct form II), its state at z[k], z[k + 1] */
+fn bq(t, k, x) {
+  let c = t.tc
+  let z = t.zt
+  let y = c[0] * x + z[k]
+  z[k] = c[1] * x - c[3] * y + z[k + 1]
+  z[k + 1] = c[2] * x - c[4] * y
+  if y < TINY and y > 0.0 - TINY {
+    z[k] = 0.0
+    z[k + 1] = 0.0
+    return 0.0
+  }
+  return y
+}
+
+/** the triode-like curve: tanh up, a harder (sooner) tanh down; slope 1 at 0 both sides */
+fn curve(u, k) {
+  if u >= 0.0 { return M.tanh(u) }
+  return M.tanh(k * u) / k
+}
+
+fn process(t, ins, n, p) {
+  var chs = MAX_CH
+  if len(ins) < MAX_CH { chs = max(1, len(ins)) }
+  let tone = clamp(at(p.tone, 0), -1.0, 1.0)
+  let kt = floor(tone * 10000.0 + 0.5)   // v1 keys the tilt by tone.toFixed(4)
+  if kt != t.key_t {
+    t.key_t = kt
+    var mag = tone
+    if mag < 0.0 { mag = 0.0 - mag }
+    t.tone_on = mag > 0.0001
+    if t.tone_on {
+      shelf(t, 1000.0, 12.0 * tone)
+      t.tone_g = pow10(-6.0 * tone / 20.0)
+    }
+  }
+  var outs = []
+  for c in 0..chs { outs = push(outs, zeros(n)) }
+  for j in 0..n {
+    let d_db = clamp(at(p.drive, j), 0.0, 24.0)
+    let w = min(1.0, d_db / 6.0)
+    let G = pow10(d_db / 20.0)
+    let kk = 1.0 + 3.0 * clamp(at(p.bias, j), 0.0, 1.0)
+    let norm = M.tanh(G)
+    let mix = clamp(at(p.mix, j), 0.0, 1.0)
+    let og = pow10(clamp(at(p.out, j), -24.0, 6.0) / 20.0)
+    for ch in 0..chs {
+      var inp = null
+      if ch < len(ins) { inp = ins[ch] } else if len(ins) > 0 { inp = ins[0] }
+      var x = 0.0
+      if inp != null { x = inp[j] }
+      var y = x
+      if w > 0.0 {
+        let d = curve(G * x, kk) / norm - x                                 // what the tube adds
+        var h = d - t.dcx[ch] + t.dc_r * t.dcy[ch]                          // its offset taken out
+        t.dcx[ch] = d
+        if h < TINY and h > 0.0 - TINY { h = 0.0 }
+        t.dcy[ch] = h
+        y = x + w * h
+      }
+      if t.tone_on { y = bq(t, ch * 2, y) * t.tone_g }
+      y = y * og
+      var o = outs[ch]
+      if mix == 1.0 { o[j] = y } else { o[j] = x * (1.0 - mix) + y * mix }
+    }
+  }
+  return outs
+}
