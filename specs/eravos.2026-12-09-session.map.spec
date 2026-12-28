@@ -75,3 +75,76 @@
     what passes between them (measured: masking, timing, tension), and stays editable. "follows · collide · answer" were examples, not
     the kinds.
   - CHANGES T-141: relationship kinds are not a hand-written list; they emerge from the tools' contracts and the signal between them.
+
+## 11 — verbatim (2026-12-10):
+  > look at nexus. emerge and looking glass repo. egx.
+  > can we get the canvas built in emerge code? looking glass is extremely high leverage. each layer of emerge can interact with each other
+  - READ (looking-glass 32ca4e1, L-102; Nexus 09fe84e8, 0.60.837): the canvas is DB32 (Nexus drawbridge phasemap), built in Looking Glass
+    (EmergentGraphics), specced as EmergentGraphics/canvas.spec (not pushed, not read), his order "finish emerge. then i want the
+    pipeline working end to end. bottom up."
+  - MEASURED here (Linux): Emerge's native compiler builds EGX's renderer in 0.7 s; its frames equal the goldens byte for byte. The
+    window (surface_open) is Windows only, so frames here are headless.
+  - FOUND missing for a canvas: EGX draws rect, text, button, list, input. It has no line or curve, so there are no wires yet.
+  - OPEN, his: start the canvas now or after Emerge and the pipeline; push canvas.spec; push access to looking-glass for this session.
+
+## 12 — verbatim (2026-12-10):
+  > we could hook what ifs into the synthesis. compartments as tools to import or domains.
+  > yes egx needs to use morph, any shape since its a field. no static shape, not boxes, nor circles, any shaoe, no shape, images, videos, sound, anything can also effect the ui. interaction can change the shape. sound can change the shape. knobgs can change the shape, the field can change the shape.
+  > yes, then we can make the audio engine. imagine how powerful that would be now with emerge.
+  > its like this was basically built for eravos.
+  > nodes as a fluid shapes, like water?
+  > like it should be able to be one thing, than imagine taking over the whole screen as a new ui page.
+  > like i want only the canvas. empty. build on the entire code. can be updated using the compiler. can be built upon from the core.
+  - DONE (in Looking Glass, branch claude/sweet-sagan-6snfbt, L-103): egx/core/shape.eg — a shape is a field: point, curve (a wire), lobes
+    (a knob or a sound's band bends it), image (a video is its frames); pulls (interaction bend space); fields overlap and flow into one,
+    their colours adding. tests/shape.eg 22 checks. apps/shape_film.eg — a film drawn by Emerge from a .wav it reads: sound, a knob, a hand
+    and the field each reshape the nodes; like water; then one shape floods the screen and becomes a page. Built and run here on Linux.
+  - RULE: no static shape in EGX: every shape a field, changed by anything (sound, knobs, interaction, images, the field).
+  - OPEN: what-ifs hooked into synthesis (Emerge's whatif) · compartments imported as tools or domains · the empty canvas: only the core,
+    built upon from it, updated by the compiler (DB32; canvas.spec not pushed) · then the audio engine in Emerge (EN0–EN6). T-142.
+
+## 13 — verbatim (2026-12-10):
+  > primitives define shape, fields define the content with the boundaries are the constraint field edges.
+  > like the core is either the engine, kernal or runtime., the field, the kernal would be the constraints i feel like. can you pull the actuall repo for nexus
+  > its drastically different
+  - DONE (Looking Glass, egx/core/shape.eg): his model in the code — primitives (point, curve, lobes, image) define the shape; the boundary is
+    the constraint field's edge; a content field is drawn only inside it, cut at the edge (tests/shape.eg SH-09; 25 checks).
+  - READ: Nexus at GitHub's main (09fe84e8, pushed 2026-12-10 01:52 UTC) is the newest pushed. If his machine's copy differs, it is not
+    pushed; his folders on Idonotcare (Emergence, COS, cos) are listed but not offered to cloud sessions.
+  - OPEN, his: the core named as engine / kernel / runtime with the field, the kernel the constraints; what is different on his machine.
+
+## 14 — verbatim (2026-12-10):
+  > like can we get the canvas building. contract driven. can add new kinds from the constract. kinds could be domains. like we could expand the canvas, while expanding emerge, while adding tools to a domain, while adding a new domain. using schemas and templates for adding them. so anyone can.
+  > yes the canvas is completely empty
+  > then everything can be dragged and dropped in from a zip. with a dag and contract for new kinds and domains. new tools for the catolog. l
+  > like the canvas can build itself from the imported zips. and add domains and tools, mods, and packs. anything we want to the canvas. it isn't static. we can creativitely add anything but the core is the core.
+  > domain independance. agnostic.
+  > like hooking into the say. like this would make emerge extremely easy to code with and we can use exploding on the canvas to synthesize new code. tools. anything. a playground. hook in what ifs for the syntehsis
+  - DONE (Looking Glass L-104, commit cb2a337): the canvas is empty (its contract and schemas only); domain, tool, mod and pack are schemas in
+    data and a folder or zip may bring a schema of its own (a "lens" in the test zip), so the canvas grows from what is brought; kinds
+    settle in the order of their needs (a DAG; a loop or a missing need refused by name); tools placed and wired in world.eg (the kernel's
+    constraints and ledger); new domains and tools from templates (`canvas new`); a zip read in Emerge (egx/host/zip.eg, inflate written
+    there) with a manifest (version, brings, needs); Emerge's own 24 kinds come on unchanged. tests/canvas.eg 34 checks.
+  - OPEN: the core still says "domain" and "tool" where it checks ports, places and draws (move into schemas: fully agnostic); drag and drop
+    needs the window (Windows); the catalog page; exploding on the canvas to synthesize code with what-ifs (world.whatif_branch) — a
+    playground; "hooking into the say" (unclear: Emerge's `say`? asked). T-143.
+
+## 15 — verbatim (2026-12-10):
+  > Okay. It needs to be a new repo. Eravos canvas v2
+  > Okay the repo is built. It's Eravos-v2
+  > Okay and say a new shape is build somewhere else and we want to import it with a new domain and tools for the domain
+  > I told you that. It needs to be agnostic and the canvas needs to be able to expand from the zip.
+  > No the canvas moves to the canvas repo. This is Eravos 2
+  > the canvas contains the entire core of emerge.
+  > no call it emergence.
+  > i literally said this. like how do i see the canvas you made? it needs to be an exe for windows for now
+  > (asked where the canvas lives) https://github.com/HorrisEllis/Emergence
+  - CORRECTED: I first put shapes into the canvas's core (not agnostic). Withdrawn, never pushed.
+  - DONE (HorrisEllis/Emergence, PR #1, d9c3004): Emergence — the canvas in Emerge with Emerge's whole core inside (core/, Nexus 09fe84e8,
+    unchanged; its compiler rebuilds itself byte for byte there). Empty at start; the core names no domain, tool, mod, pack or shape — every
+    rule comes from schemas in zips (required, refers, within, inherit, placed); a zip that brings code makes Emergence rebuild itself
+    with core/'s compiler. His case answered: tide.zip (a shape made elsewhere, with its own field code) and water.zip (a new domain and
+    tools drawn as tide; refused until tide is there). Windows: dist/Emergence-windows.zip (Emergence.exe, zips folder watched). Tests 26 + 25.
+  - Eravos-v2 is ERAVOS 2 (empty but its README; nothing pushed there).
+  - OPEN: Emergence.exe not yet run on Windows (built from Linux); drop a zip on the window (Emerge's window has no file drop yet);
+    wires by hand; redraw speed (2–3 s a frame); synthesis by exploding, with what-ifs; say. T-144.
