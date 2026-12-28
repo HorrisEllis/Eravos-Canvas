@@ -71,6 +71,13 @@ The release (installer + portable build, built on GitHub's Windows runners): htt
 Each entry: **when** (merge time on `main`) · **his words** (the ask, dated) · **his call** · **built** (by the AI coder to his
 direction) · **proof** (what was measured or tested) · **check** (where a stranger looks).
 
+### 2026-12-03 · The spec DAG keeps the addenda after it (3.271; written as 3.235, renumbered at merge)
+- **His words (2026-11-27):** "A spec that has dated addenda appended after the block loses them on a full run. Today that is `tools/music/tools/voice-and-words/lyric-rhythm/lyric-rhythm.spec`: its two `ADDENDUM 2026-11-25` sections (3.228, 3.229) are deleted. This breaks the project axiom "Nothing is lost"." · "Fix: replace only the generated block. It ends at the first blank line followed by a non-indented line, or at the next `ADDENDUM`. Alternatively, write an explicit end marker and respect it." · (2026-12-19) "can you make sure that entry is added?"
+- **His call:** replace only the generated block, ended by a blank line then a non-indented line, or by ADDENDUM — the first of his two ways (the end marker would have added a line to all 233 specs).
+- **Built (by the AI coder, to his direction):** `blockEnd` in `build/spec-dag.mjs` — everything after the block kept byte for byte; `SPEC_DAG_ROOT` so the generator runs on a temp tree; the guard test.
+- **Proof:** `tests/spec-dag-keeps-addenda.test.mjs` 11/11, and it fails on the old code ("lyric-rhythm keeps both ADDENDUM 2026-11-25 sections"). The old script on the real tree deleted 26 lines of lyric-rhythm.spec; the new one: 233 tool specs, 0 changed. Merged 2026-12-03 01:31 UTC (2cb53b9).
+- **Where to check:** `node tests/spec-dag-keeps-addenda.test.mjs`; `node build/spec-dag.mjs` then `git diff` (empty); PROGRESS.md 3.271.
+
 ### 2026-11-24 · Less lag at its cause; Settings › Performance; Auto (3.222)
 - **His words (2026-11-24):** "needs performance optimization. the cpu cores. its lagging with plenty of overhead. maybe custom settings, like cpu cores, animations, graphics acceloratoin. maybe invent a better driver"
 - **His call:** custom settings; the lag fixed.
